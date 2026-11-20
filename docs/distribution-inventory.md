@@ -30,7 +30,7 @@ underlying policy see `docs/confidentiality.md`; for the release plan see
   studies), `docs/reviews/` (human review/approval records), and
   `docs/submission/` (evidence-sharing policy and packaging procedure).
 - **`submission/` — the staged shareable package**: `manifest.json`,
-  `README.md`, `REPRODUCTION.md`, `.env.example`, `tools/`, and five staged
+  `README.md`, `REPRODUCTION.md`, `LICENSE`, `.env.example`, `tools/`, and five staged
   tasks (`bound-verification-profile`, `durable-review-state`,
   `planner-mcp-allowlist-enforcement`, `review-drain-planning-isolation`,
   `workflow-path-authority-conflict`) with pinned digests and evidence
@@ -81,7 +81,7 @@ as allowed provenance records.
 | `README.md` | Retitled to `coding-agent-eval`; status and case table updated to the complete 42-case collection. |
 | `AGENTS.md` | Rewritten as the merged repository conventions (publication boundary + operational verification/credential sections). |
 | Case docs (`provenance.md`, `review.md`, `README.md`, `requirements.md` in ~12 cases) | Private repository names replaced with generic phrases; one inconsistent opaque incident label normalized to `HS-502`; issue/PR numbers retained. |
-| `submission/README.md`, `submission/.env.example`, `package.json`, `README.md` | The package title and descriptions no longer carry the "reproducible coding-agent eval" naming; the public name is `coding-agent-eval` throughout. |
+| `submission/README.md`, `submission/.env.example`, `package.json`, `README.md` | Package titles and descriptions use the public name `coding-agent-eval`; previous private naming is not reproduced here. |
 | `docs/ten-case-readiness-review.md`, `docs/four-case-readiness-review.md` | Removed the legend lines decoding `cw`/`hs`/`infra` identifier prefixes to specific private repositories; lowercase per-repo issue refs (`cw #`, `hs #`, `hs issue`, `cw issue`) normalized to the opaque `CW-*`/`HS-*` incident-id form. |
 | Maintainer docs across `cases/` and `docs/` | Repo-keyed evidence-package labels `cw-infra-69`/`cw-infra-74`/`cw-316` renamed to the non-identifying `infra-69`/`infra-74`/`dev-316`; the internal tool name replaced with generic phrasing; quoted upstream issue/PR/commit/finding titles and verbatim upstream phrases de-quoted or removed (issue/PR numbers retained). |
 | `submission/tasks/bound-verification-profile/docs/README.md` | Same `cw-infra-69` → `infra-69` label rename inside the staged package. |
@@ -89,7 +89,9 @@ as allowed provenance records.
 | `docs/reports/frontier-24-independent-audit.md`, `measured-corpus-13.md`, `issue-refinement-quarantine-loop-causal.md`, `corpus-13/evidence-matrix.md` | Private-repo URLs removed; issue/PR numbers and commit SHAs kept as opaque references; links to withheld `docs/candidates/*` converted to maintainer-local path mentions. |
 | `docs/case-design.md` | Marker list updated to match the shipped `FORBIDDEN_TEXT`. |
 | `docs/validation.md`, `docs/ci-change-classes.md` | CI description updated to the shipped workflow (PR + weekly schedule + manual dispatch, single `full` mode). |
-| `submission/manifest.json`, `submission/README.md` | Package name updated to `coding-agent-eval`. Staged task bytes unchanged. |
+| `submission/manifest.json`, `submission/README.md` | Package name updated to `coding-agent-eval`. Frozen task, grader, control, and evidence payloads retained; package-facing documentation updated as described below. |
+| `submission/tasks/*/docs/` | Package-facing overviews and selected requirements/validation notes were corrected during preparation. These documentation edits do not change frozen task, grader, control, or evidence payloads. |
+| `submission/README.md`, `submission/LICENSE` | State MIT coverage for code, documentation, and recorded evidence consistently with the root README; include the MIT license text in the standalone package. |
 | `LICENSE` | MIT license, unchanged from source (`Copyright (c) 2026 shimpeiws`). |
 
 ## Residual pointers (intentional)
@@ -101,8 +103,18 @@ as allowed provenance records.
 - `npm run stage:submission` re-materializes tasks from pinned source commits
   and maintainer-local evidence bundles; it is retained for provenance but
   cannot run without those private inputs. `submission/` ships already staged.
-- Frozen staged bytes under `submission/tasks/` were not modified; their
-  digests remain pinned in `submission/manifest.json`.
+- Frozen payloads under each staged task's `task/`, `grader/`, `controls/`,
+  and `evidence/`, plus `TASK.md`, are retained. Task/grader/control digests
+  remain pinned in `submission/manifest.json`; evidence checksums remain in
+  each task's `evidence/SHA256SUMS`. Package-facing `docs/` and top-level
+  distribution documentation were edited, so the public distribution is not
+  byte-identical to the original submission archive. A newly built archive
+  has its own distribution checksum.
+- Removing a name from the current files does not remove earlier occurrences
+  from Git history or other repository surfaces. Before public visibility,
+  complete the history/surface cleanup and review tracked by release issue
+  #5. This documentation correction does not claim that historical cleanup
+  is complete.
 
 ## Checks executed during release preparation
 

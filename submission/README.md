@@ -200,8 +200,10 @@ rest.
   grader work.
 - No existing external benchmarks or datasets are used; all five tasks are
   original works derived from the author's own documented incidents.
-- License: MIT (code); evidence documents are shared for evaluation
-  purposes.
+- License: MIT for all package content, including tooling, task workspaces,
+  graders, controls, documentation, and recorded evidence; see `LICENSE`.
+  Evidence retains the historical limitations documented above. Runtime
+  dependencies are installed separately under their own licenses.
 - No credentials, private data, or raw execution logs are packaged.
   Host-specific artifacts (`node_modules`, `.npmrc` with local cache
   settings, `prepared/` directories, OS cruft) are stripped at staging and
@@ -214,6 +216,7 @@ rest.
 ```text
 submission/                 (ZIP root)
 ├── README.md               this file
+├── LICENSE                 MIT license for code, documentation and evidence
 ├── .env.example            states that no API keys or credentials are needed
 ├── REPRODUCTION.md         step-by-step reproduction guide + recorded run log
 ├── manifest.json           versioned selection manifest: 5 tasks, source
