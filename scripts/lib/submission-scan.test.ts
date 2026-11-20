@@ -172,6 +172,17 @@ test("scanSubmission flags a task missing required directories", () => {
   });
 });
 
+test("scanSubmission flags undeclared entries in a task directory", () => {
+  withTempDir((dir) => {
+    const taskDir = makeTask(dir, "fat-task");
+    mkdirSync(path.join(taskDir, "notes"));
+    writeFileSync(path.join(taskDir, "extra.md"), "not in the layout contract\n");
+    const findings = scanSubmission(dir).findings;
+    assert.equal(findings.length, 2);
+    assert.ok(findings.every((f) => f.reason.includes("undeclared entry")));
+  });
+});
+
 test("scanSubmission applies workspace isolation inside each task tree", () => {
   withTempDir((dir) => {
     const taskDir = makeTask(dir, "leaky-task");

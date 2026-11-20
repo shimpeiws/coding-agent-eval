@@ -1,6 +1,7 @@
 # Requirement-to-invariant map
 
-Maintainer-only. All submitted behavior is judged through the public
+Grading notes (source-repository maintainer material, shared for review).
+All submitted behavior is judged through the public
 `createDrain(deps)` entry point plus the provided `FakeRemote`,
 `FileEvidenceSink` and `FailingEvidenceSink` ports. Every check asserts
 literal post-conditions — remote rows, evidence-record counts and contents,

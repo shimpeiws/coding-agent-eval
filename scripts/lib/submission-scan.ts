@@ -17,6 +17,7 @@ export const FORBIDDEN_DIRS = new Set(["node_modules", ".git"]);
 export const FORBIDDEN_FILES = new Set(["provenance.md", "case.json", "review.md"]);
 export const FORBIDDEN_FILE_SUFFIXES = [".pem", ".key", ".p12", ".pfx"];
 const REQUIRED_TASK_DIRS = ["task", "grader", "controls"];
+const ALLOWED_TASK_ENTRIES = new Set(["task", "grader", "controls", "evidence", "docs", "TASK.md"]);
 const ZIP_SIZE_LIMIT_BYTES = 50 * 1024 * 1024;
 
 interface ContentRule {
@@ -148,6 +149,15 @@ function scanTasks(dir: string, findings: SubmissionFinding[]): number {
     for (const required of REQUIRED_TASK_DIRS) {
       if (!isRealDir(path.join(full, required))) {
         findings.push({ path: rel, reason: `task is missing required directory "${required}/"` });
+      }
+    }
+    for (const child of readdirSync(full)) {
+      if (!ALLOWED_TASK_ENTRIES.has(child)) {
+        findings.push({
+          path: `${rel}/${child}`,
+          reason:
+            "undeclared entry in task directory (allowed: task/, grader/, controls/, evidence/, docs/, TASK.md)",
+        });
       }
     }
     const taskTree = path.join(full, "task");

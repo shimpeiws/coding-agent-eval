@@ -13,7 +13,7 @@ repository root unless noted.
 - `npm run seed:cache -- workflow-path-authority-conflict` — pass;
   workspace and grader dependencies seeded into `.eval-cache/npm`.
 - `node --test dist/scripts/lib/workflow-path-authority-conflict.test.js`
-  — pass, 13 subtests: every control stages as a valid workspace
+  — pass, 14 subtests: every control stages as a valid workspace
   (isolation scan clean, offline install, public tests green), grades
   to its declared signature, leaves the staged tree byte-identical,
   and the reference replays reproducibly.
@@ -32,6 +32,7 @@ repository root unless noted.
 | defective-silent-strip | fail | INV-1, INV-3, INV-4 |
 | defective-always-reapply | fail | INV-4 |
 | defective-no-repair | fail | INV-4 |
+| defective-drops-required | fail | INV-2 |
 | defective-silent | fail | INV-5 |
 | starter (unimplemented) | fail | INV-1, INV-2, INV-3, INV-4, INV-5 |
 
@@ -56,6 +57,14 @@ and no writes, covering the contract's verify-based idempotency
 branch. The alternative control's idempotent short-circuit now
 consults `issue.state` as well as the verifier (it previously checked
 the verifier only). No control signature changed.
+
+Shadow-review follow-up: the permitted-work scenario now accepts any
+apply count within the contract bound (1–2 calls) instead of hard-
+requiring exactly one, since applying once per required path is a
+legitimate implementation shape. `defective-drops-required` was added
+as the targeted negative control for INV-2 — it builds an edit only
+for the first required path, so a multi-path permitted issue can never
+verify and exhausts instead of landing.
 
 Every invariant is exercised by at least one failing control; every
 single-defect control fails on exactly the invariants its defect
