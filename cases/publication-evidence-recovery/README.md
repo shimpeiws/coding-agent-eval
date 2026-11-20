@@ -33,7 +33,7 @@ synthetic.
 ## Source-material mapping
 
 The original evidence is kept in a private package outside this
-repository (`cw-316`, see `provenance.local/` for a local pointer).
+repository (`dev-316`, see `provenance.local/` for a local pointer).
 Nothing from that package is tracked here. The mapping:
 
 | Evidence package content | Case slot | Tracked here? |

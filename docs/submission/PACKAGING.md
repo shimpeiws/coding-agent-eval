@@ -30,7 +30,7 @@ before final selection. No replacement is selected by this documentation update.
 | Claim and counterevidence | Per-case failures, passes and limitations documented | Bounded cross-case synthesis (#78); no model ranking |
 | Task and evidence staging | Five tasks staged via `npm run stage:submission`; 30 frozen trials packaged and replayed 30/30; deterministic ZIP builds | Reviewer clean-checkout run of `REPRODUCTION.md` end to end |
 | Evidence access | Every frozen submission ships inside the package; source bundles remain maintainer-local | Durable reviewer-accessible artifact IDs, hashes, retention and retrieval instructions for all five (human retrieval gate — see admission matrix) |
-| Official format | Instructions tab verified 2026-11-04 (#185, maintainer-local requirements record) | Propagate new requirements to the package: `.env.example`, README embeds video link + description, README 8-section list |
+| Official format | Requirements verified 2026-11-04 against the maintainer-local requirements record (#185) | Propagate new requirements to the package per that record: `.env.example`, README link/description embeds, README section list |
 | ZIP, video, short description | Pending | Complete evidence, staging, disclosures and fresh reproduction |
 
 Do not change historical task bytes, grades or denominators. The latest batch
@@ -69,22 +69,20 @@ state that limitation instead of reconstructing a transcript.
    the deterministic archive is unprotected. Include a `.env.example` at the
    `submission/` root so it lands at the ZIP root, listing any keys needed
    (values omitted) — even if it only states that no keys are required.
-6. **Video.** <= 5 minutes, hosted where anyone with the link can open it
-   without requesting access or logging in (YouTube public/unlisted, Drive,
-   Loom, Vimeo); covers the problem and why it matters, how the eval works
-   and is graded, and what results show incl. where frontier models fail.
-   Submit a link only — never the file. No face required; an AI-generated
-   voice is fine. Verify the link in a private/incognito session, and embed
-   the same link in `submission/README.md`.
+6. **Video.** Follow the length, hosting, access, and content requirements
+   in the maintainer-local requirements record. Submit a link only — never
+   the file. Verify the link opens without authentication in a
+   private/incognito session, and embed the same link in
+   `submission/README.md`.
 7. **Short description.** A few sentences on the domain, the gap found and
-   the key finding. The identical text must also appear in
-   `submission/README.md` (Instructions requirement, verified 2026-11-04).
-8. **Final format check.** The Instructions tab was verified on 2026-11-04
-   (#185) — follow the artifact table, 8-item README list and official
-   checklist in the maintainer-local requirements record. Re-open the tab once before
-   upload in case requirements change. Deadline: Nov 9, 2026, 05:15 GMT
-   (Nov 8, 9:15 PM PT); only the latest complete submission is evaluated.
-   Accept the micro1 Participant Agreement at submission (#190).
+   the key finding; the required shape is in the maintainer-local
+   requirements record. The identical text must also appear in
+   `submission/README.md`.
+8. **Final format check.** Requirements were last verified 2026-11-04
+   (#185) against the maintainer-local requirements record — follow its
+   artifact table, README checklist, deadline, and agreement-acceptance
+   step. Re-check the record once before upload in case requirements
+   changed (#190).
 
 ## What is deliberately not in the ZIP
 

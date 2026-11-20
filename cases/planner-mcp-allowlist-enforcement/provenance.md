@@ -8,8 +8,8 @@ as an incident id and public issue/PR numbers only).
 - A planner ran inside a worker that exposed an MCP tool server with
   many tools, while the planner's configured permission was an explicit
   allowlist of read-only tools.
-- Because nothing mediated between "the server lists the tool" and
-  "the planner may call it", the planner invoked tools outside its
+- Because nothing mediated between the server listing the tool and
+  the planner being permitted to call it, the planner invoked tools outside its
   allowlist — ambient availability was treated as permission.
 - The fix put an enforcement gate in front of execution: every
   intended call is checked against the explicit allowlist first, and a

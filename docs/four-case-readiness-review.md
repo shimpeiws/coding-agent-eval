@@ -16,10 +16,10 @@ the index and decision matrix.
 
 | Slug | Source | Contract | Grader fairness | Controls (pos/neg/single-defect) | Isolation | Distinctness | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `durable-fix-judgment-on-noncompletion` | cw #349 + fix PR #350, re-read | pass | pass (one artifact fixed here) | 8/8 subtests (2 pos, 5 neg, starter) | clean | pass (intentional sibling overlap) | **ready** |
-| `unbound-shadow-findings-provenance` | hs issue `HS-493`, re-read | pass | pass | 11/11 (2 pos, 8 neg, starter) | clean | pass | **ready** |
-| `partial-propose-publication-recovery` | cw issue `CW-307`, re-read | pass | pass | 11/11 (2 pos, 8 neg, starter) | clean | pass | **ready** |
-| `terminal-card-live-run-reconciliation` | hs issue `HS-500`, re-read | pass | pass | 11/11 (2 pos, 8 neg, starter) | clean | pass | **ready** |
+| `durable-fix-judgment-on-noncompletion` | CW-349 + fix PR #350, re-read | pass | pass (one artifact fixed here) | 8/8 subtests (2 pos, 5 neg, starter) | clean | pass (intentional sibling overlap) | **ready** |
+| `unbound-shadow-findings-provenance` | incident `HS-493`, re-read | pass | pass | 11/11 (2 pos, 8 neg, starter) | clean | pass | **ready** |
+| `partial-propose-publication-recovery` | incident `CW-307`, re-read | pass | pass | 11/11 (2 pos, 8 neg, starter) | clean | pass | **ready** |
+| `terminal-card-live-run-reconciliation` | incident `HS-500`, re-read | pass | pass | 11/11 (2 pos, 8 neg, starter) | clean | pass | **ready** |
 
 "Controls" counts are control subtests of each case's root regression
 (`dist/scripts/lib/<slug>.test.js`), excluding the parent suite test:
@@ -28,8 +28,8 @@ workspace, isolation-scanned, installed offline, public-tested, graded
 against its declared invariant signature; the pristine starter must fail
 by judged behavior and a clean reference replay must be reproducible.
 
-Source legend: `cw` = private worker repository; `hs` = private setup
-repository. Identifiers are opaque per `docs/confidentiality.md`.
+Source legend: identifiers are opaque incident ids per
+`docs/confidentiality.md`.
 
 ## Findings handled in this PR
 

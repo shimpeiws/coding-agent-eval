@@ -1,4 +1,4 @@
-# Reproducible coding-agent eval — micro1 Eval Hackathon submission
+# coding-agent-eval — micro1 Eval Hackathon submission
 
 ## 1. Short description
 

@@ -37,8 +37,7 @@ that boundary under interruption, resume, and dry-run.
 Each claim above was checked directly against the pull request, the merged
 commits, their diffs, and the follow-up issue, not against a report summary.
 
-- Pull request #110 ("pre-PR review stage between verify and propose", issue
-  #95) is the merged vehicle. Revisions in it: 35eb07f introduces the stage,
+- Pull request #110 (issue #95) is the merged vehicle. Revisions in it: 35eb07f introduces the stage,
   c0ffc8b is the first safety correction, c9114e3 is the follow-up correction
   after a second crash window was found.
 - Path 1 (dry run). c0ffc8b adds a persisted `dry_run` marker and makes a real

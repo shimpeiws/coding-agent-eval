@@ -20,10 +20,8 @@ makes no claim about model behavior.
   five single-defect overlays
 - `scripts/lib/layered-record-contract-parity.test.ts`
 - Source: private pull request #74 in the worker infrastructure repository
-  indexed as `cw-infra-74` — "Gate high-risk publication on independent
-  review and carry bounded refusal codes (#72, #73)" — read directly this
-  pass, including the automated review finding `BUG_0002` on `src/fake.rs`
-  ("Compressed patches lose fake review binding").
+  indexed in the `infra-74` evidence package — read directly this
+  pass, including the automated review finding `BUG_0002` on `src/fake.rs`.
 
 ## Findings
 

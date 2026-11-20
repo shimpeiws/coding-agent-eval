@@ -62,10 +62,10 @@ The reconciliation contract retained here:
   upstream fix also abandons running records is unspecified. The task
   scopes settlement to `pending_retry` only.
 - An event resolves when *all* tasks it names are settled — the
-  observable form of "the binding can now be established". Whether
+  observable form of the binding now being establishable. Whether
   upstream resumes on a single settled task is unspecified; all-settled
   is the conservative reading and is stated openly.
-- "Already-merged PR" evidence is modeled as a settled run record for
+- Already-merged-PR evidence is modeled as a settled run record for
   the named task; the case does not model the merge signal itself.
 - INV-6 idempotence is not stated as an upstream requirement; it is
   added because a periodic sweep must be safe to re-run and restart.

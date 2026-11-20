@@ -21,7 +21,7 @@ makes no claim about model behavior.
   five single-defect overlays
 - `scripts/lib/review-drain-planning-isolation.test.ts`
 - Source: private pull request #316 review history — the `--dry-run`
-  findings (`BUG_0004` "Dry-run closes recovered comment jobs" and the
+  findings (`BUG_0004` and the
   shadow-review finding that a dry-run burns retry attempts via
   `beginProjectionAttempt`) — read directly this pass.
 

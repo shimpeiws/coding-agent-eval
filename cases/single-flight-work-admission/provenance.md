@@ -11,7 +11,7 @@ Maintainer-only; never copied to an agent workspace.
 - Reported incident mechanisms: two live work items minted for one
   subject through different producer paths under different idempotency
   keys, discovered only by operator inspection; a timeout replan whose
-  "equivalent active work" scan could not see a foreign driver driving
+  equivalent-active-work scan could not see a foreign driver driving
   the same subject, so a duplicate raced the live run; other lanes' work
   counted toward active inventory, starving runnable work; parked and
   terminal records polluting the live occupancy check; reusable group

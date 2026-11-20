@@ -16,7 +16,7 @@ capability-blind acceptance, and stale evidence on retry.
 ## Source-material mapping
 
 The original evidence is kept in a private package outside this repository
-(`cw-infra-69`, see `provenance.local/` for a local pointer). Nothing from
+(`infra-69`, see `provenance.local/` for a local pointer). Nothing from
 that package is tracked here. The mapping between the package and this case's
 contract is:
 

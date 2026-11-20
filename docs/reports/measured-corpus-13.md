@@ -183,7 +183,7 @@ For #85, the two admitted tasks remain distinct because verifier-record acceptan
 
 ## Incident-to-Eval fidelity audit
 
-The audit below compares tracked provenance with the public contracts and reductions. This investigation read existing local candidate analyses in `cw-316` and `cw-infra-74`, but did not independently retrieve upstream revisions or replay the original incidents. Other primary-access claims below are attributed to the recorded provenance. "Pinned mapping" means the provenance records inspected revisions and corrective code; "ledger only" means the authoring or readiness pass explicitly lacked that primary access.
+The audit below compares tracked provenance with the public contracts and reductions. This investigation read existing local candidate analyses in `dev-316` and `infra-74`, but did not independently retrieve upstream revisions or replay the original incidents. Other primary-access claims below are attributed to the recorded provenance. "Pinned mapping" means the provenance records inspected revisions and corrective code; "ledger only" means the authoring or readiness pass explicitly lacked that primary access.
 
 | Case | Retained relation and source status | Simplified or omitted difficulty | Consequence for a next candidate |
 | --- | --- | --- | --- |
@@ -227,7 +227,7 @@ toward #85.
 
 The `#82` stock ledger (`docs/candidates/incident-stock.md`, maintainer-local; not shipped) remains useful but does
 not establish that every deferred mechanism is source-verified or independent.
-The local opaque packages `cw-316` and `cw-infra-74` were accessible in this
+The local opaque packages `dev-316` and `infra-74` were accessible in this
 review. Their candidate analyses were read; their unexecuted hypotheses remain
 unexecuted. Package locations, manifests, private digests and source prose are
 withheld under the [confidentiality policy](../confidentiality.md). This review
@@ -263,7 +263,7 @@ Provisional new slug: `publication-admission-authority`. Preserve
 `publication-evidence-recovery` unchanged as the single-actor evidence-recovery
 baseline. Its [provenance](../../cases/publication-evidence-recovery/provenance.md)
 explicitly drops leases, head signals and concurrent authority. PR-316 C2 in
-`cw-316` supplies the source lead, but does not settle the authority policy.
+`dev-316` supplies the source lead, but does not settle the authority policy.
 
 Proposed public boundary, subject to source approval: per-run diagnostics and
 the authoritative PR-wide review surface are separate. A run without admission

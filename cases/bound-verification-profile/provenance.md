@@ -6,8 +6,7 @@ Maintainer-only. Never copied into an agent workspace.
   inventory (`F-*`). Its provenance is the review history of a merged upstream
   pull request, recorded here as an opaque identifier.
 - Primary evidence: pull request #69 (merged) on the private upstream
-  infrastructure repository, implementing issue #68 ("pass trusted
-  verification checks into remote publication"). Revisions: `8994dbe`
+  infrastructure repository, implementing issue #68. Revisions: `8994dbe`
   (initial feature commit), `b8cf226` (durable binding marker),
   `3470962` (first review round fixes), `352d3f3` (second round fixes),
   `5b43712` (boundary-condition fix; merge head).
@@ -16,7 +15,7 @@ Maintainer-only. Never copied into an agent workspace.
   resolvable without the private repository.
 - A private evidence package (raw session logs, review snapshots, git bundle,
   consumption record) is retained by the maintainer outside this repository
-  under the label `cw-infra-69`. It is not tracked here and must not be
+  under the label `infra-69`. It is not tracked here and must not be
   copied into this repository; a local pointer lives in `provenance.local/`.
 
 ## Mechanism retained

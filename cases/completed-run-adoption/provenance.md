@@ -36,11 +36,11 @@ to the observable requirements this boundary imposes.
 Each claim above was checked directly against the pull request, the merged
 commits, and their diffs, not against a report summary.
 
-- The adoption branch is `devflow submit --resume <completed>`: the operator's
+- The adoption branch is the upstream `submit --resume <completed>` path: the operator's
   explicit selection adopts the completed leaf's retained submission instead of
   re-dispatching, so the normal submit path's own export step does not run
-  (commit f972d2c). Issue #105, "resume interrupted runs from their saved
-  workspace", is the source task; pull request #150 is the merged vehicle.
+  (commit f972d2c). Issue #105 is the source task; pull request #150 is
+  the merged vehicle.
 - Repair 1 (c1c9302): added the retained-submission export path. Its own
   doc comment records that the adoption path bypassed the submit export step,
   so an `--export` request would have been a silent no-op.

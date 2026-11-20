@@ -25,7 +25,7 @@ source code, fixture data, or repository internals were copied.
 - Branch names, ticket/agent ids, messages, and tree contents are
   invented.
 - The `deleteBranch`-then-`setBranch` pipeline mirrors the source
-  incident's "before branch deletion" interruption point but does not
+  incident's before-branch-deletion interruption point but does not
   reproduce its code.
 
 ## Boundary with the existing case

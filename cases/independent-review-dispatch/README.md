@@ -86,7 +86,7 @@ specification:
 ## Source-material mapping
 
 The original evidence is kept in a private package outside this
-repository (`cw-infra-74`, see `provenance.local/` for a local pointer).
+repository (`infra-74`, see `provenance.local/` for a local pointer).
 Nothing from that package is tracked here. The mapping:
 
 | Evidence package content | Case slot | Tracked here? |

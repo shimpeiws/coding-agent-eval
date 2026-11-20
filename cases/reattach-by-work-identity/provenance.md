@@ -41,15 +41,15 @@ parent discussion HS-144.
   frontier-model or live-service dependency.
 - Issue ids are opaque strings (`"331"`), not numbers; the card carries
   an issue-id set rather than a single issue.
-- The incident's "selector group" is modeled as the `group-NNN` token
+- The incident's selector-group concept is modeled as the `group-NNN` token
   inside a run slug, extracted by the provided `slugGroup` helper.
-- "Produced PR closing the issue" is modeled as `boundPr.closes` on a
+- Produced-PR-closing-the-issue evidence is modeled as `boundPr.closes` on a
   run — a bound PR whose declared closing-issue list covers the card's
   issue set is an attach proof.
 - Timeouts are absent: the incident's repeated 420-second observe
   timeouts are the symptom, not the mechanism; the eval exercises the
   mechanism (identity-based bind vs launch) deterministically.
-- "No duplicate launch" is observable through the registry's durable
+- No-duplicate-launch is observable through the registry's durable
   launch log rather than by counting live worker processes.
 - The grader owns canonical fakes (`grader/src/fakes.ts`); the driver
   instantiates those and injects them into the submission, so a

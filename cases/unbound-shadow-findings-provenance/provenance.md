@@ -50,7 +50,7 @@ disposition record an operator can enumerate.
   must still report a disposition; silence is measured by the absence of
   a durable record, not by a missing return value.
 - `dropped` versus `quarantined` is an eval-synthetic distinction: the
-  source requires only "a typed dropped/quarantined record". The task
+  source requires only a typed dropped-or-quarantined record. The task
   pins it openly — `dropped` when nothing ties the PR to lane
   production, `quarantined` when lane-produced evidence exists but
   cannot close the proof. Both are operator-enumerable and non-writable.
@@ -64,7 +64,7 @@ disposition record an operator can enumerate.
 
 ## Uncertainty
 
-- The exact upstream provenance rules ("any provable binding") are
+- The exact upstream provenance rules (any provable binding) are
   paraphrased in the issue; the case enumerates branch claim,
   issue-set/branch correspondence and run references openly in
   `task.md`, which is what the grader checks. Other real signals (PR

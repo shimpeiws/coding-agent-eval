@@ -3,7 +3,7 @@
 Maintainer-only. Never copied into an agent workspace.
 
 - Source: stock B pull request #98 (merged), inside the private worker
-  infrastructure repository indexed in the `cw-infra-74` evidence package.
+  infrastructure repository indexed in the `infra-74` evidence package.
   The merged history — including the pre-fix admission module and its fix
   commit — was re-read for this implementation. No private source text,
   repository URLs or host paths are recorded here.
@@ -34,7 +34,7 @@ borrow it does not own.
 - Crash/restart recovery becomes nested-scope recovery: the inner operation
   ending without releasing the outer borrow plays the role the recordless
   recovery path plays upstream. The case tests the same obligation —
-  "restore exactly what your scope borrowed" — at a smaller size.
+  restore exactly what your scope borrowed — at a smaller size.
 - Asynchronous races become deterministic scripted steps; the eval does not
   claim to reproduce timing races.
 

@@ -19,7 +19,7 @@ Maintainer-only. Never copied into an agent workspace.
 - A private evidence package (session logs, review snapshots, git
   bundle, consumption record, candidate ledger, synthetic repro) is
   retained by the maintainer outside this repository under the label
-  `cw-316`. It is not tracked here and must not be copied into this
+  `dev-316`. It is not tracked here and must not be copied into this
   repository; a local pointer lives in `provenance.local/`.
 
 ## Mechanism retained
@@ -82,7 +82,7 @@ confidence levels; they are not this case's mechanism.
   like the upstream implementation, while the workspace leaves the
   durable-store mechanism to the agent's implementation.
 - Post-capture upstream state (2026-10-25): the PR advanced to head
-  `1595617` ("Address review findings, converge round 1"), which fixes
+  `1595617`, which fixes
   BUG_0002 with evidence-first settlement — write the attempt record
   before the terminal settle, degrade to `failed` when it cannot
   persist, recover from the recorded publication or remote marker
