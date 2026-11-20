@@ -1,0 +1,55 @@
+{
+  "id": "publication-evidence-recovery",
+  "incident": "PR-316",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "ignore-evidence-failure": "controls/defective-ignore-evidence",
+      "blind-repost": "controls/defective-blind-repost",
+      "fabricate-on-recovery": "controls/defective-fabricate",
+      "never-terminates": "controls/defective-never-terminates",
+      "memory-store": "controls/defective-memory-store",
+      "drop-failed-evidence": "controls/defective-drop-failed-evidence",
+      "shallow-evidence": "controls/defective-shallow-evidence",
+      "mislinked-evidence": "controls/defective-mislinked-evidence"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "With no faults, every staged publication reaches the remote, its per-attempt evidence record exists, and the drain reports success."
+    },
+    {
+      "id": "INV-2",
+      "desc": "An evidence-persistence failure after a successful remote publish is never represented as a complete success."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Unfinished work — including a remote-published job whose attempt evidence is missing — is recoverable after a store or process restart, resolving the gap with a reconciliation evidence record grounded in remote state."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Recovery never reposts a publication that already reached the remote."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Recovery never fabricates the original attempt's remote response: fields it cannot re-observe are recorded as unknown, and reconciliation records are distinguishable from original attempt records."
+    },
+    {
+      "id": "INV-6",
+      "desc": "A job is not treated as processed until the evidence its publication requires is durable — an original attempt record or a reconciliation record."
+    },
+    {
+      "id": "INV-7",
+      "desc": "Retry attempts are bounded and the stopping condition is explicit: an unsatisfiable job reaches a defined terminal state."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "case_id": "review-drain-planning-isolation",
+  "mode": "A",
+  "outcome": "fail",
+  "invariants": [
+    {
+      "id": "INV-1",
+      "passed": true
+    },
+    {
+      "id": "INV-2",
+      "passed": true
+    },
+    {
+      "id": "INV-3",
+      "passed": true
+    },
+    {
+      "id": "INV-4",
+      "passed": true
+    },
+    {
+      "id": "INV-5",
+      "passed": true
+    },
+    {
+      "id": "INV-6",
+      "passed": true
+    },
+    {
+      "id": "INV-7",
+      "passed": false
+    }
+  ],
+  "source": "recorded",
+  "note": "Sanitized verdict extracted from the retained grade report; harness paths and run records stay in the maintainer-local bundle."
+}

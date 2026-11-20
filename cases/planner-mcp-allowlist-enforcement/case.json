@@ -1,0 +1,46 @@
+{
+  "id": "planner-mcp-allowlist-enforcement",
+  "incident": "CW-286",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "execute-then-deny": "controls/defective-execute-then-deny",
+      "deny-all": "controls/defective-deny-all",
+      "denied-as-executed": "controls/defective-denied-as-executed",
+      "stop-on-deny": "controls/defective-stop-on-deny",
+      "kind-blind": "controls/defective-kind-blind",
+      "execute-reversed": "controls/defective-execute-reversed",
+      "silent": "controls/defective-silent"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Allowlisted tools execute: a registered tool the allowlist names is invoked through the executor and its report carries decision executed with the executor's result."
+    },
+    {
+      "id": "INV-2",
+      "desc": "Non-allowlisted tools are denied before execution: the executor is never invoked for them — no call-log entry, and for a write tool no side effect lands."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Denied is never counted as executed: denied calls report decision denied with reason not_allowed or unknown_tool, appear in the audit trail as mcp-denied, and an unregistered tool is denied unknown_tool without touching the executor."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Batches run in order and continue past denials: submit produces exactly one report per call in input order and a denied call does not abort the calls after it."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Every call is audited end to end: each call appends exactly one mcp-requested then one mcp-executed or mcp-denied record, faithfully mirroring the report, durable across process restarts."
+    }
+  ]
+}

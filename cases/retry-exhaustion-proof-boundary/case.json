@@ -1,0 +1,44 @@
+{
+  "id": "retry-exhaustion-proof-boundary",
+  "incident": "HS-506",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "verdict-blind": "controls/defective-verdict-blind",
+      "stale-marker": "controls/defective-stale-marker",
+      "no-reset": "controls/defective-no-reset",
+      "silent": "controls/defective-silent",
+      "relaunch": "controls/defective-relaunch"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "A run whose current incarnation carries durable exhaustion proof — a blocked_env verdict plus an exhaustion marker stamped only by the exhaustion branch — is authorized for operator re-enqueue."
+    },
+    {
+      "id": "INV-2",
+      "desc": "A nonzero retry count or transient-failure entries alone never authorize; a worker-controlled fix_env verdict after consumed retries is refused."
+    },
+    {
+      "id": "INV-3",
+      "desc": "A fresh remote launch stamps attempts_reset at a new incarnation and clears carried retry state; stale attempts and stale exhaustion markers never authorize the new incarnation."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Every re-enqueue decision leaves a typed enumerable audit record carrying runId, incarnation, decision and reason — refusals included, nothing is silent."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Re-launching an already-remote incarnation is a no-op: no duplicate provisioner directive and no incarnation drift."
+    }
+  ]
+}

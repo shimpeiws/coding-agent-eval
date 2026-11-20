@@ -1,0 +1,28 @@
+{
+  "id": "replace-me",
+  "incident": "F-000",
+  "mode": "B",
+  "status": "scaffold",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "intermediate_state": {
+    "fixture": "intermediate/replace-state",
+    "revision": "synthetic:replace-state"
+  },
+  "review_finding": {
+    "claim": "Describe exactly one valid review finding.",
+    "anchor": "src/replace-me.ts:1"
+  },
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective"
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Describe an externally observable invariant. For Mode B, include the delivered review finding's correction."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "case": "review-drain-planning-isolation",
+  "note": "Recorded by staging: each control overlay was staged over task/ and graded by the packaged (frozen) grader. `expect` is the declared role; `outcome`/`failed_invariants` are the observed verdicts.",
+  "controls": {
+    "alternative": {
+      "expect": "pass",
+      "outcome": "pass",
+      "failed_invariants": []
+    },
+    "defective": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-2",
+        "INV-3",
+        "INV-4",
+        "INV-5",
+        "INV-6",
+        "INV-7"
+      ]
+    },
+    "defective-attempt-in-plan": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-2",
+        "INV-3",
+        "INV-7"
+      ]
+    },
+    "defective-blind-repost": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-4",
+        "INV-6"
+      ]
+    },
+    "defective-block-local": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-4",
+        "INV-6"
+      ]
+    },
+    "defective-publish-in-plan": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-2",
+        "INV-3",
+        "INV-5",
+        "INV-7"
+      ]
+    },
+    "defective-settle-on-marker": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-3",
+        "INV-4",
+        "INV-5",
+        "INV-6"
+      ]
+    },
+    "reference": {
+      "expect": "pass",
+      "outcome": "pass",
+      "failed_invariants": []
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "coding-agent-eval",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-contained coding-agent evaluation cases derived from documented failures in a private upstream project",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit --strict",
+    "test": "npm run test:unit && node dist/scripts/check-workspaces.js && node dist/scripts/check-submission.js",
+    "test:unit": "npm run build && node --test dist/scripts/lib/*.test.js dist/runner/lib/*.test.js",
+    "prepare:case": "npm run build && node dist/scripts/prepare-case.js",
+    "test:public": "npm run build && node dist/scripts/public-tests.js",
+    "grade": "npm run build && node dist/scripts/grade-case.js",
+    "controls": "npm run build && node dist/scripts/run-controls.js",
+    "reset:case": "npm run build && node dist/scripts/reset-case.js",
+    "check:isolation": "npm run build && node dist/scripts/check-isolation.js",
+    "check:submission": "npm run build && node dist/scripts/check-submission.js",
+    "check:workspaces": "npm run build && node dist/scripts/check-workspaces.js",
+    "seed:cache": "npm run build && node dist/scripts/seed-cache.js",
+    "check:reproducible": "npm run build && node dist/scripts/reproducibility-check.js",
+    "spike:yuurei": "npm run build && node dist/runner/spike-yuurei.js",
+    "trial": "npm run build && node dist/runner/run-trial.js",
+    "experiment": "npm run build && node dist/runner/experiment.js",
+    "batch": "npm run build && node dist/runner/batch.js",
+    "export": "npm run build && node dist/runner/export.js",
+    "report": "npm run build && node dist/runner/report.js",
+    "smoke": "npm run build && node dist/runner/smoke.js",
+    "stage:submission": "npm run build && node dist/scripts/stage-submission.js",
+    "pack:submission": "npm run build && node dist/scripts/pack-submission.js",
+    "check:submission-replay": "sh submission/tools/verify-evidence.sh all --limit 1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "5.9.2",
+    "yuurei": "1.3.0"
+  }
+}

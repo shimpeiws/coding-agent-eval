@@ -1,0 +1,49 @@
+{
+  "id": "durable-profile-recovery-consumption",
+  "incident": "HS-515",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "defer-consume": "controls/defective-defer-consume",
+      "launch-consume": "controls/defective-launch-consume",
+      "no-binding": "controls/defective-no-binding",
+      "reusable": "controls/defective-reusable",
+      "refuse-on-full": "controls/defective-refuse-on-full",
+      "ordinary-gated": "controls/defective-ordinary-gated"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Deferred work retains valid recovery intent: a capacity-deferred recovery item keeps its intent pending, and a later dispatch with free capacity launches it under that same intent."
+    },
+    {
+      "id": "INV-2",
+      "desc": "A failed launch does not consume recovery approval: a thrown spawn leaves the intent pending and the item reports launch-failed, and a retry with a working launcher consumes the same intent."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Consumption is bound to an actual launch: one approval launches at most one worker, the spawned worker carries the intent id, the ledger records consumption only for launched work, and reuse is refused."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Changed or unapproved targets refuse safely: unknown, consumed, profile-mismatched, missing, or unexpected intents produce the documented refusal reason and leave the ledger and launcher untouched."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Ordinary work is unaffected by recovery rules: it launches without touching the ledger and without carrying an intent."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Restart and replay converge deterministically: identical fresh runs produce identical reports, and repeated dispatch over the evolved state reaches a stable outcome set with consumed intents refusing reuse."
+    }
+  ]
+}

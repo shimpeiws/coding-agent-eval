@@ -1,0 +1,15 @@
+title = "coding-agent-eval"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic canary values used by graders and fixtures"
+paths = [
+  '''(^|/)grader/''',
+  '''(^|/)controls/''',
+]
+regexes = [
+  '''CANARY_[A-Z0-9_]+''',
+  '''canary-secret-value''',
+]

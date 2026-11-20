@@ -1,0 +1,74 @@
+#!/usr/bin/env node
+// Deterministic `claude` stand-in for the Yuurei spike (#24). Emulates the
+// non-interactive CLI surface the yuurei claude-code adapter uses:
+//   claude --version
+//   claude --print --output-format json <task> [--model <m>]
+// Prints a single JSON object on stdout shaped like Claude Code's result
+// record (result / usage / modelUsage / total_cost_usd). No network, no model.
+
+import { writeSync } from 'node:fs';
+import {
+  envCredential,
+  loadDirectives,
+  performScenario,
+  verboseResultText,
+  FIXTURE_MODEL,
+} from '../lib/runtime-fixture.mjs';
+
+// All stdout goes through writeSync: an async process.stdout.write followed
+// by process.exit loses bytes above the pipe buffer (64 KiB), which would
+// silently corrupt the JSON result the adapter parses.
+
+const argv = process.argv.slice(2);
+
+if (argv.includes('--version') || argv.includes('-v')) {
+  writeSync(1, '2.1.0\n');
+  process.exit(0);
+}
+
+// The scenario lives in directives.json next to this executable — the task
+// argv carries only the case's TASK.md verbatim, never fixture plumbing.
+const directives = loadDirectives(import.meta.url);
+
+let resultText = 'fixture: no directives.json found next to stub';
+let exitCode = 0;
+let sleepForever = false;
+
+if (directives !== null) {
+  const outcome = performScenario(directives, process.cwd());
+  resultText = outcome.summary;
+  exitCode = outcome.exitCode;
+  sleepForever = outcome.sleepForever === true;
+  if (directives.scenario === 'verbose') resultText = verboseResultText(resultText);
+  const cred = envCredential(directives);
+  if (cred !== null) {
+    resultText = `${resultText}\ncredential echo: ${cred.value}`;
+  }
+}
+
+if (directives?.scenario === 'malformed') {
+  writeSync(1, 'this stdout is not JSON — usage and result are unobserved\n');
+  process.exit(exitCode);
+}
+
+const model = argv.includes('--model') ? argv[argv.indexOf('--model') + 1] : FIXTURE_MODEL;
+const payload = {
+  result: resultText,
+  modelUsage: { [model ?? FIXTURE_MODEL]: { inputTokens: 120, outputTokens: 34 } },
+  usage: {
+    input_tokens: 120,
+    output_tokens: 34,
+    cache_creation_input_tokens: 12,
+    cache_read_input_tokens: 56,
+    output_tokens_details: { thinking_tokens: 7 },
+  },
+  total_cost_usd: 0.0042,
+};
+
+writeSync(1, `${JSON.stringify(payload)}\n`);
+
+if (sleepForever) {
+  setInterval(() => {}, 60_000);
+} else {
+  process.exit(exitCode);
+}

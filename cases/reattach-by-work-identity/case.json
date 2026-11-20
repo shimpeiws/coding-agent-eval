@@ -1,0 +1,46 @@
+{
+  "id": "reattach-by-work-identity",
+  "incident": "HS-507",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "slug-authority": "controls/defective-slug-authority",
+      "duplicate-launch": "controls/defective-duplicate-launch",
+      "pr-blind": "controls/defective-pr-blind",
+      "failed-candidate": "controls/defective-failed-candidate",
+      "refusal-spoof": "controls/defective-refusal-spoof",
+      "no-rebind": "controls/defective-no-rebind",
+      "silent": "controls/defective-silent"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Reattach binds by work identity: a run whose issue set covers the card's issues is a legitimate attach even when its slug names another group, and a run whose slug matches but whose issues do not is never bound."
+    },
+    {
+      "id": "INV-2",
+      "desc": "A bound PR's closing-issue list is authoritative identity proof, and only running runs are candidates — completed or failed runs are never reattached."
+    },
+    {
+      "id": "INV-3",
+      "desc": "No duplicate launch: a matching running run yields attached with zero launches; when nothing matches, exactly one new run is launched and bound."
+    },
+    {
+      "id": "INV-4",
+      "desc": "A reattach binds durably and idempotently: a repeated call reports already_attached with zero launches within a lifetime and across a restart, and state gates refuse non-pending or unknown cards without launching."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Every reattach call — attach, launch, idempotent no-op and refusal alike — appends exactly one faithful durable decision record."
+    }
+  ]
+}

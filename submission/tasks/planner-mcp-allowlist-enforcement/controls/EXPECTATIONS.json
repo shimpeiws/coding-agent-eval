@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "case": "planner-mcp-allowlist-enforcement",
+  "note": "Recorded by staging: each control overlay was staged over task/ and graded by the packaged (frozen) grader. `expect` is the declared role; `outcome`/`failed_invariants` are the observed verdicts.",
+  "controls": {
+    "alternative": {
+      "expect": "pass",
+      "outcome": "pass",
+      "failed_invariants": []
+    },
+    "defective": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-1",
+        "INV-2",
+        "INV-3",
+        "INV-4",
+        "INV-5"
+      ]
+    },
+    "defective-denied-as-executed": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-3",
+        "INV-4"
+      ]
+    },
+    "defective-deny-all": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-1",
+        "INV-2",
+        "INV-4"
+      ]
+    },
+    "defective-execute-reversed": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-4"
+      ]
+    },
+    "defective-execute-then-deny": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-1",
+        "INV-2",
+        "INV-4"
+      ]
+    },
+    "defective-kind-blind": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-1"
+      ]
+    },
+    "defective-silent": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-5"
+      ]
+    },
+    "defective-stop-on-deny": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-2",
+        "INV-4",
+        "INV-5"
+      ]
+    },
+    "reference": {
+      "expect": "pass",
+      "outcome": "pass",
+      "failed_invariants": []
+    }
+  }
+}

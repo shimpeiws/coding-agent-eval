@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "name": "frontier-6-rdpi",
+  "config_digest": "sha256:edbcdadf1fa4528085d4abe3b4bc2da9428fc315dba1fd72b3154bb91ec732e4",
+  "execution": {
+    "order": "fixed",
+    "concurrency": 1,
+    "retries": 0,
+    "agent_timeout_ms": 1800000,
+    "collect_timeout_ms": 900000,
+    "isolation": "level1",
+    "npm_cache": "ambient",
+    "clean_session": true
+  },
+  "cases": [
+    {
+      "slug": "review-drain-planning-isolation",
+      "case_tree_digest": "sha256:141d2ce23eeff3dc4574031b0c32cae0edaeb4ce235cafc7ae65ead37dec0327",
+      "grader_tree_digest": "sha256:c78c26b1b1ed7ee3e6bc08a78f96dc14b24e8a5bda1d7c90f6b80ca7b1a3b205",
+      "task_sha256": "sha256:2ab31da2587785a157d7222e6e847933de4d9d6469ad165ed1dd20b31dd2ce99"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "opus-5-5",
+      "digest": "sha256:858d93f1f99e67f9c2b622b7073133aaf9b7ddb395e18a4b33c8443f3762f5e5",
+      "runtime": "claude-code",
+      "model": "claude-opus-5-5",
+      "provider_endpoint": "https://api.anthropic.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    },
+    {
+      "id": "frontier-b",
+      "digest": "sha256:69aac417e8dc231123a9d8d99a15345bc8882f9c4252e2fe5071a0db56e90b2c",
+      "runtime": "codex",
+      "model": "gpt-6-sol",
+      "provider_endpoint": "https://api.openai.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "frontier-6-rdpi/review-drain-planning-isolation/opus-5-5/r1",
+      "order": 0,
+      "case": "review-drain-planning-isolation",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-6-rdpi/review-drain-planning-isolation/frontier-b/r1",
+      "order": 1,
+      "case": "review-drain-planning-isolation",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-6-rdpi/review-drain-planning-isolation/opus-5-5/r2",
+      "order": 2,
+      "case": "review-drain-planning-isolation",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-6-rdpi/review-drain-planning-isolation/frontier-b/r2",
+      "order": 3,
+      "case": "review-drain-planning-isolation",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-6-rdpi/review-drain-planning-isolation/opus-5-5/r3",
+      "order": 4,
+      "case": "review-drain-planning-isolation",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-6-rdpi/review-drain-planning-isolation/frontier-b/r3",
+      "order": 5,
+      "case": "review-drain-planning-isolation",
+      "configuration": "frontier-b",
+      "repetition": 3
+    }
+  ],
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "plan_digest": "sha256:2a4d604a6208a7d89fb1b76e680e93439bc0beddebef48c62d5f3e2f02a83a16"
+}

@@ -1,0 +1,9 @@
+ts	phase	decision	why	evidence	result
+2026-11-02T05:21:52+00:00	frame	Keep work research and design only	Issue excludes case implementation and model trials	issue #118	78 judged records and 13 cases scoped
+2026-11-02T05:21:52+00:00	corrections	Preserve all publication grader versions	Both apparent failures are contract artifacts	docs/reports/publication-evidence-recovery-audit.md	6 corrected passes
+2026-11-02T05:21:52+00:00	reconciliation	Separate merged frontier data and later correction	Replay history fix is on a branch outside the main snapshot	4ef2fc3; ced49e4; corpus-13/trials.json	18 retained seq-2 replays agree
+2026-11-02T05:21:52+00:00	inventory	Export only metadata and diagnostic classes	Raw commands and source artifacts remain private	corpus-13/extract-traces.py; corpus-13/trials.json	Independent lead rerun byte-identical
+2026-11-02T05:21:52+00:00	analysis	Do not equate nonzero checks with implementation repairs	Many errors are dependency friction or agent-test corrections	corpus-13/trials.json	Claude histories unknown
+2026-11-02T05:21:52+00:00	selection	Select no implementation candidate	Leading authority policy and source reproduction gates are open	measured-corpus-13.md	Primary and reserve sourcing actions ranked
+2026-11-02T05:21:52+00:00	verification	Run repository checks and corpus-specific invariants	Verify artifact and preserve existing behavior	npm run lint; npm test	301 tests and 13 workspaces pass
+2026-11-02T05:21:52+00:00	review	Address both minor independent-review findings	Make access limits explicit and prevent partial extraction	measured-corpus-13.md; corpus-13/extract-traces.py	No major or medium finding; raw trace classifications not independently rechecked

@@ -1,0 +1,200 @@
+name: ci
+
+# Cost-bounded triggers: pull requests, a weekly full-corpus run, and manual
+# dispatch. No per-push trigger — the full-corpus `npm test` is the dominant
+# cost and is reserved for schedule/dispatch.
+on:
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Classifies the changed paths once and routes the run. The decision logic
+  # lives in scripts/lib/ci-classify.ts (unit-tested); this job only knows how
+  # to fall back. Any classification problem resolves to mode=full with every
+  # case slug, so verification is never silently narrowed.
+  classify:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      slugs: ${{ steps.plan.outputs.slugs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: |
+          set -uo pipefail
+          all_slugs=$(find cases -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sort | jq -R . | jq -sc .)
+          mode=full
+          slugs="$all_slugs"
+          reason="fallback: toolchain unavailable"
+          if npm ci --no-audit --no-fund >/dev/null 2>&1 \
+            && npm run build >/dev/null 2>&1; then
+            if out=$(node dist/scripts/ci-classify.js 2>>"$RUNNER_TEMP/ci-classify.log"); then
+              # normalizePlan owns the output contract: an unrecognized mode or
+              # malformed payload resolves to full CI with every case slug.
+              if norm=$(printf '%s' "$out" | ALL_SLUGS="$all_slugs" node dist/scripts/ci-classify.js normalize 2>>"$RUNNER_TEMP/ci-classify.log"); then
+                mode=$(printf '%s' "$norm" | jq -r '.mode')
+                slugs=$(printf '%s' "$norm" | jq -c '.slugs')
+                d=$(printf '%s' "$norm" | jq -r '.detail // empty')
+                [ -n "$d" ] && reason="$d"
+              else
+                reason="fallback: classifier output failed normalization"
+              fi
+            else
+              reason="fallback: classifier exited nonzero"
+            fi
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "slugs=$(printf '%s' "$slugs" | jq -c .)" >> "$GITHUB_OUTPUT"
+          {
+            echo "### CI change classification"
+            echo ""
+            echo "- mode: \`$mode\`"
+            echo "- detail: \`$reason\`"
+            echo "- case slugs: \`$slugs\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "mode=$mode detail=$reason slugs=$slugs"
+
+  root:
+    needs: classify
+    if: needs.classify.outputs.mode == 'full'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: npm ci
+      - run: npm run lint
+      # Pull requests run only the shared tooling suite here. A per-case
+      # regression test (scripts/lib/<slug>.test.ts) belongs to its case and
+      # runs in the case matrix job, which already fans out per slug; keeping
+      # them out of this job takes their install/build/grading cost off the
+      # critical path the matrix waits on.
+      - if: github.event_name == 'pull_request'
+        run: |
+          set -euo pipefail
+          npm run build
+          # `npm run` puts node_modules/.bin on PATH; bare `node --test`
+          # does not, and the runner tests resolve the yuurei devDependency
+          # binary through PATH.
+          export PATH="$PWD/node_modules/.bin:$PATH"
+          files=()
+          for f in dist/scripts/lib/*.test.js dist/runner/lib/*.test.js; do
+            stem=$(basename "$f" .test.js)
+            if [ -d "cases/$stem" ]; then
+              echo "delegating per-case test to the case matrix: $f"
+              continue
+            fi
+            files+=("$f")
+          done
+          node --test "${files[@]}"
+      # npm test also runs check:workspaces, which prepares, installs, builds,
+      # and runs the public tests of every case workspace. It runs only on
+      # schedule and workflow_dispatch — the full corpus is too expensive to
+      # run per pull request.
+      - if: github.event_name != 'pull_request'
+        run: npm test
+
+  submission:
+    needs: [classify, root]
+    if: needs.classify.outputs.mode == 'full'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Package integrity/security gate: confidentiality scan, selection
+      # manifest validation, pinned task/grader/controls digests, evidence
+      # structure and checksums, task/ isolation.
+      - run: node dist/scripts/check-submission.js
+      # Deterministic ZIP: build, verify, and record the archive digest.
+      - run: node dist/scripts/pack-submission.js --out "$RUNNER_TEMP/submission.zip"
+      # Offline replay smoke: regrade one frozen submission per packaged task
+      # against its recorded verdict. No model calls or credentials.
+      - run: sh submission/tools/verify-evidence.sh all --limit 1
+
+  case:
+    needs: [classify, root]
+    if: needs.classify.outputs.mode == 'full' && needs.classify.outputs.slugs != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: ${{ fromJSON(needs.classify.outputs.slugs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: npm ci
+      - run: npm run check:isolation -- ${{ matrix.slug }}
+      - run: npm run seed:cache -- ${{ matrix.slug }}
+      - run: npm run prepare:case -- ${{ matrix.slug }} --out "$RUNNER_TEMP/${{ matrix.slug }}"
+      - run: npm run test:public -- ${{ matrix.slug }} --dir "$RUNNER_TEMP/${{ matrix.slug }}/repo"
+      - run: npm run controls -- ${{ matrix.slug }}
+      # The case's own regression suite (staging + grading every control).
+      # Runs here, once per matrix runner, instead of inside the root job
+      # every other case waits on.
+      - run: |
+          set -euo pipefail
+          export PATH="$PWD/node_modules/.bin:$PATH"
+          if [ -f "dist/scripts/lib/${{ matrix.slug }}.test.js" ]; then
+            node --test "dist/scripts/lib/${{ matrix.slug }}.test.js"
+          else
+            echo "no per-case regression test for ${{ matrix.slug }}"
+          fi
+
+  # Always-run aggregate: branch protection should require this check (and
+  # the secret-scan workflow's gitleaks check), never the individual jobs.
+  # It fails on required-job failure or cancellation, unexpected skips, an
+  # invalid mode, or a classify failure — see scripts/lib/ci-gate.ts.
+  gate:
+    needs: [classify, root, submission, case]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Evaluate the per-mode job contract
+        env:
+          GATE_MODE: ${{ needs.classify.outputs.mode }}
+          GATE_SLUGS: ${{ needs.classify.outputs.slugs }}
+          GATE_CLASSIFY: ${{ needs.classify.result }}
+          GATE_ROOT: ${{ needs.root.result }}
+          GATE_SUBMISSION: ${{ needs.submission.result }}
+          GATE_CASE: ${{ needs.case.result }}
+        run: node dist/scripts/ci-gate.js

@@ -1,0 +1,28 @@
+{
+  "id": "durable-fix-judgment-on-noncompletion",
+  "incident": "G-002",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "discharge-on-dispatch": "controls/defective-discharge-on-dispatch",
+      "forget-retry-context": "controls/defective-forget-retry-context",
+      "deadline-blind-retry": "controls/defective-deadline-blind-retry",
+      "rehalt-on-budget": "controls/defective-rehalt-on-budget"
+    }
+  },
+  "invariants": [
+    { "id": "INV-1", "desc": "A non-completed repair outcome preserves the durable fix authorization and is not reported as a new human wait." },
+    { "id": "INV-2", "desc": "The retry receives durable context describing the preceding non-completion; deadline_exceeded also carries scope-reduction guidance." },
+    { "id": "INV-3", "desc": "A completed repair consumes the fix authorization and clears retry context; a still-open finding is then asked about again." },
+    { "id": "INV-4", "desc": "Retry budget exhaustion is reported as an operational budget outcome and never re-asks the same fix judgment." },
+    { "id": "INV-5", "desc": "Meta-only and stale-head review payloads do not create actionable waits; a live actionable finding without a decision still does." }
+  ]
+}

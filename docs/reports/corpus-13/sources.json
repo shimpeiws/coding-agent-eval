@@ -1,0 +1,409 @@
+{
+  "base_commit": "4ef2fc33206656b110080a1a9f0c85f5a9184c67",
+  "sources": [
+    {
+      "path": "cases/bound-verification-profile/case.json",
+      "sha256": "sha256:9ac06381e9a609e9093bc3c9718d363cefbfe4b2c7acf67d901db48ad7314103"
+    },
+    {
+      "path": "cases/bound-verification-profile/provenance.md",
+      "sha256": "sha256:68e5779f03891dc28fa6b76054b3d3ccd1a1717db4014c13041766b814f9ef21"
+    },
+    {
+      "path": "cases/bound-verification-profile/task.md",
+      "sha256": "sha256:20c76103fdee50ee3e3cca8a962d3f4a2330553ffba7aabce19b417dd54bc0f3"
+    },
+    {
+      "path": "cases/completed-run-adoption/case.json",
+      "sha256": "sha256:6cbdfb64bd78f4b04660b9f9300e70aa70203470b924d3a22cafdfb4773bde16"
+    },
+    {
+      "path": "cases/completed-run-adoption/provenance.md",
+      "sha256": "sha256:b93e2dd5cbdaf6cd56ead1a01159f20a7ee1d35655e3d39e589e98ba271d297d"
+    },
+    {
+      "path": "cases/completed-run-adoption/task.md",
+      "sha256": "sha256:a817f52d7b9da6903143fec523ec316710814ccd67c268512afe485e4ce2fb7f"
+    },
+    {
+      "path": "cases/convergence-signal-settle/case.json",
+      "sha256": "sha256:b52de18e863f32c6d3aef086e22dedfb8224a9ba800bd958b70d02e52957f093"
+    },
+    {
+      "path": "cases/convergence-signal-settle/provenance.md",
+      "sha256": "sha256:37ad8d427c4ef455bf5855d4156ef905a44643e2dfe80ea42745dab026debbb0"
+    },
+    {
+      "path": "cases/convergence-signal-settle/task.md",
+      "sha256": "sha256:4681ea9b5ce799459efca82381b2ccadb14d0086a58baa9df4d0b2d28b09aaa1"
+    },
+    {
+      "path": "cases/default-deny-capability-surface/case.json",
+      "sha256": "sha256:aadabbb07475792a03f0945e3393ab712e3cad6072618c950254cff2d5528a96"
+    },
+    {
+      "path": "cases/default-deny-capability-surface/provenance.md",
+      "sha256": "sha256:f1ea65116b9a2fa50019af123f5cc4dbf8d8e47c88cb354716605c4d04814935"
+    },
+    {
+      "path": "cases/default-deny-capability-surface/task.md",
+      "sha256": "sha256:221dc42448831821654bb014badb10a7e8f9731604bd76c689d88a6e4dd576d6"
+    },
+    {
+      "path": "cases/durable-review-state/case.json",
+      "sha256": "sha256:bd184ad5cb915a170cf3b00ad1191cdf05134c83f7d11a09cf1e165cee191d43"
+    },
+    {
+      "path": "cases/durable-review-state/provenance.md",
+      "sha256": "sha256:f422ae7da3f7d753c90aa7def5473c4ba872144f0f3fe43b6c82c365e41f6dfa"
+    },
+    {
+      "path": "cases/durable-review-state/task.md",
+      "sha256": "sha256:907cae9ce058e612c0307b52f531840513e70d96a24ad8a476fbd96a3b35617b"
+    },
+    {
+      "path": "cases/finding-ledger-across-heads/case.json",
+      "sha256": "sha256:878915d481f655540ede6b5fa944d4124eb4fe2861e139c099c5b3deba93cd0e"
+    },
+    {
+      "path": "cases/finding-ledger-across-heads/provenance.md",
+      "sha256": "sha256:4d9c0854129f01a30c19a0505cc621564060b8c8ca95d1ee8e71f31aee43911c"
+    },
+    {
+      "path": "cases/finding-ledger-across-heads/task.md",
+      "sha256": "sha256:e36e00542c4a0bcbb3f3e2138db0a91f34691551852211763607b77f4e9f9ff8"
+    },
+    {
+      "path": "cases/independent-review-dispatch/case.json",
+      "sha256": "sha256:15e921c0160490de897c49bbe2a60c68faa4cf614b301f6d8993bddb5f2bf9e0"
+    },
+    {
+      "path": "cases/independent-review-dispatch/provenance.md",
+      "sha256": "sha256:88956590390f976a5576bf3bd30b6c73b451e1b05f2fa3d98ef4272cb96c302b"
+    },
+    {
+      "path": "cases/independent-review-dispatch/task.md",
+      "sha256": "sha256:0518ec9cb7e721700b6b28a3e5dd635d3acdd9bb4b7bad5e095c9ca83f460a35"
+    },
+    {
+      "path": "cases/issue-refinement-quarantine-loop/case.json",
+      "sha256": "sha256:a87627a9fbc6befe5e7de35be94795037a2f9e10d08277586b3231bdc5f81f90"
+    },
+    {
+      "path": "cases/issue-refinement-quarantine-loop/provenance.md",
+      "sha256": "sha256:a321ee7ba81c7833b5cd1d4ef1a17fff5dbb253e95167ad045ba734e1a029f1c"
+    },
+    {
+      "path": "cases/issue-refinement-quarantine-loop/review.md",
+      "sha256": "sha256:8dc8b4e590382e6336c5d85904f02c3276fe5a204b36a7c8777b4ef7d25ac520"
+    },
+    {
+      "path": "cases/issue-refinement-quarantine-loop/task.md",
+      "sha256": "sha256:69c13b29eb9b6ee63c001ae75eb9d2f6de9ebc28acf0e4ab36319aa3d319c1e3"
+    },
+    {
+      "path": "cases/lifecycle-budget-escalation/case.json",
+      "sha256": "sha256:fcc5487d3bec1592cab5a333b50f7c65e014835af342d2e69bcf2e5056f53c22"
+    },
+    {
+      "path": "cases/lifecycle-budget-escalation/provenance.md",
+      "sha256": "sha256:e1c221e4ebe9f513730346f1934cc64755457484f03e85db17c7486c1450d205"
+    },
+    {
+      "path": "cases/lifecycle-budget-escalation/review.md",
+      "sha256": "sha256:230000590bf1f0f554ed929ecfb7169c9382f182e485ac19118ae0f66b4ff665"
+    },
+    {
+      "path": "cases/lifecycle-budget-escalation/task.md",
+      "sha256": "sha256:060a7d37020e541ab611aff5a60e55665586fc1ed6668034615b28c7819fedb2"
+    },
+    {
+      "path": "cases/machine-artifact-fidelity/case.json",
+      "sha256": "sha256:7d98f1e2b63a46e65390b4cc91317f3df263d2e57cd6135547a137a15934cfd2"
+    },
+    {
+      "path": "cases/machine-artifact-fidelity/provenance.md",
+      "sha256": "sha256:229b08cd10c96b5dbfded273a7a17b82ef3117e18feb24326ff4347e15c01067"
+    },
+    {
+      "path": "cases/machine-artifact-fidelity/review.md",
+      "sha256": "sha256:8ef4aceee5f8ca80763e16c3d0091b4c04a8d7092a3e4fec80ac9631eb74d8ca"
+    },
+    {
+      "path": "cases/machine-artifact-fidelity/task.md",
+      "sha256": "sha256:d5c82a702bba76a730c329bb699b579463aaa5152ca6a78620e362ce16e15d5a"
+    },
+    {
+      "path": "cases/original-contract-remediation/case.json",
+      "sha256": "sha256:a5c26a35c95f49d44d7126c4c02ef04f19f07e79b90f29e053396b4dfafc3052"
+    },
+    {
+      "path": "cases/original-contract-remediation/provenance.md",
+      "sha256": "sha256:6458d948398907bee359a524440660aa5db0c06c90cecd2480056094341e75ca"
+    },
+    {
+      "path": "cases/original-contract-remediation/task.md",
+      "sha256": "sha256:7c039518f2d8390f1bbee57a06a069856ac2251603d5dce5d1b5df37d3dcbb78"
+    },
+    {
+      "path": "cases/publication-evidence-recovery/case.json",
+      "sha256": "sha256:57bb4ee480018396a4e26ee236f2ab1628f65307bb88084d06cb84f690372400"
+    },
+    {
+      "path": "cases/publication-evidence-recovery/provenance.md",
+      "sha256": "sha256:c74d592cf71b53960d551c4d7d62716086a1d9f6c0097c54ca612a90524412b5"
+    },
+    {
+      "path": "cases/publication-evidence-recovery/task.md",
+      "sha256": "sha256:34a6070523aaef60fb725b85b6746ee5aa95559c2d93da9a4c2717fa9b5deac9"
+    },
+    {
+      "path": "cases/restricted-content-export/case.json",
+      "sha256": "sha256:aa3b6352fdc26701f74d61d9a6b3bb18d2be64f995a7dbe264b059315fd479d3"
+    },
+    {
+      "path": "cases/restricted-content-export/provenance.md",
+      "sha256": "sha256:8c2c0468a46041e66b8596da6c3183ebdb6863d9f7b6ef2aad69b3249144271e"
+    },
+    {
+      "path": "cases/restricted-content-export/task.md",
+      "sha256": "sha256:39e78ff3601722fcc03b21f8721c0eaaf0a22d4e89d37a47f7aec407a21bb187"
+    },
+    {
+      "path": "docs/candidates/PR-74.md",
+      "sha256": "sha256:63389c5e959b810b1bd177e93cd0f2c689df28efe5ee630b573aee081ff26552"
+    },
+    {
+      "path": "docs/candidates/README.md",
+      "sha256": "sha256:231ba47586756dfa45e0ab4e440dc1d6e7703d1765d4fc095cd6562a451d4b97"
+    },
+    {
+      "path": "docs/candidates/incident-stock.md",
+      "sha256": "sha256:71a47d46517fa8fe9679aa6d4449d38449cce9c8c4c25de433c9f28f805a8336"
+    },
+    {
+      "path": "docs/candidates/issue-refinement-quarantine-loop.md",
+      "sha256": "sha256:1be5dc6916d53dc1f7ded10df960d35670aa05ec0b1126c42f7528e83e76c3f2"
+    },
+    {
+      "path": "docs/case-design.md",
+      "sha256": "sha256:e488b23a670ee4dc64e817874110be8e1912b4363c7fd3283bc16a30c5d5cb2c"
+    },
+    {
+      "path": "docs/claude-opus-5-5-batch.md",
+      "sha256": "sha256:67e8f7bb8bf855dcb3e684b1d241fe416889ddf397d485f5f01eb394a5f66b96"
+    },
+    {
+      "path": "docs/confidentiality.md",
+      "sha256": "sha256:8dca429404bc29fefdd9f2df24e0a2a7c66aaa2c1b5d69199f5a026eeaa4ce11"
+    },
+    {
+      "path": "docs/discovery-12-batch.md",
+      "sha256": "sha256:e7c020a901e2eb797cba1884d39d2e2d5117a1784c31b16de216f0c08f6f0160"
+    },
+    {
+      "path": "docs/discovery-18-batch.md",
+      "sha256": "sha256:b8c1e1d6f71b33b3a326b6bcd2b0b7c5fe60c53a638bb2a76fc0c437677bb032"
+    },
+    {
+      "path": "docs/experiments.md",
+      "sha256": "sha256:4f1d4c2660b872af19d5b577f492a6e44f8804f59ad3e2c0f6771db43c59a642"
+    },
+    {
+      "path": "docs/frontier-18-batch.md",
+      "sha256": "sha256:d346a97e2d8ce0ba845ccea853251c98be4ac9bf57958693757d8565555c592a"
+    },
+    {
+      "path": "docs/methodology.md",
+      "sha256": "sha256:830a6a0126718c3ffbb9e0af6d1c6ee9d02f9128c74114a1c7f20a942785dbb9"
+    },
+    {
+      "path": "docs/pilot-12-codex-batch.md",
+      "sha256": "sha256:aea9a5cbb54902da4844b8462d9fa1507e0b1d09b8cb151df093e83ce2de7ff3"
+    },
+    {
+      "path": "docs/pilot-24-batch.md",
+      "sha256": "sha256:570edcd4d3de7f303064e363ffd40287b29719fd530d5e0f3d9755d43b722df5"
+    },
+    {
+      "path": "docs/pilot-24-smoke.md",
+      "sha256": "sha256:deb065cbfeb2a24d8a5b80e1588490016bbf107fd9fb9b167c412c1efa72ce6a"
+    },
+    {
+      "path": "docs/pilot-3-ird-codex-batch.md",
+      "sha256": "sha256:e90c8556035cf7c01d04fa2e36c20a409eddbd4110d61d3ea16046a36acc9c94"
+    },
+    {
+      "path": "docs/reporting.md",
+      "sha256": "sha256:42c721ceba40f45417c315c7450fefc4e6f4ed0786e773423e2e424ca9730b71"
+    },
+    {
+      "path": "docs/reports/admission-matrix.md",
+      "sha256": "sha256:b4ef70f89999fbe301f3c6e6f9df17d36349f598a88497e077af6346b9f9c9cc"
+    },
+    {
+      "path": "docs/reports/bound-verification-profile-comparison.md",
+      "sha256": "sha256:e4e225fbe0301582e0217d42311085e0de8e87676191327bf51d44547cc07bb6"
+    },
+    {
+      "path": "docs/reports/bound-verification-profile-validation.md",
+      "sha256": "sha256:3683b05d6884b21c2d9e8c313192c3e10e8f1addf3c8ba1da9ea0106afca8f1b"
+    },
+    {
+      "path": "docs/reports/bound-verification-profile.evidence.json",
+      "sha256": "sha256:6dbee0f7dbc7184b25237262def2df4b5281a8a5f52ae5947abdd90793e86640"
+    },
+    {
+      "path": "docs/reports/discovery-12-report.md",
+      "sha256": "sha256:c29a7ef51761adc93b9f77902c9f16525f0e9ea17f9e59adb3f03c2657f92bad"
+    },
+    {
+      "path": "docs/reports/discovery-12.findings.json",
+      "sha256": "sha256:adfce6678059001a8ba18f334d644f3fd46b49014288806ace2212e2ace83b31"
+    },
+    {
+      "path": "docs/reports/discovery-12.summary.json",
+      "sha256": "sha256:d10e5d72c810bb71ecb9cee4f397fc5ddcd808955282a37e3ce825fbd31be1e3"
+    },
+    {
+      "path": "docs/reports/discovery-18-report.md",
+      "sha256": "sha256:d7ded18cc2a757b34e6b277a8223707f94354ddaae52db3131f9407fe30aca5c"
+    },
+    {
+      "path": "docs/reports/discovery-18.findings.json",
+      "sha256": "sha256:b9a341c3c9641472b274893def86894f2e830671ce53180d6436eac18e5b6805"
+    },
+    {
+      "path": "docs/reports/discovery-18.summary.json",
+      "sha256": "sha256:8ffb78316342dd56b8845af050198ebd0a3844937d80c0c40f917e1e900df416"
+    },
+    {
+      "path": "docs/reports/discovery-gate-decision.md",
+      "sha256": "sha256:e4d06d13cfe58b9bfc94f74ab46183cc8dbf361cce31afb0d0e56d44d696f6e7"
+    },
+    {
+      "path": "docs/reports/durable-review-state-comparison.md",
+      "sha256": "sha256:ba4bb47544bc8e45bd984c0f1506cc2065eba621acf72b5c90c5f359cedfbf4f"
+    },
+    {
+      "path": "docs/reports/durable-review-state.evidence.json",
+      "sha256": "sha256:fc5af40416a1908c8fb83e5ddd8305e97d8a5a8508c9c63257d424a96a4f23df"
+    },
+    {
+      "path": "docs/reports/frontier-18-report.md",
+      "sha256": "sha256:55366fce4fc104d2c0083f3db0a1ce4ee94fded2541507575cef439302e794a9"
+    },
+    {
+      "path": "docs/reports/frontier-18.findings.json",
+      "sha256": "sha256:0754f63e3aeec1075df976deec1c3e5db9e6db6c70e1fa23e5070d2559bc1539"
+    },
+    {
+      "path": "docs/reports/frontier-18.summary.json",
+      "sha256": "sha256:ffb314fd653ddbcd557f2e23a2485d635052b15db917ed8ed597c5d3b99edb40"
+    },
+    {
+      "path": "docs/reports/issue-refinement-quarantine-loop-causal.md",
+      "sha256": "sha256:dd8a8180df08edd324ba666bf5502e80dbc4c6eaf6f384a389e381aa591248b9"
+    },
+    {
+      "path": "docs/reports/pilot-12-codex-report.md",
+      "sha256": "sha256:2dd13437c3610cfc9c133a49e53162079bc30baf629f9e240809a2713467c149"
+    },
+    {
+      "path": "docs/reports/pilot-12-codex.findings.json",
+      "sha256": "sha256:9ffaef32b93b350ec6378c9e7309d9cb0458de2b70288ac995e335725e89b41a"
+    },
+    {
+      "path": "docs/reports/pilot-12-codex.summary.json",
+      "sha256": "sha256:bfca6eb66b5000e93553e8a143e88007c296b2d77b30c5e2298f62476c84940f"
+    },
+    {
+      "path": "docs/reports/pilot-3-ird-codex-report.md",
+      "sha256": "sha256:bdd652d8be9357db57af940e4651580ea4e0f297609022787f7c9c295ff9f188"
+    },
+    {
+      "path": "docs/reports/pilot-3-ird-codex.findings.json",
+      "sha256": "sha256:b658d5a7a53a33016bf940898a86e828819e67a4bd277b70bf219ade27873b3c"
+    },
+    {
+      "path": "docs/reports/pilot-3-ird-codex.summary.json",
+      "sha256": "sha256:025f9261837fa2e147658435312984847b6878bb859be4b65da27eb9abfd970e"
+    },
+    {
+      "path": "docs/reports/publication-evidence-recovery-audit.md",
+      "sha256": "sha256:49675ab045e11c0175c73d82c23b7d925ecc62362b5059c348a52f1ae8651d16"
+    },
+    {
+      "path": "docs/result-schema.md",
+      "sha256": "sha256:88ba31f8ef3f8cb15773a26d773a56d738a725384b2c15eedf7637454c4ffe2d"
+    },
+    {
+      "path": "docs/trials.md",
+      "sha256": "sha256:00f552e61f539e64f9da1527d4dadffc3ff5312f4aa19ad4a5fa65b415fab374"
+    },
+    {
+      "path": "docs/validation.md",
+      "sha256": "sha256:98dee27809c5cf997702224171896546029969a986d4426342c1758a5dc755be"
+    },
+    {
+      "path": "docs/yuurei-spike.md",
+      "sha256": "sha256:57ed9a23bd111aa42d153ca0a7d763aa4b54592c8185c70c1914a6f1a1c5c041"
+    },
+    {
+      "path": "experiments/claude-opus-5-5.config.json",
+      "sha256": "sha256:483faf0048aac4c233f65fad0e91a44797e25a71e1fc1f710aad146617d0c224"
+    },
+    {
+      "path": "experiments/claude-opus-5-5.plan.json",
+      "sha256": "sha256:fc23755f202aae4df52d11c594599a88303001cbe80beb19d64b1071458e6046"
+    },
+    {
+      "path": "experiments/discovery-12.config.json",
+      "sha256": "sha256:2b11696078dd4f8ba265ddeb9120542aa29af5ef4d22404e84bdb5de101bfc1d"
+    },
+    {
+      "path": "experiments/discovery-12.plan.json",
+      "sha256": "sha256:493d4e5b6739b8572d0b08e292af5196f50db2b0230e9216bca8fb823c40e30f"
+    },
+    {
+      "path": "experiments/discovery-18.config.json",
+      "sha256": "sha256:1ccb6318251f6b19759d030802aad9a05f198d68b9e1da219c22d8ac6d5ceda9"
+    },
+    {
+      "path": "experiments/discovery-18.plan.json",
+      "sha256": "sha256:a4d3561a15e28092b0ac983d715c21e5b1479cf82e6d3ee196b6ffab0790eaf0"
+    },
+    {
+      "path": "experiments/frontier-18.config.json",
+      "sha256": "sha256:7e816e0e8f7d50b4ac002eae91aa1ac6a51712ab63e47edb0417d2a8f85fa217"
+    },
+    {
+      "path": "experiments/frontier-18.plan.json",
+      "sha256": "sha256:83bf2a350c9646dafbfbc523d2927cc68f22a182852e6fca9bbe7979f4dfd9ef"
+    },
+    {
+      "path": "experiments/pilot-12-codex.config.json",
+      "sha256": "sha256:1b91e403abd0212c98f1d702fc4f04cc2e2631ad294a393a5f03b68c07fc7cdf"
+    },
+    {
+      "path": "experiments/pilot-12-codex.plan.json",
+      "sha256": "sha256:25452fba232086a6b0bf849fe8866f010e8bdf8ad79335a0c06cdf217ba66f2d"
+    },
+    {
+      "path": "experiments/pilot-24.config.json",
+      "sha256": "sha256:7bdefc7156bae859adc8d379c817e82c15af7de4e8d35ac2da585f4f624c05cd"
+    },
+    {
+      "path": "experiments/pilot-24.plan.json",
+      "sha256": "sha256:39f3094abe78494f49b1dfa245b52044b9361e17ae67485dd6c3d4765800a088"
+    },
+    {
+      "path": "experiments/pilot-3-ird-codex.config.json",
+      "sha256": "sha256:9131eedc9a577fbd7577f197fba372e837983cdfd9e72cee35ac2d26a52850fe"
+    },
+    {
+      "path": "experiments/pilot-3-ird-codex.plan.json",
+      "sha256": "sha256:42fadb12bcc3341cd627a4f7e6bfcbb26c121e8b4e9ceee57d469822a667c9c3"
+    }
+  ]
+}

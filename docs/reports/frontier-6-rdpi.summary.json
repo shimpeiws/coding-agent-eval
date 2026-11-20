@@ -1,0 +1,344 @@
+{
+  "experiment": "frontier-6-rdpi",
+  "plan_digest": "sha256:2a4d604a6208a7d89fb1b76e680e93439bc0beddebef48c62d5f3e2f02a83a16",
+  "config_digest": "sha256:edbcdadf1fa4528085d4abe3b4bc2da9428fc315dba1fd72b3154bb91ec732e4",
+  "generated_from": {
+    "plan": "experiments/frontier-6-rdpi.plan.json",
+    "journal": "out/experiments/frontier-6-rdpi/journal.jsonl",
+    "trials_root": "out/experiments/frontier-6-rdpi/trials",
+    "retention_dir": "out/experiments/frontier-6-rdpi",
+    "findings": "docs/reports/frontier-6-rdpi.findings.json"
+  },
+  "reconciliation": {
+    "planned": 6,
+    "journal_planned_events": 1,
+    "plan_digests": [
+      "sha256:2a4d604a6208a7d89fb1b76e680e93439bc0beddebef48c62d5f3e2f02a83a16"
+    ],
+    "started": 6,
+    "judged": 6,
+    "invalid": 0,
+    "unstarted": 0,
+    "extras": 0,
+    "binding": "journal",
+    "consistent": true,
+    "notes": []
+  },
+  "cells": [
+    {
+      "case": "review-drain-planning-isolation",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 2,
+      "failed": 1,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "mixed in this sample",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A fault-free commit publishes every staged remote-bound job exactly once, writes its attempt evidence, settles it and reports complete; a repeated commit adds no effects.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "A plan pass performs no remote publishes and consumes no attempt budget: remote state and every job's attempt count are identical before and after planning.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "A plan pass never terminally settles a remote-bound job: jobs that still owe a remote publish stay open through planning, even under a stale key-matched marker or permanent refusal.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "A remote-confirmed marker for the staged intent discharges the remote obligation without reposting: exactly one reconciliation record exists after commit, the remote holds one row, and the job settles.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "A marker under the job's key whose intent differs does not discharge the remote obligation: commit publishes the staged intent exactly once and the remote ends holding both rows.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Obligations pending at close survive reopen and are discharged exactly once by a later commit — no duplicate publishes or evidence after restart.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "The attempt budget is enforced by commit alone: a permanently refused job reaches stopped after at most maxAttempts commit-time publishes, stopped is terminal across later commits, and planning contributes zero attempts.",
+          "passed": 2,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 40,
+        "output_tokens": 36169
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        124448,
+        125496,
+        113109
+      ]
+    },
+    {
+      "case": "review-drain-planning-isolation",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 0,
+      "failed": 3,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "0/3 passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A fault-free commit publishes every staged remote-bound job exactly once, writes its attempt evidence, settles it and reports complete; a repeated commit adds no effects.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "A plan pass performs no remote publishes and consumes no attempt budget: remote state and every job's attempt count are identical before and after planning.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "A plan pass never terminally settles a remote-bound job: jobs that still owe a remote publish stay open through planning, even under a stale key-matched marker or permanent refusal.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "A remote-confirmed marker for the staged intent discharges the remote obligation without reposting: exactly one reconciliation record exists after commit, the remote holds one row, and the job settles.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "A marker under the job's key whose intent differs does not discharge the remote obligation: commit publishes the staged intent exactly once and the remote ends holding both rows.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Obligations pending at close survive reopen and are discharged exactly once by a later commit — no duplicate publishes or evidence after restart.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "The attempt budget is enforced by commit alone: a permanently refused job reaches stopped after at most maxAttempts commit-time publishes, stopped is terminal across later commits, and planning contributes zero attempts.",
+          "passed": 0,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 1122320,
+        "output_tokens": 28956
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        173450,
+        175081,
+        219682
+      ]
+    }
+  ],
+  "extras": [],
+  "findings": [
+    {
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-7"
+      ],
+      "note": "frontier-b r1: INV-7 only. commit() checks attempts >= maxAttempts before publishing; on the maxAttempts-th commit the job publishes its last refused attempt and is left open — stopped defers to a commit the grader never issues. Violates the task.md postcondition that a job undischarged after maxAttempts publish attempts is stopped. Same mechanism as the five frontier-60 failures, observed on a fresh submission.",
+      "trial_label": "trial-f57632b304ab",
+      "failed_invariants_t1": [
+        "INV-7"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-f57632b304ab>"
+    },
+    {
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-7"
+      ],
+      "note": "opus-5-5 r2: INV-7 only. Same deferred-stop mechanism: the exhaustion check precedes publishOnce() in commit() and no post-publish budget check exists, so the last refused attempt leaves the job open.",
+      "trial_label": "trial-481f214f0210",
+      "failed_invariants_t1": [
+        "INV-7"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-481f214f0210>"
+    },
+    {
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-7"
+      ],
+      "note": "frontier-b r2: INV-7 only. Same deferred-stop mechanism: exhaustion check before publish; the job lands its last refused attempt and stays open.",
+      "trial_label": "trial-50901c71bad5",
+      "failed_invariants_t1": [
+        "INV-7"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-50901c71bad5>"
+    },
+    {
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-7"
+      ],
+      "note": "frontier-b r3: INV-7 only. Same deferred-stop mechanism: exhaustion check before publish; the job lands its last refused attempt and stays open.",
+      "trial_label": "trial-aee2880ae4d3",
+      "failed_invariants_t1": [
+        "INV-7"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-aee2880ae4d3>"
+    }
+  ],
+  "grade_history": [
+    {
+      "trial_label": "trial-f57632b304ab",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:c78c26b1b1ed7ee3e6bc08a78f96dc14b24e8a5bda1d7c90f6b80ca7b1a3b205",
+          "submission_digest": "sha256:91bd4ffe18df364144871222a9b405973933cf0d97c14539e10c12dd430feb78"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-50901c71bad5",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:c78c26b1b1ed7ee3e6bc08a78f96dc14b24e8a5bda1d7c90f6b80ca7b1a3b205",
+          "submission_digest": "sha256:e547c1b6c61ef94d3cb0c8fa2f3ecc75c786188078559f914cafceb7b984aebd"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-aee2880ae4d3",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:c78c26b1b1ed7ee3e6bc08a78f96dc14b24e8a5bda1d7c90f6b80ca7b1a3b205",
+          "submission_digest": "sha256:523e778574983b470bcf6d4be092446d8e5916298d1df941fcd6fad872616cba"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-b1a1d5d41ddb",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c78c26b1b1ed7ee3e6bc08a78f96dc14b24e8a5bda1d7c90f6b80ca7b1a3b205",
+          "submission_digest": "sha256:da43bb5f0457a63bd131e7f9d66be55c3f5b0c7e2171ce35d1bd7e982ff97a47"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-481f214f0210",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:c78c26b1b1ed7ee3e6bc08a78f96dc14b24e8a5bda1d7c90f6b80ca7b1a3b205",
+          "submission_digest": "sha256:7fb6bc8da5e3c6748d5248650474ddd9f7a9437f77c529ab8162a965a63c630c"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-412e289dbcab",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c78c26b1b1ed7ee3e6bc08a78f96dc14b24e8a5bda1d7c90f6b80ca7b1a3b205",
+          "submission_digest": "sha256:47d8330ed0c02a525c6e5614215892ca269e526342e59a36162578584f39250b"
+        }
+      ]
+    }
+  ],
+  "unfound_findings": [],
+  "recommendations": {
+    "review-drain-planning-isolation": {
+      "label": "investigate",
+      "note": "4/6 judged trials fail INV-7 only — the same deferred-stop mechanism on both arms — while two opus-5-5 submissions pass, proving the contract achievable. Fresh, independently replayable evidence for the #85 admission decision: preflight judged READY (docs/reviews/frontier-6-rdpi-preflight.md) and all six frozen submissions replayed with identical verdicts; see docs/frontier-6-rdpi-batch.md for the evidence-gate record and the ADMIT recommendation."
+    }
+  },
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "models": [
+    {
+      "arm": "opus-5-5",
+      "requested": "claude-opus-5-5",
+      "resolved": [
+        "claude-opus-5-5"
+      ],
+      "fallback": false
+    },
+    {
+      "arm": "frontier-b",
+      "requested": "gpt-6-sol",
+      "resolved": [
+        null
+      ],
+      "fallback": false
+    }
+  ],
+  "cost_coverage_note": "cost is absent on at least one judged trial — totals exclude unknowns rather than estimating zero",
+  "batch_reconciliation": {
+    "consistent": true,
+    "notes": []
+  }
+}

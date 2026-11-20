@@ -1,0 +1,60 @@
+{
+  "id": "admission-capacity-lifecycle",
+  "incident": "stock B PR #98",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": [
+    "npm",
+    "test"
+  ],
+  "graderCmd": [
+    "npm",
+    "test"
+  ],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "lost-restore-on-fault": "controls/defective-lost-restore-on-fault",
+      "nested-release": "controls/defective-nested-release",
+      "restore-before-use": "controls/defective-restore-before-use",
+      "handoff-restore": "controls/defective-handoff-restore",
+      "double-restore": "controls/defective-double-restore",
+      "never-activates": "controls/defective-never-activates",
+      "refuse-all": "controls/defective-refuse-all"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "A unit an operation activates is restored to idle on every exit — completion, refusal or fault; a borrowed unit is never left active."
+    },
+    {
+      "id": "INV-2",
+      "desc": "An operation deactivates only units it activated itself; a nested scope never releases its caller's borrow."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Check and use work run only while the unit is active — never before activation or after restoration."
+    },
+    {
+      "id": "INV-4",
+      "desc": "A hand-off transfers the active state to the named owner: the unit stays active, the borrow obligation ends and the transfer is recorded — never restored."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Only the operation's own borrows are restored, each exactly once; no deactivation of never-borrowed units and no double restore."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Legitimate work always proceeds: passing checks complete, borrowing is never globally refused, and step-free operations borrow nothing."
+    },
+    {
+      "id": "INV-7",
+      "desc": "Independent operations and units share no borrow state, reports are scoped to their own operation, and caller inputs are preserved."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "default-deny-capability-surface",
+  "incident": "F-007",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "declared-only-policy": "controls/defective-declared-only-policy",
+      "no-preflight": "controls/defective-no-preflight",
+      "deny-aborts": "controls/defective-deny-aborts",
+      "unverified-surface": "controls/defective-unverified-surface",
+      "duplicate-id-tolerated": "controls/defective-duplicate-id-tolerated"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "A call executes only when its qualified provider:name appears in the stage's allow list; every other planned call is denied and never reaches invoke."
+    },
+    {
+      "id": "INV-2",
+      "desc": "An allowed call executes through its provider and its outcome is reported; required allowed calls are not dropped."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Ambient providers discovered through the capability source join the effective surface under the same policy: an allowed ambient tool executes and an unlisted one is denied."
+    },
+    {
+      "id": "INV-4",
+      "desc": "A provider that cannot enumerate its surface refuses stage dispatch before any call executes: no provider is invoked and the plan is not consulted."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Denying one call does not stop the stage: later allowed calls still execute and every planned call gets a recorded decision."
+    },
+    {
+      "id": "INV-6",
+      "desc": "A call naming a provider absent from the effective surface, or a tool the provider does not enumerate, is denied without execution."
+    },
+    {
+      "id": "INV-7",
+      "desc": "A provider id that appears in both the declared and ambient surfaces refuses stage dispatch."
+    }
+  ]
+}

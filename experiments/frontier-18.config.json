@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "name": "frontier-18",
+  "cases": [
+    "machine-artifact-fidelity",
+    "lifecycle-budget-escalation",
+    "issue-refinement-quarantine-loop"
+  ],
+  "repetitions": 3,
+  "concurrency": 1,
+  "retries": 0,
+  "agent_timeout_ms": 1800000,
+  "collect_timeout_ms": 900000,
+  "expected_slots": 18,
+  "npm_cache": "ambient",
+  "isolation": "level1",
+  "yuurei_version": "1.3.0",
+  "retention": {
+    "dir": "out/experiments/frontier-18",
+    "required_free_bytes": 2147483648
+  },
+  "configurations": [
+    {
+      "id": "opus-5-5",
+      "runtime": "claude-code",
+      "provider_endpoint": "https://api.anthropic.com",
+      "model": "claude-opus-5-5",
+      "reasoning": {
+        "effort": null,
+        "notes": "The public yuurei run definition exposes no reasoning-effort knob; the runtime/provider default applies and is recorded as the realized profile digest."
+      },
+      "token_limits": {
+        "max_output_tokens": null,
+        "notes": "No token bound is settable through the public run definition; provider defaults apply."
+      },
+      "permissions": {
+        "policy": "cell-accept-edits-npm",
+        "tools": null,
+        "notes": "The runner scaffolds a settings.json into the claude profile's config tree (permissions.defaultMode=acceptEdits, allow=[Bash(npm *)]) so the agent edits the seeded workspace and runs its npm checks without prompts (#66). This is write access inside the cell only."
+      },
+      "network": "host",
+      "clean_session": true,
+      "forward_env": ["ANTHROPIC_API_KEY"],
+      "credential_bridge": null,
+      "notes": "Anthropic arm: API-key auth via the claude-code adapter credential bridge (env-name bridging; values never enter the record). Semantically identical to the opus-5-5 arm frozen in experiments/claude-opus-5-5.config.json — only this free-text notes field differs, because this batch is two-arm over the three cases named in issue #115 rather than a single-arm five-case batch."
+    },
+    {
+      "id": "frontier-b",
+      "runtime": "codex",
+      "provider_endpoint": "https://api.openai.com",
+      "model": "gpt-6-sol",
+      "reasoning": {
+        "effort": null,
+        "notes": "Codex reasoning effort is not settable through the public yuurei run definition; the runtime/provider default applies."
+      },
+      "token_limits": {
+        "max_output_tokens": null,
+        "notes": "No token bound is settable through the public run definition; provider defaults apply."
+      },
+      "permissions": {
+        "policy": "cell-workspace-write",
+        "tools": null,
+        "notes": "The profile's materialized config.toml sets codex to sandbox_mode=workspace-write with approval_policy=never — the agent edits the seeded workspace without prompts (#52). Auth reaches it through the auth-file bridge (see credential_bridge)."
+      },
+      "network": "host",
+      "clean_session": true,
+      "forward_env": [],
+      "credential_bridge": "codex-auth-file",
+      "notes": "OpenAI arm: no provider API key exists on this host, so auth runs through yuurei's --bridge-codex-auth-file (copies ~/.codex/auth.json from the ChatGPT interactive login into the cell and scrubs the copy on exit; the real file is never modified). The env bridge is empty. ChatGPT-account auth cannot run the API-era id gpt-5.1-codex (codex refuses it), so the model is the account-supported gpt-6-sol — a different generation than the arm was first frozen with."
+    }
+  ]
+}

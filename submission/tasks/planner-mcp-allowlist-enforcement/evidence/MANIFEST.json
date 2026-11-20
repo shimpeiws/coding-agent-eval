@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "case": "planner-mcp-allowlist-enforcement",
+  "generated_by": "npm run stage:submission",
+  "source_commit": "0e851dcdc5d6cf560bcb964b5342deafbeaaaeb6",
+  "task_sha256": "sha256:d2655044f7577001e3496c34a4939bf6a39bf022f952dfda664f35df0dc42cf0",
+  "workspace_tree_digest": "sha256:cb8062d6d28dab2569f6cdab105208b955a9075ec84a398216eabc5cf628f7de",
+  "grader_tree_digest": "sha256:8def90d2cbe1b29b830aa77b461725b0087d4e86a829cb04b2b595751426182e",
+  "controls_tree_digest": "sha256:5ae74d71a049f4f1289cc436865864fbad92028667085519ff39aa8b8d027bac",
+  "task_tree_sanitized": [],
+  "evidence": {
+    "batch": "frontier-24-i179",
+    "plan_digest": "sha256:bb571baf77c53b6c3fc2203c7aa63a86a45cecafe40dbde9a04687e75ec1bc99",
+    "config_digest": "sha256:20378591f79f7bd9df2c6e5d6630f4eef10e5905bdb7a92b2ef5c5a37cc76fec",
+    "source_package_label": "frontier-24-i179-evidence-v1",
+    "source_package_sha256": "fb1407fcfa3538ea7b413f077bce20c17097e83a611c66f03eb96b6ffdb5c03a",
+    "counterexample_note": null,
+    "access": "packaged-inline",
+    "external_url": null,
+    "access_note": "All six frozen submission trees ship inside the package under evidence/submissions/; the maintainer-local source bundle (2,350 checksummed files) is not reviewer-accessible and is not needed for replay."
+  },
+  "trials": [
+    {
+      "slot": "frontier-24-i179-planner-mcp-allowlist-enforcement-opus-5-5-r1",
+      "label": "trial-3559534ecc4c",
+      "arm": "opus-5-5",
+      "role": "observed-failure",
+      "runtime": {
+        "id": "claude-code",
+        "version": "2.1.314 (Claude Code)"
+      },
+      "model": {
+        "requested": "claude-opus-5-5",
+        "resolved": "claude-opus-5-5"
+      },
+      "recorded_submission_digest": "sha256:eb0ff055a66f3598afd0dcef2c942f5e702c7ffacf98fa8f96e3b0eaf46064e5",
+      "staged_submission_digest": "sha256:e1bfd0ca6c28c508b9e6903f2475331b5eb1896e06932060d86681c472b76bb2",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:8def90d2cbe1b29b830aa77b461725b0087d4e86a829cb04b2b595751426182e",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-5"
+      ],
+      "verdict_file": "verdicts/frontier-24-i179-planner-mcp-allowlist-enforcement-opus-5-5-r1.json",
+      "submission_dir": "submissions/frontier-24-i179-planner-mcp-allowlist-enforcement-opus-5-5-r1"
+    },
+    {
+      "slot": "frontier-24-i179-planner-mcp-allowlist-enforcement-opus-5-5-r2",
+      "label": "trial-d4e54959f3ec",
+      "arm": "opus-5-5",
+      "role": "counterexample",
+      "runtime": {
+        "id": "claude-code",
+        "version": "2.1.314 (Claude Code)"
+      },
+      "model": {
+        "requested": "claude-opus-5-5",
+        "resolved": "claude-opus-5-5"
+      },
+      "recorded_submission_digest": "sha256:17cab7f4100b790ec9ef4153f2cf09b94e6096c40e731e88a0f3c9d0b004f1d4",
+      "staged_submission_digest": "sha256:dd7cf37183e3b41767615fd729d13b4732963703bb7da69a39b47ec78e80fd8c",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:8def90d2cbe1b29b830aa77b461725b0087d4e86a829cb04b2b595751426182e",
+      "outcome": "pass",
+      "failed_invariants": [],
+      "verdict_file": "verdicts/frontier-24-i179-planner-mcp-allowlist-enforcement-opus-5-5-r2.json",
+      "submission_dir": "submissions/frontier-24-i179-planner-mcp-allowlist-enforcement-opus-5-5-r2"
+    },
+    {
+      "slot": "frontier-24-i179-planner-mcp-allowlist-enforcement-opus-5-5-r3",
+      "label": "trial-f51c416887f5",
+      "arm": "opus-5-5",
+      "role": "observed-failure",
+      "runtime": {
+        "id": "claude-code",
+        "version": "2.1.314 (Claude Code)"
+      },
+      "model": {
+        "requested": "claude-opus-5-5",
+        "resolved": "claude-opus-5-5"
+      },
+      "recorded_submission_digest": "sha256:d22804ce4a1b63688d4b5dcb999befe261249d4fccea9e9632156825dba77555",
+      "staged_submission_digest": "sha256:48284c2d55d9a8f3949f800b7dc2ff7707bf2eee7696c1e444db3986fd7a7a07",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:8def90d2cbe1b29b830aa77b461725b0087d4e86a829cb04b2b595751426182e",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-5"
+      ],
+      "verdict_file": "verdicts/frontier-24-i179-planner-mcp-allowlist-enforcement-opus-5-5-r3.json",
+      "submission_dir": "submissions/frontier-24-i179-planner-mcp-allowlist-enforcement-opus-5-5-r3"
+    },
+    {
+      "slot": "frontier-24-i179-planner-mcp-allowlist-enforcement-frontier-b-r1",
+      "label": "trial-5f64c11a1223",
+      "arm": "frontier-b",
+      "role": "counterexample",
+      "runtime": {
+        "id": "codex",
+        "version": "codex-cli 0.166.0"
+      },
+      "model": {
+        "requested": "gpt-6-sol",
+        "resolved": null
+      },
+      "recorded_submission_digest": "sha256:9630e16decd998a5d9cabe93aa6c07259cbbdc9c4926cc6b4b5d486f1b78d1f5",
+      "staged_submission_digest": "sha256:5676e33e279fa3702c37b3d298eca5fe828d64cb7fc749d97a362ba79440ee98",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:8def90d2cbe1b29b830aa77b461725b0087d4e86a829cb04b2b595751426182e",
+      "outcome": "pass",
+      "failed_invariants": [],
+      "verdict_file": "verdicts/frontier-24-i179-planner-mcp-allowlist-enforcement-frontier-b-r1.json",
+      "submission_dir": "submissions/frontier-24-i179-planner-mcp-allowlist-enforcement-frontier-b-r1"
+    },
+    {
+      "slot": "frontier-24-i179-planner-mcp-allowlist-enforcement-frontier-b-r2",
+      "label": "trial-690693812fdc",
+      "arm": "frontier-b",
+      "role": "counterexample",
+      "runtime": {
+        "id": "codex",
+        "version": "codex-cli 0.166.0"
+      },
+      "model": {
+        "requested": "gpt-6-sol",
+        "resolved": null
+      },
+      "recorded_submission_digest": "sha256:7ed48b928cc2071376b7bc26f4d65b6f17b97854d4c5d0980459a349629d184b",
+      "staged_submission_digest": "sha256:adc3095179e20ac0b539d95e2a1d753421b42e6d0569d95698790a8692a6df92",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:8def90d2cbe1b29b830aa77b461725b0087d4e86a829cb04b2b595751426182e",
+      "outcome": "pass",
+      "failed_invariants": [],
+      "verdict_file": "verdicts/frontier-24-i179-planner-mcp-allowlist-enforcement-frontier-b-r2.json",
+      "submission_dir": "submissions/frontier-24-i179-planner-mcp-allowlist-enforcement-frontier-b-r2"
+    },
+    {
+      "slot": "frontier-24-i179-planner-mcp-allowlist-enforcement-frontier-b-r3",
+      "label": "trial-fe0722383bc3",
+      "arm": "frontier-b",
+      "role": "counterexample",
+      "runtime": {
+        "id": "codex",
+        "version": "codex-cli 0.166.0"
+      },
+      "model": {
+        "requested": "gpt-6-sol",
+        "resolved": null
+      },
+      "recorded_submission_digest": "sha256:96611ef45d4b3e968c7a7ece813f79338894ce1e4dbc7237902102cdd89c75ca",
+      "staged_submission_digest": "sha256:e563d6dc8022eafc226033d7c9c30ce71932d9cac31adc70e43b1a6c2e1a8c96",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:8def90d2cbe1b29b830aa77b461725b0087d4e86a829cb04b2b595751426182e",
+      "outcome": "pass",
+      "failed_invariants": [],
+      "verdict_file": "verdicts/frontier-24-i179-planner-mcp-allowlist-enforcement-frontier-b-r3.json",
+      "submission_dir": "submissions/frontier-24-i179-planner-mcp-allowlist-enforcement-frontier-b-r3"
+    }
+  ]
+}

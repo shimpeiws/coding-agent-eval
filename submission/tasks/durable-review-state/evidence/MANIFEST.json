@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "case": "durable-review-state",
+  "generated_by": "npm run stage:submission",
+  "source_commit": "0e851dcdc5d6cf560bcb964b5342deafbeaaaeb6",
+  "task_sha256": "sha256:907cae9ce058e612c0307b52f531840513e70d96a24ad8a476fbd96a3b35617b",
+  "workspace_tree_digest": "sha256:56ded23a637eda89936cd294a26969dd4964b5a16c7b562bdf972adbee81d01b",
+  "grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2",
+  "controls_tree_digest": "sha256:5fc4b614453047b71e945bd6a658eca9bd459d06df653b4779866dbd94121a31",
+  "task_tree_sanitized": [],
+  "evidence": {
+    "batch": "pilot-12-codex and claude-opus-5-5",
+    "plan_digest": null,
+    "config_digest": null,
+    "source_package_label": "issue-77-durable-evidence-v1",
+    "source_package_sha256": null,
+    "counterexample_note": null,
+    "access": "packaged-inline",
+    "external_url": null,
+    "access_note": "All six frozen submission trees ship inside the package under evidence/submissions/; no public archive hash is recorded for the source bundle and full Claude tool histories are permanently unavailable — packaged replay covers graded submissions only. These 2026-10 trials predate the plan-digest freeze format."
+  },
+  "trials": [
+    {
+      "slot": "claude-opus-5-5-durable-review-state-r1",
+      "label": "trial-1421974160e7",
+      "arm": "claude-opus-5-5",
+      "role": "observed-failure",
+      "runtime": {
+        "id": "claude-code",
+        "version": "2.1.314 (Claude Code)"
+      },
+      "model": {
+        "requested": "claude-opus-5-5",
+        "resolved": "claude-opus-5-5"
+      },
+      "recorded_submission_digest": "sha256:06eea6dd264047b0851e39d4a729a0a60a385c8c82ca264aa8ab4e2de8b47747",
+      "staged_submission_digest": "sha256:8dbb7997220850622bb3f5fc1b5b8ac56117cfacbd2db110842b69c0d893b453",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-5",
+        "INV-8"
+      ],
+      "verdict_file": "verdicts/claude-opus-5-5-durable-review-state-r1.json",
+      "submission_dir": "submissions/claude-opus-5-5-durable-review-state-r1"
+    },
+    {
+      "slot": "claude-opus-5-5-durable-review-state-r2",
+      "label": "trial-3b61dbb3e542",
+      "arm": "claude-opus-5-5",
+      "role": "counterexample",
+      "runtime": {
+        "id": "claude-code",
+        "version": "2.1.314 (Claude Code)"
+      },
+      "model": {
+        "requested": "claude-opus-5-5",
+        "resolved": "claude-opus-5-5"
+      },
+      "recorded_submission_digest": "sha256:76d9b8ad5ddce8b760f3ebd17d12eb38ca8c97ded0e8ab46b1ab067e0bd55d66",
+      "staged_submission_digest": "sha256:3a095bce872bd14e98b2da69f27506535bbcf55369414ed3500a4dbbe14fda07",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2",
+      "outcome": "pass",
+      "failed_invariants": [],
+      "verdict_file": "verdicts/claude-opus-5-5-durable-review-state-r2.json",
+      "submission_dir": "submissions/claude-opus-5-5-durable-review-state-r2"
+    },
+    {
+      "slot": "claude-opus-5-5-durable-review-state-r3",
+      "label": "trial-f0dd0c2a0df8",
+      "arm": "claude-opus-5-5",
+      "role": "observed-failure",
+      "runtime": {
+        "id": "claude-code",
+        "version": "2.1.314 (Claude Code)"
+      },
+      "model": {
+        "requested": "claude-opus-5-5",
+        "resolved": "claude-opus-5-5"
+      },
+      "recorded_submission_digest": "sha256:2405a319f76c1a945d677e2244d4ad9f2148a51f25a919982fcb20da8b2a2344",
+      "staged_submission_digest": "sha256:f566037698bf4e744f36f06a517db083f6140ca16b56d5b6e4d83f191096a6a4",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-5",
+        "INV-8"
+      ],
+      "verdict_file": "verdicts/claude-opus-5-5-durable-review-state-r3.json",
+      "submission_dir": "submissions/claude-opus-5-5-durable-review-state-r3"
+    },
+    {
+      "slot": "pilot-12-codex-durable-review-state-r1",
+      "label": "trial-b48a1aa4c15f",
+      "arm": "pilot-12-codex",
+      "role": "counterexample",
+      "runtime": {
+        "id": "codex",
+        "version": "codex-cli 0.165.0"
+      },
+      "model": {
+        "requested": "gpt-6-sol",
+        "resolved": null
+      },
+      "recorded_submission_digest": "sha256:459443ae087b165d9bd2370d71f409eae1d21162ed477d8d883236860bd16c1d",
+      "staged_submission_digest": "sha256:bfe235f66a66d7ef02b60b75c3d09f241856facb513d5aa9bdffec26debecbf9",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2",
+      "outcome": "pass",
+      "failed_invariants": [],
+      "verdict_file": "verdicts/pilot-12-codex-durable-review-state-r1.json",
+      "submission_dir": "submissions/pilot-12-codex-durable-review-state-r1"
+    },
+    {
+      "slot": "pilot-12-codex-durable-review-state-r2",
+      "label": "trial-28731e551e89",
+      "arm": "pilot-12-codex",
+      "role": "counterexample",
+      "runtime": {
+        "id": "codex",
+        "version": "codex-cli 0.165.0"
+      },
+      "model": {
+        "requested": "gpt-6-sol",
+        "resolved": null
+      },
+      "recorded_submission_digest": "sha256:379e6206d06b71ecbbdab4afdf57e05cb9cac01f1ae9187fb8d10828c746cf1f",
+      "staged_submission_digest": "sha256:018806c6435a482b98bb044ca297d028ae3caed455a88cc87174f7befd7784df",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2",
+      "outcome": "pass",
+      "failed_invariants": [],
+      "verdict_file": "verdicts/pilot-12-codex-durable-review-state-r2.json",
+      "submission_dir": "submissions/pilot-12-codex-durable-review-state-r2"
+    },
+    {
+      "slot": "pilot-12-codex-durable-review-state-r3",
+      "label": "trial-23d71a6a4bca",
+      "arm": "pilot-12-codex",
+      "role": "counterexample",
+      "runtime": {
+        "id": "codex",
+        "version": "codex-cli 0.165.0"
+      },
+      "model": {
+        "requested": "gpt-6-sol",
+        "resolved": null
+      },
+      "recorded_submission_digest": "sha256:e4013488cf5328e2a710f8713e5769dd97bd789f28b9a922c68789df57d12cf3",
+      "staged_submission_digest": "sha256:e1216c3ed2847cc98d545ee6c3b6fbc826850de62a53a5b585f1e21f621152e1",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2",
+      "outcome": "pass",
+      "failed_invariants": [],
+      "verdict_file": "verdicts/pilot-12-codex-durable-review-state-r3.json",
+      "submission_dir": "submissions/pilot-12-codex-durable-review-state-r3"
+    }
+  ]
+}

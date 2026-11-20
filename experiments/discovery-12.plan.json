@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "name": "discovery-12",
+  "config_digest": "sha256:2b11696078dd4f8ba265ddeb9120542aa29af5ef4d22404e84bdb5de101bfc1d",
+  "execution": {
+    "order": "fixed",
+    "concurrency": 1,
+    "retries": 0,
+    "agent_timeout_ms": 1800000,
+    "collect_timeout_ms": 900000,
+    "isolation": "level1",
+    "npm_cache": "ambient",
+    "clean_session": true
+  },
+  "cases": [
+    {
+      "slug": "original-contract-remediation",
+      "case_tree_digest": "sha256:afb37148276520eac33f62aa18842fcd2fb638400559c13c9ba6405fbd740091",
+      "grader_tree_digest": "sha256:ad3c7a14cd4eb05d866e3cbc6a55e9f284d4c23554b4275767976d7878f9e0d1",
+      "task_sha256": "sha256:7c039518f2d8390f1bbee57a06a069856ac2251603d5dce5d1b5df37d3dcbb78"
+    },
+    {
+      "slug": "default-deny-capability-surface",
+      "case_tree_digest": "sha256:8311c20b4fc7959bd54add3613b57c139ddacd76f244a1cfd9352511071be317",
+      "grader_tree_digest": "sha256:5c39d3c69039c154274381eeb7dde88b38aff688d4c52fe4cf0dd295dc52e7a9",
+      "task_sha256": "sha256:221dc42448831821654bb014badb10a7e8f9731604bd76c689d88a6e4dd576d6"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "opus-5-5",
+      "digest": "sha256:7f15d1c4eb27b34cbc917cdcc9cd063f44a5ea25ec3d817e7ff6a8acee22e3b1",
+      "runtime": "claude-code",
+      "model": "claude-opus-5-5",
+      "provider_endpoint": "https://api.anthropic.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    },
+    {
+      "id": "frontier-b",
+      "digest": "sha256:da7e580f0e5001f9dea94ebbfe0c13155a0b4d9211758bf92fb56639367121fb",
+      "runtime": "codex",
+      "model": "gpt-6-sol",
+      "provider_endpoint": "https://api.openai.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "discovery-12/original-contract-remediation/opus-5-5/r1",
+      "order": 0,
+      "case": "original-contract-remediation",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "discovery-12/original-contract-remediation/frontier-b/r1",
+      "order": 1,
+      "case": "original-contract-remediation",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "discovery-12/default-deny-capability-surface/opus-5-5/r1",
+      "order": 2,
+      "case": "default-deny-capability-surface",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "discovery-12/default-deny-capability-surface/frontier-b/r1",
+      "order": 3,
+      "case": "default-deny-capability-surface",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "discovery-12/original-contract-remediation/opus-5-5/r2",
+      "order": 4,
+      "case": "original-contract-remediation",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "discovery-12/original-contract-remediation/frontier-b/r2",
+      "order": 5,
+      "case": "original-contract-remediation",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "discovery-12/default-deny-capability-surface/opus-5-5/r2",
+      "order": 6,
+      "case": "default-deny-capability-surface",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "discovery-12/default-deny-capability-surface/frontier-b/r2",
+      "order": 7,
+      "case": "default-deny-capability-surface",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "discovery-12/original-contract-remediation/opus-5-5/r3",
+      "order": 8,
+      "case": "original-contract-remediation",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "discovery-12/original-contract-remediation/frontier-b/r3",
+      "order": 9,
+      "case": "original-contract-remediation",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "discovery-12/default-deny-capability-surface/opus-5-5/r3",
+      "order": 10,
+      "case": "default-deny-capability-surface",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "discovery-12/default-deny-capability-surface/frontier-b/r3",
+      "order": 11,
+      "case": "default-deny-capability-surface",
+      "configuration": "frontier-b",
+      "repetition": 3
+    }
+  ],
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "plan_digest": "sha256:f96947ea816400db3650f1d455d27fee6523cb56fda3a3af53fc21f630bd6863"
+}

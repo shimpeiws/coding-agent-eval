@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "entries": [],
+  "recommendations": {
+    "finding-ledger-across-heads": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "restricted-content-export": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline."
+    },
+    "convergence-signal-settle": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline."
+    }
+  }
+}

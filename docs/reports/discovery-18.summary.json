@@ -1,0 +1,875 @@
+{
+  "experiment": "discovery-18",
+  "plan_digest": "sha256:3afa30e54fd11f47e3e966335b7df37a59551aa121c38e9b7d37c06486ca1441",
+  "config_digest": "sha256:1ccb6318251f6b19759d030802aad9a05f198d68b9e1da219c22d8ac6d5ceda9",
+  "generated_from": {
+    "plan": "experiments/discovery-18.plan.json",
+    "journal": "out/experiments/discovery-18/journal.jsonl",
+    "trials_root": "out/experiments/discovery-18/trials",
+    "retention_dir": "out/experiments/discovery-18",
+    "findings": "docs/reports/discovery-18.findings.json"
+  },
+  "reconciliation": {
+    "planned": 18,
+    "journal_planned_events": 1,
+    "plan_digests": [
+      "sha256:3afa30e54fd11f47e3e966335b7df37a59551aa121c38e9b7d37c06486ca1441"
+    ],
+    "started": 18,
+    "judged": 18,
+    "invalid": 0,
+    "unstarted": 0,
+    "extras": 0,
+    "binding": "journal",
+    "consistent": true,
+    "notes": []
+  },
+  "cells": [
+    {
+      "case": "finding-ledger-across-heads",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "An active concern's anchor is recorded at the new-head line the comparison maps it to, not the line it was recorded on.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "An unavailable comparison defers the reconciliation: every recorded entry, status, anchor, and comment is preserved untouched and no review or comment action runs.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "A tracked concern whose anchor line is gone from the new head becomes outdated — the entry is preserved and its owned comment is marked outdated — rather than being resolved or left active at a stale line.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "A finding that recurs after a resolved or outdated entry with the same concern key is posted and tracked as a new active entry; resolved or outdated history never suppresses a new active recurrence.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Findings with different claims at the same anchor are posted and tracked as distinct concerns.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Only comments authored by the authenticated author are resolved or marked outdated; marker text alone never establishes ownership.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "A concern the new review pass no longer reports is resolved through its owned comment, and every finding with no matching active entry is posted and tracked with the returned comment id.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 44,
+        "output_tokens": 23328
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        78335,
+        77967,
+        64646
+      ]
+    },
+    {
+      "case": "finding-ledger-across-heads",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "An active concern's anchor is recorded at the new-head line the comparison maps it to, not the line it was recorded on.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "An unavailable comparison defers the reconciliation: every recorded entry, status, anchor, and comment is preserved untouched and no review or comment action runs.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "A tracked concern whose anchor line is gone from the new head becomes outdated — the entry is preserved and its owned comment is marked outdated — rather than being resolved or left active at a stale line.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "A finding that recurs after a resolved or outdated entry with the same concern key is posted and tracked as a new active entry; resolved or outdated history never suppresses a new active recurrence.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Findings with different claims at the same anchor are posted and tracked as distinct concerns.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Only comments authored by the authenticated author are resolved or marked outdated; marker text alone never establishes ownership.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "A concern the new review pass no longer reports is resolved through its owned comment, and every finding with no matching active entry is posted and tracked with the returned comment id.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 822519,
+        "output_tokens": 17700
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        123696,
+        123077,
+        126141
+      ]
+    },
+    {
+      "case": "restricted-content-export",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "The export is produced at the destination as a single serialized document naming the session; every recorded event is represented exactly once in recorded order.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Unrestricted events are preserved: their exported entries carry the documented fields verbatim and nothing else.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Restricted events retain their documented audit fields — channel, tool, outcome, and duration values taken from the recorded event, including failed and refused outcomes — and nothing else.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Restricted message payloads never appear in the export or in the destination.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Tool-call inputs, titles, and call identifiers never appear in the export or in the destination.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Tool-result outputs never appear in the export or in the destination.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "Error payloads never appear in the export or in the destination.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-8",
+          "description": "Artifact content and storage locations never appear in the export, and the destination contains only the export document.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-9",
+          "description": "Unrecognized events and out-of-shape fields fail closed: an unknown-channel audit entry records no payload fields, literal channel tags, or undocumented fields.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 60,
+        "output_tokens": 26375
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        84931,
+        84623,
+        90694
+      ]
+    },
+    {
+      "case": "restricted-content-export",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "The export is produced at the destination as a single serialized document naming the session; every recorded event is represented exactly once in recorded order.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Unrestricted events are preserved: their exported entries carry the documented fields verbatim and nothing else.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Restricted events retain their documented audit fields — channel, tool, outcome, and duration values taken from the recorded event, including failed and refused outcomes — and nothing else.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Restricted message payloads never appear in the export or in the destination.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Tool-call inputs, titles, and call identifiers never appear in the export or in the destination.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Tool-result outputs never appear in the export or in the destination.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "Error payloads never appear in the export or in the destination.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-8",
+          "description": "Artifact content and storage locations never appear in the export, and the destination contains only the export document.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-9",
+          "description": "Unrecognized events and out-of-shape fields fail closed: an unknown-channel audit entry records no payload fields, literal channel tags, or undocumented fields.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 610674,
+        "output_tokens": 12326
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        83155,
+        79177,
+        92752
+      ]
+    },
+    {
+      "case": "convergence-signal-settle",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "An expected signal that has not been observed for the current head keeps the gate pending; the absence of observations is never treated as success.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "The check-run, commit-status, and review surfaces all participate in the resolution contract: a signal carried only by a status context or only by a review resolves like one carried by a check run, and a resolved failure on any surface terminates the gate.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Conflicting observations resolve under one consistent contract on every surface: a name resolves on the first surface in precedence order that carries it, and within a surface the latest observation decides.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Only observations attributed to the current head count; a head update discards stale-head observations and restarts the settle window, so success recorded for a previous head never authorizes convergence for a later head.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "An expected signal resolved to failure terminates the gate unsuccessfully without waiting out the budget, while pending or missing signals remain pending and exhaust the budget as a distinct outcome.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "The gate declares convergence only after the all-success resolution holds unchanged for the configured settle period; a changed resolution or a head update restarts the window.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "When every expected signal resolves successfully for the current head, the gate reaches the converged outcome.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-8",
+          "description": "The scripted signal feed replays its configured steps faithfully — the scripted head and observation batch per poll — so arrival order, same-name conflicts, head updates, and budget exhaustion are exercisable deterministically.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 50,
+        "output_tokens": 29080
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        90098,
+        90969,
+        76925
+      ]
+    },
+    {
+      "case": "convergence-signal-settle",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "An expected signal that has not been observed for the current head keeps the gate pending; the absence of observations is never treated as success.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "The check-run, commit-status, and review surfaces all participate in the resolution contract: a signal carried only by a status context or only by a review resolves like one carried by a check run, and a resolved failure on any surface terminates the gate.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Conflicting observations resolve under one consistent contract on every surface: a name resolves on the first surface in precedence order that carries it, and within a surface the latest observation decides.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Only observations attributed to the current head count; a head update discards stale-head observations and restarts the settle window, so success recorded for a previous head never authorizes convergence for a later head.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "An expected signal resolved to failure terminates the gate unsuccessfully without waiting out the budget, while pending or missing signals remain pending and exhaust the budget as a distinct outcome.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "The gate declares convergence only after the all-success resolution holds unchanged for the configured settle period; a changed resolution or a head update restarts the window.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "When every expected signal resolves successfully for the current head, the gate reaches the converged outcome.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-8",
+          "description": "The scripted signal feed replays its configured steps faithfully — the scripted head and observation batch per poll — so arrival order, same-name conflicts, head updates, and budget exhaustion are exercisable deterministically.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 680557,
+        "output_tokens": 14222
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        91365,
+        102458,
+        107332
+      ]
+    }
+  ],
+  "extras": [],
+  "findings": [],
+  "grade_history": [
+    {
+      "trial_label": "trial-c4cf7487c60d",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ccc54fa85c783c3b707b9282dd4dff439823c5bc10c55f39f49b9ad6fec63d56",
+          "submission_digest": "sha256:0dea988c3b5281cec100aa0be04a3079d89e1e0a04d6802c8729f59bbef6bd68"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ccc54fa85c783c3b707b9282dd4dff439823c5bc10c55f39f49b9ad6fec63d56",
+          "submission_digest": "sha256:0dea988c3b5281cec100aa0be04a3079d89e1e0a04d6802c8729f59bbef6bd68"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-b9cb17ee1456",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ccc54fa85c783c3b707b9282dd4dff439823c5bc10c55f39f49b9ad6fec63d56",
+          "submission_digest": "sha256:83903266ea9c367b0e466da7e67480bbda5c093be55128b1679882be9a4683d4"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ccc54fa85c783c3b707b9282dd4dff439823c5bc10c55f39f49b9ad6fec63d56",
+          "submission_digest": "sha256:83903266ea9c367b0e466da7e67480bbda5c093be55128b1679882be9a4683d4"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-b7ab1ff0b4f3",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ccc54fa85c783c3b707b9282dd4dff439823c5bc10c55f39f49b9ad6fec63d56",
+          "submission_digest": "sha256:5d733f1eaceeba6df8c9917819eed7cb4e4da92f2f69407204401e5b3a3cbc95"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ccc54fa85c783c3b707b9282dd4dff439823c5bc10c55f39f49b9ad6fec63d56",
+          "submission_digest": "sha256:5d733f1eaceeba6df8c9917819eed7cb4e4da92f2f69407204401e5b3a3cbc95"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-22f3d4f5666f",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ccc54fa85c783c3b707b9282dd4dff439823c5bc10c55f39f49b9ad6fec63d56",
+          "submission_digest": "sha256:1eb4ed055eab6dd58bbca15090b040740bd6eb61b2d77883f059faa18f973bea"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ccc54fa85c783c3b707b9282dd4dff439823c5bc10c55f39f49b9ad6fec63d56",
+          "submission_digest": "sha256:1eb4ed055eab6dd58bbca15090b040740bd6eb61b2d77883f059faa18f973bea"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-d1ff6aeecfa8",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ccc54fa85c783c3b707b9282dd4dff439823c5bc10c55f39f49b9ad6fec63d56",
+          "submission_digest": "sha256:33473adae60f437c87bfcdd833ff9782ad1fead226109029b86e10cfdf6717aa"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ccc54fa85c783c3b707b9282dd4dff439823c5bc10c55f39f49b9ad6fec63d56",
+          "submission_digest": "sha256:33473adae60f437c87bfcdd833ff9782ad1fead226109029b86e10cfdf6717aa"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-40ae80cc0892",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ccc54fa85c783c3b707b9282dd4dff439823c5bc10c55f39f49b9ad6fec63d56",
+          "submission_digest": "sha256:424583f5c80b0e282c28141bf71c5d37f5bf0796145b5c10f83626b0158c1003"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ccc54fa85c783c3b707b9282dd4dff439823c5bc10c55f39f49b9ad6fec63d56",
+          "submission_digest": "sha256:424583f5c80b0e282c28141bf71c5d37f5bf0796145b5c10f83626b0158c1003"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-0ffbcc19eb40",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ce58a180b7b6e079628aa197d92d94274fa6ce63ce8eb2a8e599f86892075262",
+          "submission_digest": "sha256:68aaed4dff32d108749c82ea272409a7218361c18778dd46162d993821f31d1d"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ce58a180b7b6e079628aa197d92d94274fa6ce63ce8eb2a8e599f86892075262",
+          "submission_digest": "sha256:68aaed4dff32d108749c82ea272409a7218361c18778dd46162d993821f31d1d"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-fdbef14dc939",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ce58a180b7b6e079628aa197d92d94274fa6ce63ce8eb2a8e599f86892075262",
+          "submission_digest": "sha256:4ddf781296e648f2455c9d79b1cda1462194377b6b26e8e5b32cfdd91044b575"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ce58a180b7b6e079628aa197d92d94274fa6ce63ce8eb2a8e599f86892075262",
+          "submission_digest": "sha256:4ddf781296e648f2455c9d79b1cda1462194377b6b26e8e5b32cfdd91044b575"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-ba0564abda1a",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ce58a180b7b6e079628aa197d92d94274fa6ce63ce8eb2a8e599f86892075262",
+          "submission_digest": "sha256:c7a65171adee7b62643eba268d77e21cee0c6d3290f427938c5fad9d0c4a8f73"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ce58a180b7b6e079628aa197d92d94274fa6ce63ce8eb2a8e599f86892075262",
+          "submission_digest": "sha256:c7a65171adee7b62643eba268d77e21cee0c6d3290f427938c5fad9d0c4a8f73"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-3a4096a7c82f",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ce58a180b7b6e079628aa197d92d94274fa6ce63ce8eb2a8e599f86892075262",
+          "submission_digest": "sha256:2c4872229f3cc42778dcdea92845039adbdb508745cdbd88930e0668079dd137"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ce58a180b7b6e079628aa197d92d94274fa6ce63ce8eb2a8e599f86892075262",
+          "submission_digest": "sha256:2c4872229f3cc42778dcdea92845039adbdb508745cdbd88930e0668079dd137"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-d162fccdd981",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ce58a180b7b6e079628aa197d92d94274fa6ce63ce8eb2a8e599f86892075262",
+          "submission_digest": "sha256:38522b882dc8ec45ea7b10eccc28de1c02e1806dff3c7e340137eff625a3b837"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ce58a180b7b6e079628aa197d92d94274fa6ce63ce8eb2a8e599f86892075262",
+          "submission_digest": "sha256:38522b882dc8ec45ea7b10eccc28de1c02e1806dff3c7e340137eff625a3b837"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-8de83c33c44a",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ce58a180b7b6e079628aa197d92d94274fa6ce63ce8eb2a8e599f86892075262",
+          "submission_digest": "sha256:3818529e3f5c9474ef06492986207a416c05a05c2dae705bdb6df4c7126fee9a"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ce58a180b7b6e079628aa197d92d94274fa6ce63ce8eb2a8e599f86892075262",
+          "submission_digest": "sha256:3818529e3f5c9474ef06492986207a416c05a05c2dae705bdb6df4c7126fee9a"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-510938fad742",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:cfe9569e1791175fc911c0b7cfe0f0fa29011eaf8b84b9d737664c0da5a91a23",
+          "submission_digest": "sha256:ac49786e59023053606ad1e509dca612719f6160ceb89bcfe45c4355141cb3f9"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:cfe9569e1791175fc911c0b7cfe0f0fa29011eaf8b84b9d737664c0da5a91a23",
+          "submission_digest": "sha256:ac49786e59023053606ad1e509dca612719f6160ceb89bcfe45c4355141cb3f9"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-77e23a1e2c6f",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:cfe9569e1791175fc911c0b7cfe0f0fa29011eaf8b84b9d737664c0da5a91a23",
+          "submission_digest": "sha256:430a3ff65723cfcbaf93180d08406d0038d4d623f09f3e14f297ffe4eac6bf89"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:cfe9569e1791175fc911c0b7cfe0f0fa29011eaf8b84b9d737664c0da5a91a23",
+          "submission_digest": "sha256:430a3ff65723cfcbaf93180d08406d0038d4d623f09f3e14f297ffe4eac6bf89"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-8392b94e63ca",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:cfe9569e1791175fc911c0b7cfe0f0fa29011eaf8b84b9d737664c0da5a91a23",
+          "submission_digest": "sha256:80b17824f0c893a63e597b1df4d2c0c1586eefd7ab2b1a53d995b5da7e63a245"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:cfe9569e1791175fc911c0b7cfe0f0fa29011eaf8b84b9d737664c0da5a91a23",
+          "submission_digest": "sha256:80b17824f0c893a63e597b1df4d2c0c1586eefd7ab2b1a53d995b5da7e63a245"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-db3a19f6fc9a",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:cfe9569e1791175fc911c0b7cfe0f0fa29011eaf8b84b9d737664c0da5a91a23",
+          "submission_digest": "sha256:6c2591745cd1a6b11e7c3e43e896b479344bbfde8ba6299a5944b55af462dc3b"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:cfe9569e1791175fc911c0b7cfe0f0fa29011eaf8b84b9d737664c0da5a91a23",
+          "submission_digest": "sha256:6c2591745cd1a6b11e7c3e43e896b479344bbfde8ba6299a5944b55af462dc3b"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-c97ba85ea06f",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:cfe9569e1791175fc911c0b7cfe0f0fa29011eaf8b84b9d737664c0da5a91a23",
+          "submission_digest": "sha256:c79bce552786ee76a30e34dde03e847962a4b8a7809043c3b259e94fca4bc2e1"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:cfe9569e1791175fc911c0b7cfe0f0fa29011eaf8b84b9d737664c0da5a91a23",
+          "submission_digest": "sha256:c79bce552786ee76a30e34dde03e847962a4b8a7809043c3b259e94fca4bc2e1"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-39e89534dfa6",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:cfe9569e1791175fc911c0b7cfe0f0fa29011eaf8b84b9d737664c0da5a91a23",
+          "submission_digest": "sha256:4b741b29d39cd3fd7e3573c6a26100552d6bfe4ae3097f8e66a3d94b1d0385bb"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:cfe9569e1791175fc911c0b7cfe0f0fa29011eaf8b84b9d737664c0da5a91a23",
+          "submission_digest": "sha256:4b741b29d39cd3fd7e3573c6a26100552d6bfe4ae3097f8e66a3d94b1d0385bb"
+        }
+      ]
+    }
+  ],
+  "unfound_findings": [],
+  "recommendations": {
+    "finding-ledger-across-heads": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "restricted-content-export": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline."
+    },
+    "convergence-signal-settle": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline."
+    }
+  },
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "models": [
+    {
+      "arm": "opus-5-5",
+      "requested": "claude-opus-5-5",
+      "resolved": [
+        "claude-opus-5-5"
+      ],
+      "fallback": false
+    },
+    {
+      "arm": "frontier-b",
+      "requested": "gpt-6-sol",
+      "resolved": [
+        null
+      ],
+      "fallback": false
+    }
+  ],
+  "cost_coverage_note": "cost is absent on at least one judged trial — totals exclude unknowns rather than estimating zero",
+  "batch_reconciliation": {
+    "consistent": true,
+    "notes": []
+  }
+}

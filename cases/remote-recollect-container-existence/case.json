@@ -1,0 +1,44 @@
+{
+  "id": "remote-recollect-container-existence",
+  "incident": "HS-503",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "no-confirm": "controls/defective-no-confirm",
+      "auto-discard": "controls/defective-auto-discard",
+      "unbounded-probe": "controls/defective-unbounded-probe",
+      "no-reset": "controls/defective-no-reset",
+      "silent": "controls/defective-silent"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "A quarantined run is promoted only when the probe proves its container exists; missing, inconclusive or vanished-mid-flight containers never reach recollecting state."
+    },
+    {
+      "id": "INV-2",
+      "desc": "A refused recollect is safe: the run stays quarantined, no discard/destroy is issued, no collect budget is consumed, and discard remains an operator decision."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Probe uncertainty is bounded: inconclusive answers are retried at most the probe budget, then refused probe_inconclusive — no unbounded probing or retry spin."
+    },
+    {
+      "id": "INV-4",
+      "desc": "A successful recollect promotes once: state becomes recollecting, collect budget resets to full, and re-recollect is an idempotent no-op within and across lifetimes."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Every recollect call — success, refusal and unknown run alike — appends exactly one faithful durable audit record."
+    }
+  ]
+}

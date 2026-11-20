@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "entries": [],
+  "recommendations": {
+    "original-contract-remediation": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison. The contract-preservation mechanism did not reproduce as a model failure in this sample."
+    },
+    "default-deny-capability-surface": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The effective-permissions mechanism did not reproduce as a model failure in this sample."
+    }
+  }
+}

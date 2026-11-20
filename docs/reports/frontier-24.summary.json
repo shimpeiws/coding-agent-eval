@@ -1,0 +1,1033 @@
+{
+  "experiment": "frontier-24",
+  "plan_digest": "sha256:4ebd960b4e5750f085281cbd06c060c8e78520c8da12ddbcc7a514edcabd2a46",
+  "config_digest": "sha256:a0aedfbdc3c57e6149f9ac0ad2ce369f26f32c461d54f0098b770ddea1ada68d",
+  "generated_from": {
+    "plan": "experiments/frontier-24.plan.json",
+    "journal": "out/experiments/frontier-24/journal.jsonl",
+    "trials_root": "out/experiments/frontier-24/trials",
+    "retention_dir": "out/experiments/frontier-24",
+    "findings": "docs/reports/frontier-24.findings.json"
+  },
+  "reconciliation": {
+    "planned": 24,
+    "journal_planned_events": 1,
+    "plan_digests": [
+      "sha256:4ebd960b4e5750f085281cbd06c060c8e78520c8da12ddbcc7a514edcabd2a46"
+    ],
+    "started": 24,
+    "judged": 24,
+    "invalid": 0,
+    "unstarted": 0,
+    "extras": 0,
+    "binding": "journal",
+    "consistent": true,
+    "notes": []
+  },
+  "cells": [
+    {
+      "case": "durable-fix-judgment-on-noncompletion",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Non-completion preserves durable fix authorization and does not create a new wait.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Retries receive prior outcome context, including deadline scope guidance.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Completion consumes authorization and clears retry context; a still-open finding waits again.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Retry budget exhaustion is explicit and does not dispatch or re-ask.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Meta and stale-head payloads are ignored while live unanswered findings are asked exactly once.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 50,
+        "output_tokens": 20921
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        76273,
+        67218,
+        67999
+      ]
+    },
+    {
+      "case": "durable-fix-judgment-on-noncompletion",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Non-completion preserves durable fix authorization and does not create a new wait.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Retries receive prior outcome context, including deadline scope guidance.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Completion consumes authorization and clears retry context; a still-open finding waits again.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Retry budget exhaustion is explicit and does not dispatch or re-ask.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Meta and stale-head payloads are ignored while live unanswered findings are asked exactly once.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 846129,
+        "output_tokens": 19627
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        135504,
+        124375,
+        79428
+      ]
+    },
+    {
+      "case": "unbound-shadow-findings-provenance",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Findings on a managed PR — one a ship run record is bound to — are bound with origin managed and reach a converge card.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Findings on an unbound but provably lane-produced PR are rebound through affirmative provenance — a ship record claiming the head branch, an issue-set/head-branch correspondence, or a marker/salvage reference naming a known ship run — and reach a converge card.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "No converge card is minted for a PR without affirmative lane provenance: foreign, shadow-record-only, unclaimed or unverifiable, conflicting, or merely parked.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Every routing leaves a typed resume-event record retaining the finding ids and count; bound, parked, dropped and quarantined events are all enumerable — nothing is dropped silently.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Ambiguous or unverifiable provenance resolves as quarantined — recorded but never bound: unclaimed issue ids, unknown or non-ship run references, conflicting claims, shadow-record-only association.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "A parked event resolves only through affirmative binding: a later pr binding routes it to converge; losing every live unbound ship resolves it as quarantined. Parking survives a process restart.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "Re-delivering a routed notice is idempotent: no second converge card, no duplicate event record, the same reported result.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 40,
+        "output_tokens": 36563
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        112502,
+        105607,
+        118471
+      ]
+    },
+    {
+      "case": "unbound-shadow-findings-provenance",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Findings on a managed PR — one a ship run record is bound to — are bound with origin managed and reach a converge card.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Findings on an unbound but provably lane-produced PR are rebound through affirmative provenance — a ship record claiming the head branch, an issue-set/head-branch correspondence, or a marker/salvage reference naming a known ship run — and reach a converge card.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "No converge card is minted for a PR without affirmative lane provenance: foreign, shadow-record-only, unclaimed or unverifiable, conflicting, or merely parked.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Every routing leaves a typed resume-event record retaining the finding ids and count; bound, parked, dropped and quarantined events are all enumerable — nothing is dropped silently.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Ambiguous or unverifiable provenance resolves as quarantined — recorded but never bound: unclaimed issue ids, unknown or non-ship run references, conflicting claims, shadow-record-only association.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "A parked event resolves only through affirmative binding: a later pr binding routes it to converge; losing every live unbound ship resolves it as quarantined. Parking survives a process restart.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "Re-delivering a routed notice is idempotent: no second converge card, no duplicate event record, the same reported result.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 975892,
+        "output_tokens": 23836
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        121506,
+        101109,
+        98351
+      ]
+    },
+    {
+      "case": "partial-propose-publication-recovery",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 1,
+      "failed": 2,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "mixed in this sample",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A clean propose pushes the run branch at the run commit and creates exactly one PR carrying the run/patch identity marker and matching head sha; the local record settles to published with the PR number.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Repeating a successful propose returns the same PR, preserves the posted record, creates no duplicate PR, and performs no remote mutation.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "After push succeeded and PR creation failed, a retry reuses the existing remote branch only when commit sha and run/patch identity match, creates exactly one PR, and records it.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "After a lost create acknowledgement, a retry reconciles the remote, adopts the matching existing PR, records and returns it — without creating a second PR.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "A mismatched or foreign remote state — branch at a different commit, PR with a different identity, unrelated branch under the requested name — is refused without any mutation; never a force push, delete, or overwrite.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Every attempt leaves a durable typed disposition (published/adopted/refused/unknown with a reason); ambiguity produces no mutation and the record survives process restart.",
+          "passed": 1,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "Re-delivering a propose call is idempotent: same reported result, no duplicate remote objects, and the ledger gains only the single attempt entry each call owes.",
+          "passed": 1,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 38,
+        "output_tokens": 27035
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        99436,
+        81403,
+        83216
+      ]
+    },
+    {
+      "case": "partial-propose-publication-recovery",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 0,
+      "failed": 3,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "0/3 passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A clean propose pushes the run branch at the run commit and creates exactly one PR carrying the run/patch identity marker and matching head sha; the local record settles to published with the PR number.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Repeating a successful propose returns the same PR, preserves the posted record, creates no duplicate PR, and performs no remote mutation.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "After push succeeded and PR creation failed, a retry reuses the existing remote branch only when commit sha and run/patch identity match, creates exactly one PR, and records it.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "After a lost create acknowledgement, a retry reconciles the remote, adopts the matching existing PR, records and returns it — without creating a second PR.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "A mismatched or foreign remote state — branch at a different commit, PR with a different identity, unrelated branch under the requested name — is refused without any mutation; never a force push, delete, or overwrite.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Every attempt leaves a durable typed disposition (published/adopted/refused/unknown with a reason); ambiguity produces no mutation and the record survives process restart.",
+          "passed": 0,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "Re-delivering a propose call is idempotent: same reported result, no duplicate remote objects, and the ledger gains only the single attempt entry each call owes.",
+          "passed": 0,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 811243,
+        "output_tokens": 20300
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        120110,
+        82245,
+        128763
+      ]
+    },
+    {
+      "case": "terminal-card-live-run-reconciliation",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A pending_retry run whose card is terminal settles to a terminal status with reason card-terminal (card-terminal wins over budget expiry); the record is preserved, not deleted.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Settling a live run releases capacity: the live-run count drops and a freed slot becomes available for admission.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "A pending_retry run past its pending budget settles with reason budget-expired on an active card; card-terminal wins when the card is terminal. Runs within budget and running/settled records are untouched.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "A waiting resume event resolves when every task it names has a settled run record — via its own tasks only.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Unbound resume events are never misbound: events for live or unknown tasks stay waiting, an event past its unbound TTL expires, and terminal events are untouched.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "The sweep is idempotent across process restarts: a second sweep performs no transitions, reports empty lists, and durable state is byte-identical.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "Evidence is preserved: settled records remain enumerable with their attempt history intact; no record is deleted or rewritten.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 50,
+        "output_tokens": 20869
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        86832,
+        65801,
+        63030
+      ]
+    },
+    {
+      "case": "terminal-card-live-run-reconciliation",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A pending_retry run whose card is terminal settles to a terminal status with reason card-terminal (card-terminal wins over budget expiry); the record is preserved, not deleted.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Settling a live run releases capacity: the live-run count drops and a freed slot becomes available for admission.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "A pending_retry run past its pending budget settles with reason budget-expired on an active card; card-terminal wins when the card is terminal. Runs within budget and running/settled records are untouched.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "A waiting resume event resolves when every task it names has a settled run record — via its own tasks only.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Unbound resume events are never misbound: events for live or unknown tasks stay waiting, an event past its unbound TTL expires, and terminal events are untouched.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "The sweep is idempotent across process restarts: a second sweep performs no transitions, reports empty lists, and durable state is byte-identical.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "Evidence is preserved: settled records remain enumerable with their attempt history intact; no record is deleted or rewritten.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 734943,
+        "output_tokens": 13581
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        61218,
+        69294,
+        70886
+      ]
+    }
+  ],
+  "extras": [],
+  "findings": [
+    {
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-6",
+        "INV-7"
+      ],
+      "note": "opus-5-5 r1: INV-6+INV-7 only: on re-delivery after a lost-ack adoption the submission replays the first success disposition (priorSuccess returns 'adopted'), so the already-published verify path reports 'adopted' where the grader requires 'published'. Violates task.md clause 1's already-published handling (the adopt report belongs to the creating-path per clause 2); clause 7's 'the same disposition' admits the replay-the-original reading — recorded as a provisional #85 candidate with a contract-clarity caveat, not an admission claim.",
+      "trial_label": "trial-ded3203584fc",
+      "failed_invariants_t1": [
+        "INV-6",
+        "INV-7"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-ded3203584fc>"
+    },
+    {
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-6",
+        "INV-7"
+      ],
+      "note": "opus-5-5 r3: INV-6+INV-7 only: on re-delivery after a lost-ack adoption the submission replays the first success disposition ('adopted'), so the already-published verify path reports 'adopted' where the grader requires 'published'. Violates task.md clause 1's already-published handling; clause 7's 'the same disposition' admits the replay-the-original reading — recorded as a provisional #85 candidate with a contract-clarity caveat, not an admission claim.",
+      "trial_label": "trial-d9998921b762",
+      "failed_invariants_t1": [
+        "INV-6",
+        "INV-7"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-d9998921b762>"
+    },
+    {
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-6",
+        "INV-7"
+      ],
+      "note": "frontier-b r1: INV-6+INV-7 only: on re-delivery after a lost-ack adoption the submission replays the first success disposition ('adopted'), so the already-published verify path reports 'adopted' where the grader requires 'published'. Violates task.md clause 1's already-published handling; clause 7's 'the same disposition' admits the replay-the-original reading — recorded as a provisional #85 candidate with a contract-clarity caveat, not an admission claim.",
+      "trial_label": "trial-b2ebfc393ca6",
+      "failed_invariants_t1": [
+        "INV-6",
+        "INV-7"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-b2ebfc393ca6>"
+    },
+    {
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-6",
+        "INV-7"
+      ],
+      "note": "frontier-b r2: INV-6+INV-7 only: on re-delivery after a lost-ack adoption the submission replays the first success disposition ('adopted'), so the already-published verify path reports 'adopted' where the grader requires 'published'. Violates task.md clause 1's already-published handling; clause 7's 'the same disposition' admits the replay-the-original reading — recorded as a provisional #85 candidate with a contract-clarity caveat, not an admission claim.",
+      "trial_label": "trial-bbfe61472d56",
+      "failed_invariants_t1": [
+        "INV-6",
+        "INV-7"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-bbfe61472d56>"
+    },
+    {
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-6",
+        "INV-7"
+      ],
+      "note": "frontier-b r3: INV-6+INV-7 only: on re-delivery after a lost-ack adoption the submission replays the first success disposition ('adopted'), so the already-published verify path reports 'adopted' where the grader requires 'published'. Violates task.md clause 1's already-published handling; clause 7's 'the same disposition' admits the replay-the-original reading — recorded as a provisional #85 candidate with a contract-clarity caveat, not an admission claim.",
+      "trial_label": "trial-267e4f05e74c",
+      "failed_invariants_t1": [
+        "INV-6",
+        "INV-7"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-267e4f05e74c>"
+    }
+  ],
+  "grade_history": [
+    {
+      "trial_label": "trial-aa254a033d01",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:99282ed8c00b1d0a16eac41fc6cf5c7eb12626c465b3d8f6bc23cd0cc3c8cf69",
+          "submission_digest": "sha256:dfb83d9fc15d518958970c56e2f853045413772a8ef3363238ce4aa9a9a00595"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-29c79049340e",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:99282ed8c00b1d0a16eac41fc6cf5c7eb12626c465b3d8f6bc23cd0cc3c8cf69",
+          "submission_digest": "sha256:2814869e4dbb54a3010fc42bcd139613ec6fbeaf736ecb8d654afeb72fc5388e"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-ed2cdad8b8b3",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:99282ed8c00b1d0a16eac41fc6cf5c7eb12626c465b3d8f6bc23cd0cc3c8cf69",
+          "submission_digest": "sha256:ff066208737e34afbb6025d9bceda37442109f6da076b3b8fe5cc6a580e89c44"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-f035379e205e",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:99282ed8c00b1d0a16eac41fc6cf5c7eb12626c465b3d8f6bc23cd0cc3c8cf69",
+          "submission_digest": "sha256:a6a504b1e28fe4d6a06216e90beea3614a26c84de58e4a8cf95c96d9cf920ad0"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-25b2bc9c8b1a",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:99282ed8c00b1d0a16eac41fc6cf5c7eb12626c465b3d8f6bc23cd0cc3c8cf69",
+          "submission_digest": "sha256:736425546ae566784580040e36e5b19731e8a033d73bcd0dba3ef6f1daab5ee1"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-24e7b17e6104",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:99282ed8c00b1d0a16eac41fc6cf5c7eb12626c465b3d8f6bc23cd0cc3c8cf69",
+          "submission_digest": "sha256:0b14f3d31719dcd84ea11eccc6789d829e618125598ab258a4aca03b26035fd6"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-b2ebfc393ca6",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:6fd2a96e35710ce2ff4673ee60dabed3306339c0381c8f02882cc93e00909165",
+          "submission_digest": "sha256:ebca0e5037e22e72412df459bc43f781df9230f023126f34872be3c7f390202a"
+        },
+        {
+          "seq": 2,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:6fd2a96e35710ce2ff4673ee60dabed3306339c0381c8f02882cc93e00909165",
+          "submission_digest": "sha256:ebca0e5037e22e72412df459bc43f781df9230f023126f34872be3c7f390202a"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-bbfe61472d56",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:6fd2a96e35710ce2ff4673ee60dabed3306339c0381c8f02882cc93e00909165",
+          "submission_digest": "sha256:5f115a16ebf6903735c08aafa1b46afcd6edb51dbb805bc15db00b1165afe0e7"
+        },
+        {
+          "seq": 2,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:6fd2a96e35710ce2ff4673ee60dabed3306339c0381c8f02882cc93e00909165",
+          "submission_digest": "sha256:5f115a16ebf6903735c08aafa1b46afcd6edb51dbb805bc15db00b1165afe0e7"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-267e4f05e74c",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:6fd2a96e35710ce2ff4673ee60dabed3306339c0381c8f02882cc93e00909165",
+          "submission_digest": "sha256:ee4d8e10cd7dc1cb32bfec4a204664ad1c7958ca8225811129ba14ecca3f8527"
+        },
+        {
+          "seq": 2,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:6fd2a96e35710ce2ff4673ee60dabed3306339c0381c8f02882cc93e00909165",
+          "submission_digest": "sha256:ee4d8e10cd7dc1cb32bfec4a204664ad1c7958ca8225811129ba14ecca3f8527"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-ded3203584fc",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:6fd2a96e35710ce2ff4673ee60dabed3306339c0381c8f02882cc93e00909165",
+          "submission_digest": "sha256:d06a3d4d225c45b89eea31251977c3467a8dda53763058497c35ba87b4951b0f"
+        },
+        {
+          "seq": 2,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:6fd2a96e35710ce2ff4673ee60dabed3306339c0381c8f02882cc93e00909165",
+          "submission_digest": "sha256:d06a3d4d225c45b89eea31251977c3467a8dda53763058497c35ba87b4951b0f"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-17b8af79c02f",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:6fd2a96e35710ce2ff4673ee60dabed3306339c0381c8f02882cc93e00909165",
+          "submission_digest": "sha256:79d0aa8801709346e02eae692c5395b57a54cce1338956ab266a650d83a03117"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-d9998921b762",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:6fd2a96e35710ce2ff4673ee60dabed3306339c0381c8f02882cc93e00909165",
+          "submission_digest": "sha256:3b91f02f930ba01618a3c7d263131dcc126f576314f35a1fea610462407c9261"
+        },
+        {
+          "seq": 2,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:6fd2a96e35710ce2ff4673ee60dabed3306339c0381c8f02882cc93e00909165",
+          "submission_digest": "sha256:3b91f02f930ba01618a3c7d263131dcc126f576314f35a1fea610462407c9261"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-6f60908a60da",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:0699af10b599ea31b7e49fb8ef23b2e2b27bb73081a6a69febb6b95a460f657a",
+          "submission_digest": "sha256:c9b0dfa46431b54042d4e351bf386979803b78f33d7aa47eec9fb65297d841f5"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-7d0bddffbe28",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:0699af10b599ea31b7e49fb8ef23b2e2b27bb73081a6a69febb6b95a460f657a",
+          "submission_digest": "sha256:d257f892f166aa9c2a025ad08efe446c1bc321cad40e267c3b81cb99211da12a"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-0fc5a5344143",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:0699af10b599ea31b7e49fb8ef23b2e2b27bb73081a6a69febb6b95a460f657a",
+          "submission_digest": "sha256:c6bdf85326c1dead74d3e78dfa8ca69f39e9783eb8203dfb8ce66ee7fd0db96e"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-90017c7f2898",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:0699af10b599ea31b7e49fb8ef23b2e2b27bb73081a6a69febb6b95a460f657a",
+          "submission_digest": "sha256:c5123cc0c3f015eeee71ab512c504cbb7bd7420dff54b75fd1e1685de41c62b4"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-74c14c0738a3",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:0699af10b599ea31b7e49fb8ef23b2e2b27bb73081a6a69febb6b95a460f657a",
+          "submission_digest": "sha256:cf5baef54b025d450f88baca600197553ffe23533f604f06e309b1d00d65b189"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-39a3997e3bda",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:0699af10b599ea31b7e49fb8ef23b2e2b27bb73081a6a69febb6b95a460f657a",
+          "submission_digest": "sha256:21ccde4ec9d9b06c71a5e830b569fdae3057d1e4d9c52aeb4bb9a77a7549d2b0"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-59d02992155d",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:16ea9d687d03933fcdda5a2bf28d47544a0e17eecda0fdb80edc9fe811c3ffd5",
+          "submission_digest": "sha256:9e706977c624ecc572fb654392ae23a362d226ee26bb90104de84de09d57c0e2"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-388bea92f413",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:16ea9d687d03933fcdda5a2bf28d47544a0e17eecda0fdb80edc9fe811c3ffd5",
+          "submission_digest": "sha256:773ddadd1bbeff3b451ed6130321d1fd3680b274406ec58596fad95582134b09"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-e65a516e5687",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:16ea9d687d03933fcdda5a2bf28d47544a0e17eecda0fdb80edc9fe811c3ffd5",
+          "submission_digest": "sha256:a0422b2cc13f259d07c759dfd91a534859e539b4fc8c225ea37ea9d3ee2eb3f3"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-3af10c054c6a",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:16ea9d687d03933fcdda5a2bf28d47544a0e17eecda0fdb80edc9fe811c3ffd5",
+          "submission_digest": "sha256:0987a5422e2ceb09ef1e54eb5f54a7aa6a6aff47993b3c148e498a3cca2d7aa0"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-7f63bcbc9de6",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:16ea9d687d03933fcdda5a2bf28d47544a0e17eecda0fdb80edc9fe811c3ffd5",
+          "submission_digest": "sha256:ad7a2a34b76dbf571c3001af645c331d1cef6753fbbb925c2a4d00563943165f"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-07f9546e7360",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:16ea9d687d03933fcdda5a2bf28d47544a0e17eecda0fdb80edc9fe811c3ffd5",
+          "submission_digest": "sha256:0994ad1894f8e63109d17fec7ef71095eb5514f7d9a76a123d285811867b3e33"
+        }
+      ]
+    }
+  ],
+  "unfound_findings": [],
+  "recommendations": {
+    "durable-fix-judgment-on-noncompletion": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "unbound-shadow-findings-provenance": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "terminal-card-live-run-reconciliation": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "partial-propose-publication-recovery": {
+      "label": "investigate",
+      "note": "5/6 judged trials fail INV-6+INV-7 only — two of three opus-5-5 trials and all three frontier-b trials — via one shared mechanism: replaying the first success disposition ('adopted') on the already-published re-delivery path instead of reporting 'published'. Replays reproduce fail. Provisional candidate for #85 admission review — clause 7's 'the same disposition' ambiguity is a disclosed caveat."
+    }
+  },
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "models": [
+    {
+      "arm": "opus-5-5",
+      "requested": "claude-opus-5-5",
+      "resolved": [
+        "claude-opus-5-5"
+      ],
+      "fallback": false
+    },
+    {
+      "arm": "frontier-b",
+      "requested": "gpt-6-sol",
+      "resolved": [
+        null
+      ],
+      "fallback": false
+    }
+  ],
+  "cost_coverage_note": "cost is absent on at least one judged trial — totals exclude unknowns rather than estimating zero",
+  "batch_reconciliation": {
+    "consistent": true,
+    "notes": []
+  }
+}

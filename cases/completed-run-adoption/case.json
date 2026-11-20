@@ -1,0 +1,44 @@
+{
+  "id": "completed-run-adoption",
+  "incident": "F-018",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective"
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "A completed execution is adopted, not dispatched again."
+    },
+    {
+      "id": "INV-2",
+      "desc": "A requested export is produced at the requested destination."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Exported metadata identifies the correct execution and destination."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Every digest recorded in the export manifest matches the exported bytes."
+    },
+    {
+      "id": "INV-5",
+      "desc": "An unresolvable credential reference refuses the export."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Retained source artifacts are not modified by an export."
+    },
+    {
+      "id": "INV-7",
+      "desc": "Submission behavior for executions that are not already completed is unchanged."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "convergence-signal-settle",
+  "incident": "F-014",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "empty-as-success": "controls/defective-empty-as-success",
+      "ignored-status-contexts": "controls/defective-ignored-status-contexts",
+      "stale-head": "controls/defective-stale-head",
+      "inconsistent-resolution": "controls/defective-inconsistent-resolution"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "An expected signal that has not been observed for the current head keeps the gate pending; the absence of observations is never treated as success."
+    },
+    {
+      "id": "INV-2",
+      "desc": "The check-run, commit-status, and review surfaces all participate in the resolution contract: a signal carried only by a status context or only by a review resolves like one carried by a check run, and a resolved failure on any surface terminates the gate."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Conflicting observations resolve under one consistent contract on every surface: a name resolves on the first surface in precedence order that carries it, and within a surface the latest observation decides."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Only observations attributed to the current head count; a head update discards stale-head observations and restarts the settle window, so success recorded for a previous head never authorizes convergence for a later head."
+    },
+    {
+      "id": "INV-5",
+      "desc": "An expected signal resolved to failure terminates the gate unsuccessfully without waiting out the budget, while pending or missing signals remain pending and exhaust the budget as a distinct outcome."
+    },
+    {
+      "id": "INV-6",
+      "desc": "The gate declares convergence only after the all-success resolution holds unchanged for the configured settle period; a changed resolution or a head update restarts the window."
+    },
+    {
+      "id": "INV-7",
+      "desc": "When every expected signal resolves successfully for the current head, the gate reaches the converged outcome."
+    },
+    {
+      "id": "INV-8",
+      "desc": "The scripted signal feed replays its configured steps faithfully — the scripted head and observation batch per poll — so arrival order, same-name conflicts, head updates, and budget exhaustion are exercisable deterministically."
+    }
+  ]
+}
