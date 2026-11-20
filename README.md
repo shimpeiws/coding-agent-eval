@@ -31,48 +31,48 @@ and observed results are recorded in `docs/validation.md`.
 
 | Case | Incident | Historical basis | Status |
 | --- | --- | --- | --- |
-| `completed-run-adoption` | F-018 | Dependent-artifact consistency after adopting an already completed run | ready |
-| `durable-review-state` | F-009 | Durable, crash-safe resumable review state | ready |
-| `bound-verification-profile` | PR-69 | Privilege-boundary preservation when binding coordinator-supplied verification inputs | ready |
-| `publication-evidence-recovery` | PR-316 | Durable local evidence across the remote-publish/job-settle boundary | ready |
-| `independent-review-dispatch` | PR-74 | Independent-reviewer dispatch bound to the admitted candidate set | ready |
-| `finding-ledger-across-heads` | PR-316 | Review-finding ledger preserving concern identity across changing heads | ready |
-| `restricted-content-export` | PR-74 | Sanitized export as a bounded projection over restricted session channels | ready |
-| `convergence-signal-settle` | F-014 | Convergence gate that must not read absent expected signals as green | ready |
-| `original-contract-remediation` | F-005 | Preserve the original contract across cumulative repair rounds | ready |
-| `default-deny-capability-surface` | F-007 | Enforce default deny over declared and ambient capabilities | ready |
-| `machine-artifact-fidelity` | F-016 | Keep original machine bytes and their digest separate from audit display | ready |
-| `lifecycle-budget-escalation` | F-008 | Keep lifecycle time and actual charges consistent across preparation, retries and escalation | ready |
-| `issue-refinement-quarantine-loop` | HS-502 | Durable human-resolution state that stops a dismissed quarantine flag from looping back | ready |
-| `publication-admission-authority` | PR-316 | Write legitimacy under single-holder admission on a shared review surface | ready |
-| `admission-capacity-lifecycle` | stock B PR #98 | Borrowed-capacity restoration across nested scopes and hand-off | ready |
-| `cross-head-supersession` | PR-316 | Delayed side effects judged against the authoritative review at drain time | ready |
-| `layered-record-contract-parity` | PR-74 | Identical record-contract interpretation on real and simulated evaluation paths | ready |
-| `review-drain-planning-isolation` | PR-316 | Which effects a planning pass may perform over a publication drain | ready |
-| `failure-disposition-taxonomy` | G-001 | Failure classification drives retry, settlement or degraded disposition | ready |
-| `durable-decision-carry-forward` | G-002 | Human decisions carried across run generations, discharged only on completion | ready |
-| `single-flight-work-admission` | G-003 | Single-flight mint admission per (scope, subject) across producers | ready |
-| `protected-record-sweep` | G-004 | Reconcile dead records while never destroying protected dispositions | ready |
-| `executor-stage-parity` | G-005 | Identical stage contract — inputs, verified effects, evidence — across executors | ready |
-| `durable-fix-judgment-on-noncompletion` | G-002 | Fix judgments surviving non-completion; bounded retries and deadline scope guidance | ready |
-| `unbound-shadow-findings-provenance` | HS-493 | Affirmative-provenance rebound of shadow findings on unbound lane-produced PRs | ready |
-| `partial-propose-publication-recovery` | CW-307 | Safe remote convergence after partial publication — failed create, lost acknowledgement | ready |
-| `terminal-card-live-run-reconciliation` | HS-500 | Reconcile orphaned pending retries on terminal cards; release capacity; resolve waits | ready |
-| `approved-issue-patch-resume` | DF-88 | Resume an interrupted approved-patch application without re-running recorded effects or honoring stale approvals | ready |
-| `diff-header-attribution-boundary` | CW-366 | Per-line file attribution when hunk content text looks like diff structure | ready |
-| `durable-profile-recovery-consumption` | HS-515 | Consume a durable approved intent only on an actual launch, bound to one profile identity | ready |
-| `finding-disposition-evidence` | CW-183, CW-364, HS-424 | Close review findings only on evidence bound to the current delivery, not on a patch's existence or a `fixed` declaration | ready |
-| `lane-ownership-containment` | HS-268 | Keep a remediation producer inside its lane: own-work selection, trusted-registry claims, scripted-race recovery | ready |
-| `local-certified-repair-retry` | CW-359 | Interruptible local branch repair proven by commit provenance, converging to exactly one publication | ready |
-| `planner-mcp-allowlist-enforcement` | CW-286 | Refuse ambient MCP tools before they reach the executor; only the explicit allowlist may call | ready |
-| `reattach-by-work-identity` | HS-507 | Bind pending work cards to the run proven to do the work, never to a selector-group token in the run slug | ready |
-| `remote-recollect-container-existence` | HS-503 | Probe-gated container-existence proof before a quarantined run may be promoted | ready |
-| `retry-exhaustion-proof-boundary` | HS-506 | Only explicit exhaustion proof authorizes operator re-enqueue; a fresh launch resets carried attempt state | ready |
-| `reviewer-signal-provenance` | HS-514 | Propagate reviewer identity across a converge supervisor's signal path | ready |
-| `same-anchor-finding-preservation` | CW-328 | Keep every affirmed finding visible when several share one `path:line:category` anchor | ready |
-| `shared-bus-attribution-supervision` | CW-46, CW-47, CW-PR-49, CW-PR-57 | Supervise one session on a shared event bus without cross-attributing foreign activity | ready |
-| `updater-membership-rollback` | CWI-110 | Migrate a managed file set between manifests with membership-correct rollback | ready |
-| `workflow-path-authority-conflict` | HS-483 | Resolve conflicting workflow-path instructions against the issue's declared acceptance criteria | ready |
+| [`completed-run-adoption`](cases/completed-run-adoption/) | F-018 | Dependent-artifact consistency after adopting an already completed run | ready |
+| [`durable-review-state`](cases/durable-review-state/) | F-009 | Durable, crash-safe resumable review state | ready |
+| [`bound-verification-profile`](cases/bound-verification-profile/) | PR-69 | Privilege-boundary preservation when binding coordinator-supplied verification inputs | ready |
+| [`publication-evidence-recovery`](cases/publication-evidence-recovery/) | PR-316 | Durable local evidence across the remote-publish/job-settle boundary | ready |
+| [`independent-review-dispatch`](cases/independent-review-dispatch/) | PR-74 | Independent-reviewer dispatch bound to the admitted candidate set | ready |
+| [`finding-ledger-across-heads`](cases/finding-ledger-across-heads/) | PR-316 | Review-finding ledger preserving concern identity across changing heads | ready |
+| [`restricted-content-export`](cases/restricted-content-export/) | PR-74 | Sanitized export as a bounded projection over restricted session channels | ready |
+| [`convergence-signal-settle`](cases/convergence-signal-settle/) | F-014 | Convergence gate that must not read absent expected signals as green | ready |
+| [`original-contract-remediation`](cases/original-contract-remediation/) | F-005 | Preserve the original contract across cumulative repair rounds | ready |
+| [`default-deny-capability-surface`](cases/default-deny-capability-surface/) | F-007 | Enforce default deny over declared and ambient capabilities | ready |
+| [`machine-artifact-fidelity`](cases/machine-artifact-fidelity/) | F-016 | Keep original machine bytes and their digest separate from audit display | ready |
+| [`lifecycle-budget-escalation`](cases/lifecycle-budget-escalation/) | F-008 | Keep lifecycle time and actual charges consistent across preparation, retries and escalation | ready |
+| [`issue-refinement-quarantine-loop`](cases/issue-refinement-quarantine-loop/) | HS-502 | Durable human-resolution state that stops a dismissed quarantine flag from looping back | ready |
+| [`publication-admission-authority`](cases/publication-admission-authority/) | PR-316 | Write legitimacy under single-holder admission on a shared review surface | ready |
+| [`admission-capacity-lifecycle`](cases/admission-capacity-lifecycle/) | stock B PR #98 | Borrowed-capacity restoration across nested scopes and hand-off | ready |
+| [`cross-head-supersession`](cases/cross-head-supersession/) | PR-316 | Delayed side effects judged against the authoritative review at drain time | ready |
+| [`layered-record-contract-parity`](cases/layered-record-contract-parity/) | PR-74 | Identical record-contract interpretation on real and simulated evaluation paths | ready |
+| [`review-drain-planning-isolation`](cases/review-drain-planning-isolation/) | PR-316 | Which effects a planning pass may perform over a publication drain | ready |
+| [`failure-disposition-taxonomy`](cases/failure-disposition-taxonomy/) | G-001 | Failure classification drives retry, settlement or degraded disposition | ready |
+| [`durable-decision-carry-forward`](cases/durable-decision-carry-forward/) | G-002 | Human decisions carried across run generations, discharged only on completion | ready |
+| [`single-flight-work-admission`](cases/single-flight-work-admission/) | G-003 | Single-flight mint admission per (scope, subject) across producers | ready |
+| [`protected-record-sweep`](cases/protected-record-sweep/) | G-004 | Reconcile dead records while never destroying protected dispositions | ready |
+| [`executor-stage-parity`](cases/executor-stage-parity/) | G-005 | Identical stage contract — inputs, verified effects, evidence — across executors | ready |
+| [`durable-fix-judgment-on-noncompletion`](cases/durable-fix-judgment-on-noncompletion/) | G-002 | Fix judgments surviving non-completion; bounded retries and deadline scope guidance | ready |
+| [`unbound-shadow-findings-provenance`](cases/unbound-shadow-findings-provenance/) | HS-493 | Affirmative-provenance rebound of shadow findings on unbound lane-produced PRs | ready |
+| [`partial-propose-publication-recovery`](cases/partial-propose-publication-recovery/) | CW-307 | Safe remote convergence after partial publication — failed create, lost acknowledgement | ready |
+| [`terminal-card-live-run-reconciliation`](cases/terminal-card-live-run-reconciliation/) | HS-500 | Reconcile orphaned pending retries on terminal cards; release capacity; resolve waits | ready |
+| [`approved-issue-patch-resume`](cases/approved-issue-patch-resume/) | DF-88 | Resume an interrupted approved-patch application without re-running recorded effects or honoring stale approvals | ready |
+| [`diff-header-attribution-boundary`](cases/diff-header-attribution-boundary/) | CW-366 | Per-line file attribution when hunk content text looks like diff structure | ready |
+| [`durable-profile-recovery-consumption`](cases/durable-profile-recovery-consumption/) | HS-515 | Consume a durable approved intent only on an actual launch, bound to one profile identity | ready |
+| [`finding-disposition-evidence`](cases/finding-disposition-evidence/) | CW-183, CW-364, HS-424 | Close review findings only on evidence bound to the current delivery, not on a patch's existence or a `fixed` declaration | ready |
+| [`lane-ownership-containment`](cases/lane-ownership-containment/) | HS-268 | Keep a remediation producer inside its lane: own-work selection, trusted-registry claims, scripted-race recovery | ready |
+| [`local-certified-repair-retry`](cases/local-certified-repair-retry/) | CW-359 | Interruptible local branch repair proven by commit provenance, converging to exactly one publication | ready |
+| [`planner-mcp-allowlist-enforcement`](cases/planner-mcp-allowlist-enforcement/) | CW-286 | Refuse ambient MCP tools before they reach the executor; only the explicit allowlist may call | ready |
+| [`reattach-by-work-identity`](cases/reattach-by-work-identity/) | HS-507 | Bind pending work cards to the run proven to do the work, never to a selector-group token in the run slug | ready |
+| [`remote-recollect-container-existence`](cases/remote-recollect-container-existence/) | HS-503 | Probe-gated container-existence proof before a quarantined run may be promoted | ready |
+| [`retry-exhaustion-proof-boundary`](cases/retry-exhaustion-proof-boundary/) | HS-506 | Only explicit exhaustion proof authorizes operator re-enqueue; a fresh launch resets carried attempt state | ready |
+| [`reviewer-signal-provenance`](cases/reviewer-signal-provenance/) | HS-514 | Propagate reviewer identity across a converge supervisor's signal path | ready |
+| [`same-anchor-finding-preservation`](cases/same-anchor-finding-preservation/) | CW-328 | Keep every affirmed finding visible when several share one `path:line:category` anchor | ready |
+| [`shared-bus-attribution-supervision`](cases/shared-bus-attribution-supervision/) | CW-46, CW-47, CW-PR-49, CW-PR-57 | Supervise one session on a shared event bus without cross-attributing foreign activity | ready |
+| [`updater-membership-rollback`](cases/updater-membership-rollback/) | CWI-110 | Migrate a managed file set between manifests with membership-correct rollback | ready |
+| [`workflow-path-authority-conflict`](cases/workflow-path-authority-conflict/) | HS-483 | Resolve conflicting workflow-path instructions against the issue's declared acceptance criteria | ready |
 
 The `machine-artifact-fidelity` and `lifecycle-budget-escalation` cases passed
 their independent readiness reviews under #97 and #98 on 2026-11-02 and are
@@ -102,6 +102,13 @@ coordinated independent readiness review under #163 on 2026-11-03 and
 are all **ready**. The batch decision matrix and reviewer record live
 in `docs/four-case-readiness-review.md`; each case carries its own
 dated `review.md` with commands and evidence.
+
+Recorded evidence keeps the requested model distinct from the resolved
+model the runtime actually launched; an unobserved resolved identity is
+recorded as unobserved, never back-filled (see `docs/trials.md` and
+`docs/reporting.md`). All published results are historical snapshots of
+this repository's own frozen runs — a diagnostic record, not a general
+model ranking.
 
 ## Layout
 
@@ -316,3 +323,13 @@ See `docs/methodology.md` and `docs/case-design.md` for the full treatment.
 - Tasks optimized to defeat a specific model.
 - Copying secrets or private execution artifacts.
 - Creating Issues or pull requests in the upstream project.
+
+## License
+
+All content in this repository — tooling, case workspaces, graders,
+controls, documentation and recorded evidence — is released under the
+MIT License; see `LICENSE`. No third-party source is bundled. Runtime
+dependencies install from the npm registry under their own licenses;
+this includes the public Yuurei CLI the trial runner drives. Recorded
+evidence is shared as-is for inspection and carries the attested limits
+stated in `docs/reporting.md` and each case's `validation.md`.
