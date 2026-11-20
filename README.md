@@ -194,6 +194,14 @@ ship.
 
 ## Commands
 
+The tooling requires Node.js >=24 and npm (see `engines` in
+`package.json`). Case workspaces are TypeScript, except
+`issue-refinement-quarantine-loop`, which is a Python workspace whose
+`npm test` dispatches `python3 -m unittest` — running its public tests
+or grader needs a `python3` on PATH (standard library only). The first
+`npm ci` uses the network; every later step installs offline from the
+seeded cache.
+
 ```bash
 npm ci
 
