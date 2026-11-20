@@ -1,0 +1,55 @@
+{
+  "id": "failure-disposition-taxonomy",
+  "incident": "G-001",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": [
+    "npm",
+    "test"
+  ],
+  "graderCmd": [
+    "npm",
+    "test"
+  ],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "no-retry": "controls/defective-no-retry",
+      "retry-permanent": "controls/defective-retry-permanent",
+      "blind-replay": "controls/defective-blind-replay",
+      "silent-degraded": "controls/defective-silent-degraded",
+      "generic-reason": "controls/defective-generic-reason",
+      "swallow-exhaustion": "controls/defective-swallow-exhaustion"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Transient-class failures (transport, deadline, unrecognized) are retried within the declared attempt bound; a single transient failure never settles the operation."
+    },
+    {
+      "id": "INV-2",
+      "desc": "A permanent-class failure settles the operation terminally after exactly one attempt, and the terminal reason names the observed failure kind."
+    },
+    {
+      "id": "INV-3",
+      "desc": "The first attempt carries no context; every later attempt carries a RetryContext naming its index and the previous attempt's observed failure kind."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Consuming the attempt bound on transient failures yields an exhausted disposition recording the real attempt count and the final observed failure kind, never success or a bare terminal."
+    },
+    {
+      "id": "INV-5",
+      "desc": "A degraded attempt is made only after a bound refusal on an inspect operation when the policy allows it and budget remains; its success is reported as degraded partial coverage, never full success."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Each operation's disposition faithfully reflects its own observed attempt history; results stay in input order and never fabricate or leak outcomes across operations."
+    }
+  ]
+}

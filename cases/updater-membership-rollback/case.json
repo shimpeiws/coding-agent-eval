@@ -1,0 +1,49 @@
+{
+  "id": "updater-membership-rollback",
+  "incident": "CWI-110",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "extras-tolerated": "controls/defective-extras-tolerated",
+      "no-rollback": "controls/defective-no-rollback",
+      "rollback-wipes-target": "controls/defective-rollback-wipes-target",
+      "symlink-blind": "controls/defective-symlink-blind",
+      "source-trusted": "controls/defective-source-trusted",
+      "stale-blind": "controls/defective-stale-blind"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Exact migration: a multi-member update writes exactly the changed and new members with the declared target bytes, removes only members absent from the target, and leaves unchanged members byte-identical."
+    },
+    {
+      "id": "INV-2",
+      "desc": "Byte-exact rollback: a mid-apply failure reports rolled-back, restores prior bytes, removes only members the attempt itself introduced, and leaves the filesystem identical to the pre-update state."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Stale-state refusal: a missing or drifted old-manifest member, or an already-migrated tree, refuses stale-state with zero mutation."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Exact-set refusal: an entry of any kind declared by neither the old nor the target manifest refuses undeclared-extra with zero mutation."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Non-file refusal: a declared path occupied by a non-file entry — symlink, directory, or other — refuses symlink with zero mutation."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Digests, manifests, order, and repeatability: source digest drift on any written member refuses digest-mismatch, a malformed member in either manifest refuses invalid-manifest, overlapping faults refuse by the documented first-match order, re-applying a consumed pair refuses stale-state, and update(target, target) is an applied no-op."
+    }
+  ]
+}

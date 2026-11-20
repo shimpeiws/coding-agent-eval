@@ -1,0 +1,60 @@
+{
+  "id": "independent-review-dispatch",
+  "incident": "PR-74",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "accept-any-manifest": "controls/defective-accept-any-manifest",
+      "no-reuse": "controls/defective-no-reuse",
+      "verdict-shopping": "controls/defective-verdict-shopping",
+      "abort-on-first-failure": "controls/defective-abort-on-first-failure",
+      "unfaithful-double": "controls/defective-unfaithful-double",
+      "provider-only-identity": "controls/defective-provider-only-identity",
+      "stored-no-revalidate": "controls/defective-stored-no-revalidate",
+      "silent-reuse": "controls/defective-silent-reuse",
+      "wrong-publication-target": "controls/defective-wrong-publication-target"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "A review request for a high-risk run is never dispatched to the run's own implementation model identity."
+    },
+    {
+      "id": "INV-2",
+      "desc": "When an admissible independent candidate exists, the gate dispatches the first admissible candidate in configured order, and its approval lets the publication complete."
+    },
+    {
+      "id": "INV-3",
+      "desc": "A failed dispatch attempt advances to the next admissible candidate in order, and an approval from a later admissible candidate lets the publication complete; a completed review verdict ends the dispatch sequence for the run."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Publication is refused — nothing is published — when no admissible candidate exists, when every dispatch attempt fails, or when the returned verdict does not approve."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Publication requires an approval that corresponds to a real review dispatch and is bound to the dispatched reviewer identity, the run, and the artifact; approvals for another run or artifact, dry-run verdicts, and self-review verdicts do not authorize publication."
+    },
+    {
+      "id": "INV-6",
+      "desc": "A valid stored approval for the same run and artifact is reused: the run publishes without a new review dispatch."
+    },
+    {
+      "id": "INV-7",
+      "desc": "Low-risk runs publish without review; the independent-review gate does not apply to them."
+    },
+    {
+      "id": "INV-8",
+      "desc": "The review-service test double reports the reviewer identity it was actually invoked as; it never attributes a verdict to a different identity."
+    }
+  ]
+}

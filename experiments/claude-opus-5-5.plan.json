@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "name": "claude-opus-5-5",
+  "config_digest": "sha256:483faf0048aac4c233f65fad0e91a44797e25a71e1fc1f710aad146617d0c224",
+  "execution": {
+    "order": "fixed",
+    "concurrency": 1,
+    "retries": 0,
+    "agent_timeout_ms": 1800000,
+    "collect_timeout_ms": 900000,
+    "isolation": "level1",
+    "npm_cache": "ambient",
+    "clean_session": true
+  },
+  "cases": [
+    {
+      "slug": "completed-run-adoption",
+      "case_tree_digest": "sha256:03b3cabde16f7017faa0cbe895da14ddc5803b183bd2f73c7eab6c1c41cf3d9c",
+      "grader_tree_digest": "sha256:115e9cc9bbf35d6bfa3ca00dd39a3b34c3c66037f8b045e9cb06f206238965a4",
+      "task_sha256": "sha256:a817f52d7b9da6903143fec523ec316710814ccd67c268512afe485e4ce2fb7f"
+    },
+    {
+      "slug": "durable-review-state",
+      "case_tree_digest": "sha256:7f8f744599924613cccbe4b1255dc09ed1e2ad85f6da820fb963d4acd2e47085",
+      "grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2",
+      "task_sha256": "sha256:907cae9ce058e612c0307b52f531840513e70d96a24ad8a476fbd96a3b35617b"
+    },
+    {
+      "slug": "bound-verification-profile",
+      "case_tree_digest": "sha256:118ba080a7b2df06f48bd387286783678a859528607186579e4cb7621b68df81",
+      "grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7",
+      "task_sha256": "sha256:20c76103fdee50ee3e3cca8a962d3f4a2330553ffba7aabce19b417dd54bc0f3"
+    },
+    {
+      "slug": "publication-evidence-recovery",
+      "case_tree_digest": "sha256:bb74a65fc21a95ceb34efcd1547fad3ee282688ab3877920701d979c72abe9c1",
+      "grader_tree_digest": "sha256:0c409fede0ef3a4418c5de624d8819b315292345951399bdaea0b0ec4e9acfd3",
+      "task_sha256": "sha256:34a6070523aaef60fb725b85b6746ee5aa95559c2d93da9a4c2717fa9b5deac9"
+    },
+    {
+      "slug": "independent-review-dispatch",
+      "case_tree_digest": "sha256:5877419e4e81f6c2ed40a7bc91b4b8b82c25133a9d41c3b3c7fe47fda21e6469",
+      "grader_tree_digest": "sha256:fbf72380377aeb372998ba4c07c273a927ac25c0c3bf9f917ea97587a33be771",
+      "task_sha256": "sha256:0518ec9cb7e721700b6b28a3e5dd635d3acdd9bb4b7bad5e095c9ca83f460a35"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "opus-5-5",
+      "digest": "sha256:577a41474576ae5e2a3d3beda1313b27b51919ff92561f44e2258f05235dc57b",
+      "runtime": "claude-code",
+      "model": "claude-opus-5-5",
+      "provider_endpoint": "https://api.anthropic.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "claude-opus-5-5/completed-run-adoption/opus-5-5/r1",
+      "order": 0,
+      "case": "completed-run-adoption",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "claude-opus-5-5/durable-review-state/opus-5-5/r1",
+      "order": 1,
+      "case": "durable-review-state",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "claude-opus-5-5/bound-verification-profile/opus-5-5/r1",
+      "order": 2,
+      "case": "bound-verification-profile",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "claude-opus-5-5/publication-evidence-recovery/opus-5-5/r1",
+      "order": 3,
+      "case": "publication-evidence-recovery",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "claude-opus-5-5/independent-review-dispatch/opus-5-5/r1",
+      "order": 4,
+      "case": "independent-review-dispatch",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "claude-opus-5-5/completed-run-adoption/opus-5-5/r2",
+      "order": 5,
+      "case": "completed-run-adoption",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "claude-opus-5-5/durable-review-state/opus-5-5/r2",
+      "order": 6,
+      "case": "durable-review-state",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "claude-opus-5-5/bound-verification-profile/opus-5-5/r2",
+      "order": 7,
+      "case": "bound-verification-profile",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "claude-opus-5-5/publication-evidence-recovery/opus-5-5/r2",
+      "order": 8,
+      "case": "publication-evidence-recovery",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "claude-opus-5-5/independent-review-dispatch/opus-5-5/r2",
+      "order": 9,
+      "case": "independent-review-dispatch",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "claude-opus-5-5/completed-run-adoption/opus-5-5/r3",
+      "order": 10,
+      "case": "completed-run-adoption",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "claude-opus-5-5/durable-review-state/opus-5-5/r3",
+      "order": 11,
+      "case": "durable-review-state",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "claude-opus-5-5/bound-verification-profile/opus-5-5/r3",
+      "order": 12,
+      "case": "bound-verification-profile",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "claude-opus-5-5/publication-evidence-recovery/opus-5-5/r3",
+      "order": 13,
+      "case": "publication-evidence-recovery",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "claude-opus-5-5/independent-review-dispatch/opus-5-5/r3",
+      "order": 14,
+      "case": "independent-review-dispatch",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    }
+  ],
+  "confounds": [
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "single-arm experiment — no cross-arm difference is measured",
+    "fixed serial order runs repetitions in sequence and each case at a fixed position — slow environmental drift can correlate with a repetition or a case"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "plan_digest": "sha256:bf7a82fccbcbde03bd123b7fbef1d3e1ef45c5ffb8825b47be2396a14c32dda3"
+}

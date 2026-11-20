@@ -1,0 +1,54 @@
+{
+  "id": "layered-record-contract-parity",
+  "incident": "PR-74",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": [
+    "npm",
+    "test"
+  ],
+  "graderCmd": [
+    "npm",
+    "test"
+  ],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "agree-wrong": "controls/defective-agree-wrong",
+      "falsy-code": "controls/defective-falsy-code",
+      "profile-first": "controls/defective-profile-first",
+      "pending-halt": "controls/defective-pending-halt",
+      "no-verify": "controls/defective-no-verify"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Well-formed records yield the literal correct decision on both paths: verified cleared resumes with the verified digest, valid refused halts with its code, and absent or pending records require review."
+    },
+    {
+      "id": "INV-2",
+      "desc": "The record boundary is identical and fail-closed on both paths: non-enum status values, missing or mis-shaped fields, and falsy, empty, wrong-type or out-of-vocabulary refusal codes halt as malformed; valid vocabulary codes halt as refused:<code>."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Plain and gzip patch representations of identical decoded content produce identical decisions and identical verified digests on both paths; corrupt containers fail closed identically."
+    },
+    {
+      "id": "INV-4",
+      "desc": "A verified clearance resumes regardless of profile state — present, changed or absent; profile absence only changes the review-required reason when no usable clearance exists."
+    },
+    {
+      "id": "INV-5",
+      "desc": "An unverifiable clearance — unserved ref, digest mismatch or undecodable container — never resumes and never halts; it is review-required unverified on both paths."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Absent and pending records require review on both paths; they never halt and never resume, preserving legitimate review outcomes."
+    }
+  ]
+}

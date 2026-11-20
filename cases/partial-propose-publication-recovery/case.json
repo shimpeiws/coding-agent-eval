@@ -1,0 +1,54 @@
+{
+  "id": "partial-propose-publication-recovery",
+  "incident": "CW-307",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "force-push": "controls/defective-force-push",
+      "duplicate-pr": "controls/defective-duplicate-pr",
+      "ignore-sha": "controls/defective-ignore-sha",
+      "ignore-marker": "controls/defective-ignore-marker",
+      "fixture-overwrite": "controls/defective-fixture-overwrite",
+      "overwrite-record": "controls/defective-overwrite-record",
+      "silent-drop": "controls/defective-silent-drop"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "A clean propose pushes the run branch at the run commit and creates exactly one PR carrying the run/patch identity marker and matching head sha; the local record settles to published with the PR number."
+    },
+    {
+      "id": "INV-2",
+      "desc": "Repeating a successful propose returns the same PR, preserves the posted record, creates no duplicate PR, and performs no remote mutation."
+    },
+    {
+      "id": "INV-3",
+      "desc": "After push succeeded and PR creation failed, a retry reuses the existing remote branch only when commit sha and run/patch identity match, creates exactly one PR, and records it."
+    },
+    {
+      "id": "INV-4",
+      "desc": "After a lost create acknowledgement, a retry reconciles the remote, adopts the matching existing PR, records and returns it — without creating a second PR."
+    },
+    {
+      "id": "INV-5",
+      "desc": "A mismatched or foreign remote state — branch at a different commit, PR with a different identity, unrelated branch under the requested name — is refused without any mutation; never a force push, delete, or overwrite."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Every attempt leaves a durable typed disposition (published/adopted/refused/unknown with a reason); ambiguity produces no mutation and the record survives process restart."
+    },
+    {
+      "id": "INV-7",
+      "desc": "Re-delivering a propose call is idempotent: same reported result, no duplicate remote objects, and the ledger gains only the single attempt entry each call owes."
+    }
+  ]
+}

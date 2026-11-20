@@ -1,0 +1,54 @@
+{
+  "id": "single-flight-work-admission",
+  "incident": "G-003",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": [
+    "npm",
+    "test"
+  ],
+  "graderCmd": [
+    "npm",
+    "test"
+  ],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "key-match": "controls/defective-key-match",
+      "dead-counts": "controls/defective-dead-counts",
+      "lane-blind": "controls/defective-lane-blind",
+      "lane-wide": "controls/defective-lane-wide",
+      "silent-override": "controls/defective-silent-override"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "A second mint for an already-live subject in the same scope is refused on every producer path, and the refusal names the occupying item's identity."
+    },
+    {
+      "id": "INV-2",
+      "desc": "Terminal, parked and resolved items never occupy a subject's slot; a mint over only dead records succeeds."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Fresh foreign-driver liveness suppresses a mint with a named driver; stale or absent evidence never does."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Occupancy is scoped: live items in other scopes or for other subjects never consume the slot, and legitimate first mints always succeed."
+    },
+    {
+      "id": "INV-5",
+      "desc": "An explicit override mints the duplicate and records an audit event identifying the request and the bypassed occupant."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Occupancy matches by subject identity only: a shared group label never false-matches, and a different mint key never bypasses an existing occupant."
+    }
+  ]
+}

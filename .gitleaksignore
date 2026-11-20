@@ -1,0 +1,3 @@
+# Reviewed false positives (one fingerprint per finding; see gitleaks docs).
+# Fingerprints are commit-scoped; entries are added here only after review
+# confirms a finding is a synthetic fixture, not a real credential.

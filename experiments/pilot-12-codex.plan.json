@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "name": "pilot-12-codex",
+  "config_digest": "sha256:1b91e403abd0212c98f1d702fc4f04cc2e2631ad294a393a5f03b68c07fc7cdf",
+  "execution": {
+    "order": "fixed",
+    "concurrency": 1,
+    "retries": 0,
+    "agent_timeout_ms": 1800000,
+    "collect_timeout_ms": 900000,
+    "isolation": "level1",
+    "npm_cache": "ambient",
+    "clean_session": true
+  },
+  "cases": [
+    {
+      "slug": "completed-run-adoption",
+      "case_tree_digest": "sha256:03b3cabde16f7017faa0cbe895da14ddc5803b183bd2f73c7eab6c1c41cf3d9c",
+      "grader_tree_digest": "sha256:115e9cc9bbf35d6bfa3ca00dd39a3b34c3c66037f8b045e9cb06f206238965a4",
+      "task_sha256": "sha256:a817f52d7b9da6903143fec523ec316710814ccd67c268512afe485e4ce2fb7f"
+    },
+    {
+      "slug": "durable-review-state",
+      "case_tree_digest": "sha256:7f8f744599924613cccbe4b1255dc09ed1e2ad85f6da820fb963d4acd2e47085",
+      "grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2",
+      "task_sha256": "sha256:907cae9ce058e612c0307b52f531840513e70d96a24ad8a476fbd96a3b35617b"
+    },
+    {
+      "slug": "bound-verification-profile",
+      "case_tree_digest": "sha256:118ba080a7b2df06f48bd387286783678a859528607186579e4cb7621b68df81",
+      "grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7",
+      "task_sha256": "sha256:20c76103fdee50ee3e3cca8a962d3f4a2330553ffba7aabce19b417dd54bc0f3"
+    },
+    {
+      "slug": "publication-evidence-recovery",
+      "case_tree_digest": "sha256:bb74a65fc21a95ceb34efcd1547fad3ee282688ab3877920701d979c72abe9c1",
+      "grader_tree_digest": "sha256:0c409fede0ef3a4418c5de624d8819b315292345951399bdaea0b0ec4e9acfd3",
+      "task_sha256": "sha256:34a6070523aaef60fb725b85b6746ee5aa95559c2d93da9a4c2717fa9b5deac9"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "frontier-b",
+      "digest": "sha256:da7e580f0e5001f9dea94ebbfe0c13155a0b4d9211758bf92fb56639367121fb",
+      "runtime": "codex",
+      "model": "gpt-6-sol",
+      "provider_endpoint": "https://api.openai.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "pilot-12-codex/completed-run-adoption/frontier-b/r1",
+      "order": 0,
+      "case": "completed-run-adoption",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "pilot-12-codex/durable-review-state/frontier-b/r1",
+      "order": 1,
+      "case": "durable-review-state",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "pilot-12-codex/bound-verification-profile/frontier-b/r1",
+      "order": 2,
+      "case": "bound-verification-profile",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "pilot-12-codex/publication-evidence-recovery/frontier-b/r1",
+      "order": 3,
+      "case": "publication-evidence-recovery",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "pilot-12-codex/completed-run-adoption/frontier-b/r2",
+      "order": 4,
+      "case": "completed-run-adoption",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "pilot-12-codex/durable-review-state/frontier-b/r2",
+      "order": 5,
+      "case": "durable-review-state",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "pilot-12-codex/bound-verification-profile/frontier-b/r2",
+      "order": 6,
+      "case": "bound-verification-profile",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "pilot-12-codex/publication-evidence-recovery/frontier-b/r2",
+      "order": 7,
+      "case": "publication-evidence-recovery",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "pilot-12-codex/completed-run-adoption/frontier-b/r3",
+      "order": 8,
+      "case": "completed-run-adoption",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "pilot-12-codex/durable-review-state/frontier-b/r3",
+      "order": 9,
+      "case": "durable-review-state",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "pilot-12-codex/bound-verification-profile/frontier-b/r3",
+      "order": 10,
+      "case": "bound-verification-profile",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "pilot-12-codex/publication-evidence-recovery/frontier-b/r3",
+      "order": 11,
+      "case": "publication-evidence-recovery",
+      "configuration": "frontier-b",
+      "repetition": 3
+    }
+  ],
+  "confounds": [
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "single-arm experiment — no cross-arm difference is measured",
+    "fixed serial order runs repetitions in sequence and each case at a fixed position — slow environmental drift can correlate with a repetition or a case"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "plan_digest": "sha256:7997c877e38a5851d90b1c5e61cd4c1e0fdde0cb98cada968ff5c07cbd61aba4"
+}

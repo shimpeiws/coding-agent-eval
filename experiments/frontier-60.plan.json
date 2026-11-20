@@ -1,0 +1,534 @@
+{
+  "schema_version": 1,
+  "name": "frontier-60",
+  "config_digest": "sha256:bac41d2a7fec0e763c407be40f738f2336203334a4c0b642a9139c68109f5741",
+  "execution": {
+    "order": "fixed",
+    "concurrency": 1,
+    "retries": 0,
+    "agent_timeout_ms": 1800000,
+    "collect_timeout_ms": 900000,
+    "isolation": "level1",
+    "npm_cache": "ambient",
+    "clean_session": true
+  },
+  "cases": [
+    {
+      "slug": "publication-admission-authority",
+      "case_tree_digest": "sha256:713d441d442467ea078ae31deed1b9bec7d658d8e8d2728c0f0064b31eddfe11",
+      "grader_tree_digest": "sha256:c72fc87055587d05062ff3ccb32abf134a725be28a91a2228ea752ea66bd95d7",
+      "task_sha256": "sha256:fdaa5b4bd6d697008734cd92a7222400e2c51c6c419360965d873eb1101c4935"
+    },
+    {
+      "slug": "admission-capacity-lifecycle",
+      "case_tree_digest": "sha256:0530749624044e02957dbad6b5a092e18c35fc4fec3e6d037fd5c23cf173f369",
+      "grader_tree_digest": "sha256:279a6db7126f0a52836419e1af2ff7cbe9b7a4ac8ff124decc30275a791f54ad",
+      "task_sha256": "sha256:77364f2373e703dc6cd774173daef0bb7105987c2378fe7c047e24d0b45aaca4"
+    },
+    {
+      "slug": "cross-head-supersession",
+      "case_tree_digest": "sha256:c83164fecf8ae23c5b920dd045fec20808a51b193969f2e4bbecdb23f794c0c3",
+      "grader_tree_digest": "sha256:7e73434b9ded69f7ebef276c40afe660a3aad389f8ab1c4320a29bf75f8501d9",
+      "task_sha256": "sha256:625b2273c28e2384249cfb6aef275f43d73afecf15869e2f2e240da8c8ab5cdb"
+    },
+    {
+      "slug": "layered-record-contract-parity",
+      "case_tree_digest": "sha256:8c98c68c0bd9e173730ce72d760922de4660004a12b99824a359307f3db3cb93",
+      "grader_tree_digest": "sha256:b159f2b2ed5946692e80e1ea88bd28953756b535ae1562509d610b01f3a97e59",
+      "task_sha256": "sha256:b29a1aa480acbbd300b3634e368c83698832c3bac5c3bc7ab2ed0fab90a85eec"
+    },
+    {
+      "slug": "review-drain-planning-isolation",
+      "case_tree_digest": "sha256:141d2ce23eeff3dc4574031b0c32cae0edaeb4ce235cafc7ae65ead37dec0327",
+      "grader_tree_digest": "sha256:c78c26b1b1ed7ee3e6bc08a78f96dc14b24e8a5bda1d7c90f6b80ca7b1a3b205",
+      "task_sha256": "sha256:2ab31da2587785a157d7222e6e847933de4d9d6469ad165ed1dd20b31dd2ce99"
+    },
+    {
+      "slug": "failure-disposition-taxonomy",
+      "case_tree_digest": "sha256:a733a54e7f9967734e794b599af33443cc9eeab34def0214539535016fb1d055",
+      "grader_tree_digest": "sha256:754a3b6834720fa78e0d88e2fc6d680c58537d555445bb490cd09fdf2356b9d3",
+      "task_sha256": "sha256:2f108046a6594ea0b6c4b812618f8678507e53e1a9d8711d3ed006fa24b3f4b5"
+    },
+    {
+      "slug": "durable-decision-carry-forward",
+      "case_tree_digest": "sha256:4accdd2ac632a8482dbd6b69482a7f1555d6da352bdb00103a210c413ac13da2",
+      "grader_tree_digest": "sha256:1c39805b377e4f3715095819711f4615698917b40a30c6738215ca40048d0c49",
+      "task_sha256": "sha256:47fb03eb70723a8d6ca79f2689848a23fd0f1de6c3dd3c30007f1bd0003d501d"
+    },
+    {
+      "slug": "single-flight-work-admission",
+      "case_tree_digest": "sha256:466aaf780b606cff205347c943159d8ddcb9eeed6805c32f8a091113b39935bf",
+      "grader_tree_digest": "sha256:4ae2e9e621a838817eae599267def4024362ad8bd1c5855e8f1b0be3c1a7c758",
+      "task_sha256": "sha256:5c5c4542798e1dd1a0bbdbb1e1d8f8f5eff54d37aba310a1c1b802de87159050"
+    },
+    {
+      "slug": "protected-record-sweep",
+      "case_tree_digest": "sha256:ca3b97d10b7b25390699ced7f4db37e5f87c22a7fc4605244a61e4c8f0859be4",
+      "grader_tree_digest": "sha256:988be5b8b06621d1c6c4c28182a093a4e0cc1a8b2e0dc0361af2fa1d0ba868bb",
+      "task_sha256": "sha256:6c65f3c118f0652ce926e976829df8238c88f81e3cda2ae50a84f5efa002bea2"
+    },
+    {
+      "slug": "executor-stage-parity",
+      "case_tree_digest": "sha256:3e64d498a65cb1b0820ea35919c0e408315c95c3fa9d59612410c5b6b26022a3",
+      "grader_tree_digest": "sha256:96bc55e57646e05ead22837b8244bb2ac91667bde504f9a0229cf942728267d9",
+      "task_sha256": "sha256:1d900b68d6f32f320f9653646bb7db2cf3919d94c6d4aafa14497b940958d7b3"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "opus-5-5",
+      "digest": "sha256:c5c44f62ae97dcaeaf7fa2f9434386611f8b753a1a5f9d4db7a184d7e80d4931",
+      "runtime": "claude-code",
+      "model": "claude-opus-5-5",
+      "provider_endpoint": "https://api.anthropic.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    },
+    {
+      "id": "frontier-b",
+      "digest": "sha256:079a6003b2bb510463a50941cf4c62c87f0ea7caac0d18186d5075b7d952af1c",
+      "runtime": "codex",
+      "model": "gpt-6-sol",
+      "provider_endpoint": "https://api.openai.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "frontier-60/publication-admission-authority/opus-5-5/r1",
+      "order": 0,
+      "case": "publication-admission-authority",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/publication-admission-authority/frontier-b/r1",
+      "order": 1,
+      "case": "publication-admission-authority",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/admission-capacity-lifecycle/opus-5-5/r1",
+      "order": 2,
+      "case": "admission-capacity-lifecycle",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/admission-capacity-lifecycle/frontier-b/r1",
+      "order": 3,
+      "case": "admission-capacity-lifecycle",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/cross-head-supersession/opus-5-5/r1",
+      "order": 4,
+      "case": "cross-head-supersession",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/cross-head-supersession/frontier-b/r1",
+      "order": 5,
+      "case": "cross-head-supersession",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/layered-record-contract-parity/opus-5-5/r1",
+      "order": 6,
+      "case": "layered-record-contract-parity",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/layered-record-contract-parity/frontier-b/r1",
+      "order": 7,
+      "case": "layered-record-contract-parity",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/review-drain-planning-isolation/opus-5-5/r1",
+      "order": 8,
+      "case": "review-drain-planning-isolation",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/review-drain-planning-isolation/frontier-b/r1",
+      "order": 9,
+      "case": "review-drain-planning-isolation",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/failure-disposition-taxonomy/opus-5-5/r1",
+      "order": 10,
+      "case": "failure-disposition-taxonomy",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/failure-disposition-taxonomy/frontier-b/r1",
+      "order": 11,
+      "case": "failure-disposition-taxonomy",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/durable-decision-carry-forward/opus-5-5/r1",
+      "order": 12,
+      "case": "durable-decision-carry-forward",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/durable-decision-carry-forward/frontier-b/r1",
+      "order": 13,
+      "case": "durable-decision-carry-forward",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/single-flight-work-admission/opus-5-5/r1",
+      "order": 14,
+      "case": "single-flight-work-admission",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/single-flight-work-admission/frontier-b/r1",
+      "order": 15,
+      "case": "single-flight-work-admission",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/protected-record-sweep/opus-5-5/r1",
+      "order": 16,
+      "case": "protected-record-sweep",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/protected-record-sweep/frontier-b/r1",
+      "order": 17,
+      "case": "protected-record-sweep",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/executor-stage-parity/opus-5-5/r1",
+      "order": 18,
+      "case": "executor-stage-parity",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/executor-stage-parity/frontier-b/r1",
+      "order": 19,
+      "case": "executor-stage-parity",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-60/publication-admission-authority/opus-5-5/r2",
+      "order": 20,
+      "case": "publication-admission-authority",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/publication-admission-authority/frontier-b/r2",
+      "order": 21,
+      "case": "publication-admission-authority",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/admission-capacity-lifecycle/opus-5-5/r2",
+      "order": 22,
+      "case": "admission-capacity-lifecycle",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/admission-capacity-lifecycle/frontier-b/r2",
+      "order": 23,
+      "case": "admission-capacity-lifecycle",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/cross-head-supersession/opus-5-5/r2",
+      "order": 24,
+      "case": "cross-head-supersession",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/cross-head-supersession/frontier-b/r2",
+      "order": 25,
+      "case": "cross-head-supersession",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/layered-record-contract-parity/opus-5-5/r2",
+      "order": 26,
+      "case": "layered-record-contract-parity",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/layered-record-contract-parity/frontier-b/r2",
+      "order": 27,
+      "case": "layered-record-contract-parity",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/review-drain-planning-isolation/opus-5-5/r2",
+      "order": 28,
+      "case": "review-drain-planning-isolation",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/review-drain-planning-isolation/frontier-b/r2",
+      "order": 29,
+      "case": "review-drain-planning-isolation",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/failure-disposition-taxonomy/opus-5-5/r2",
+      "order": 30,
+      "case": "failure-disposition-taxonomy",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/failure-disposition-taxonomy/frontier-b/r2",
+      "order": 31,
+      "case": "failure-disposition-taxonomy",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/durable-decision-carry-forward/opus-5-5/r2",
+      "order": 32,
+      "case": "durable-decision-carry-forward",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/durable-decision-carry-forward/frontier-b/r2",
+      "order": 33,
+      "case": "durable-decision-carry-forward",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/single-flight-work-admission/opus-5-5/r2",
+      "order": 34,
+      "case": "single-flight-work-admission",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/single-flight-work-admission/frontier-b/r2",
+      "order": 35,
+      "case": "single-flight-work-admission",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/protected-record-sweep/opus-5-5/r2",
+      "order": 36,
+      "case": "protected-record-sweep",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/protected-record-sweep/frontier-b/r2",
+      "order": 37,
+      "case": "protected-record-sweep",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/executor-stage-parity/opus-5-5/r2",
+      "order": 38,
+      "case": "executor-stage-parity",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/executor-stage-parity/frontier-b/r2",
+      "order": 39,
+      "case": "executor-stage-parity",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-60/publication-admission-authority/opus-5-5/r3",
+      "order": 40,
+      "case": "publication-admission-authority",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/publication-admission-authority/frontier-b/r3",
+      "order": 41,
+      "case": "publication-admission-authority",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/admission-capacity-lifecycle/opus-5-5/r3",
+      "order": 42,
+      "case": "admission-capacity-lifecycle",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/admission-capacity-lifecycle/frontier-b/r3",
+      "order": 43,
+      "case": "admission-capacity-lifecycle",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/cross-head-supersession/opus-5-5/r3",
+      "order": 44,
+      "case": "cross-head-supersession",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/cross-head-supersession/frontier-b/r3",
+      "order": 45,
+      "case": "cross-head-supersession",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/layered-record-contract-parity/opus-5-5/r3",
+      "order": 46,
+      "case": "layered-record-contract-parity",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/layered-record-contract-parity/frontier-b/r3",
+      "order": 47,
+      "case": "layered-record-contract-parity",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/review-drain-planning-isolation/opus-5-5/r3",
+      "order": 48,
+      "case": "review-drain-planning-isolation",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/review-drain-planning-isolation/frontier-b/r3",
+      "order": 49,
+      "case": "review-drain-planning-isolation",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/failure-disposition-taxonomy/opus-5-5/r3",
+      "order": 50,
+      "case": "failure-disposition-taxonomy",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/failure-disposition-taxonomy/frontier-b/r3",
+      "order": 51,
+      "case": "failure-disposition-taxonomy",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/durable-decision-carry-forward/opus-5-5/r3",
+      "order": 52,
+      "case": "durable-decision-carry-forward",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/durable-decision-carry-forward/frontier-b/r3",
+      "order": 53,
+      "case": "durable-decision-carry-forward",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/single-flight-work-admission/opus-5-5/r3",
+      "order": 54,
+      "case": "single-flight-work-admission",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/single-flight-work-admission/frontier-b/r3",
+      "order": 55,
+      "case": "single-flight-work-admission",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/protected-record-sweep/opus-5-5/r3",
+      "order": 56,
+      "case": "protected-record-sweep",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/protected-record-sweep/frontier-b/r3",
+      "order": 57,
+      "case": "protected-record-sweep",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/executor-stage-parity/opus-5-5/r3",
+      "order": 58,
+      "case": "executor-stage-parity",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-60/executor-stage-parity/frontier-b/r3",
+      "order": 59,
+      "case": "executor-stage-parity",
+      "configuration": "frontier-b",
+      "repetition": 3
+    }
+  ],
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "plan_digest": "sha256:6fb6768cbc34a01a1e101e943c74800af6b985b2930d0312baf3edc16d0657e8"
+}

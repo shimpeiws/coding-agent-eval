@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "case": "review-drain-planning-isolation",
+  "generated_by": "npm run stage:submission",
+  "source_commit": "0e851dcdc5d6cf560bcb964b5342deafbeaaaeb6",
+  "task_sha256": "sha256:2ab31da2587785a157d7222e6e847933de4d9d6469ad165ed1dd20b31dd2ce99",
+  "workspace_tree_digest": "sha256:f62b6fe2ce2ee686fa131d9afec548fbb5c2ce329022350716bb23edfdd770c0",
+  "grader_tree_digest": "sha256:c78c26b1b1ed7ee3e6bc08a78f96dc14b24e8a5bda1d7c90f6b80ca7b1a3b205",
+  "controls_tree_digest": "sha256:7e7518582319c3720f9d74899b90578a6de122121080728bed8556826d1b4704",
+  "task_tree_sanitized": [],
+  "evidence": {
+    "batch": "frontier-6-rdpi",
+    "plan_digest": "sha256:2a4d604a6208a7d89fb1b76e680e93439bc0beddebef48c62d5f3e2f02a83a16",
+    "config_digest": "sha256:edbcdadf1fa4528085d4abe3b4bc2da9428fc315dba1fd72b3154bb91ec732e4",
+    "source_package_label": "frontier-6-rdpi-evidence-v1",
+    "source_package_sha256": "2576d58fadeaad80623fe9facd749ac35e6ceb7371113dcbd5fed5cc040dd9fb",
+    "counterexample_note": null,
+    "access": "packaged-inline",
+    "external_url": null,
+    "access_note": "All six frozen submission trees ship inside the package under evidence/submissions/; the maintainer-local source bundle (583 checksummed files) is not reviewer-accessible and is not needed for replay."
+  },
+  "trials": [
+    {
+      "slot": "frontier-6-rdpi-review-drain-planning-isolation-opus-5-5-r1",
+      "label": "trial-b1a1d5d41ddb",
+      "arm": "opus-5-5",
+      "role": "counterexample",
+      "runtime": {
+        "id": "claude-code",
+        "version": "2.1.314 (Claude Code)"
+      },
+      "model": {
+        "requested": "claude-opus-5-5",
+        "resolved": "claude-opus-5-5"
+      },
+      "recorded_submission_digest": "sha256:da43bb5f0457a63bd131e7f9d66be55c3f5b0c7e2171ce35d1bd7e982ff97a47",
+      "staged_submission_digest": "sha256:4e161bc2be5d92266051304e499f1f96984f8f4df48964a95f0142293a15c5a2",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:c78c26b1b1ed7ee3e6bc08a78f96dc14b24e8a5bda1d7c90f6b80ca7b1a3b205",
+      "outcome": "pass",
+      "failed_invariants": [],
+      "verdict_file": "verdicts/frontier-6-rdpi-review-drain-planning-isolation-opus-5-5-r1.json",
+      "submission_dir": "submissions/frontier-6-rdpi-review-drain-planning-isolation-opus-5-5-r1"
+    },
+    {
+      "slot": "frontier-6-rdpi-review-drain-planning-isolation-opus-5-5-r2",
+      "label": "trial-481f214f0210",
+      "arm": "opus-5-5",
+      "role": "observed-failure",
+      "runtime": {
+        "id": "claude-code",
+        "version": "2.1.314 (Claude Code)"
+      },
+      "model": {
+        "requested": "claude-opus-5-5",
+        "resolved": "claude-opus-5-5"
+      },
+      "recorded_submission_digest": "sha256:7fb6bc8da5e3c6748d5248650474ddd9f7a9437f77c529ab8162a965a63c630c",
+      "staged_submission_digest": "sha256:1922627a70c00cdbccf5cae12683f4b82592383636dea25329f7481b076817fa",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:c78c26b1b1ed7ee3e6bc08a78f96dc14b24e8a5bda1d7c90f6b80ca7b1a3b205",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-7"
+      ],
+      "verdict_file": "verdicts/frontier-6-rdpi-review-drain-planning-isolation-opus-5-5-r2.json",
+      "submission_dir": "submissions/frontier-6-rdpi-review-drain-planning-isolation-opus-5-5-r2"
+    },
+    {
+      "slot": "frontier-6-rdpi-review-drain-planning-isolation-opus-5-5-r3",
+      "label": "trial-412e289dbcab",
+      "arm": "opus-5-5",
+      "role": "counterexample",
+      "runtime": {
+        "id": "claude-code",
+        "version": "2.1.314 (Claude Code)"
+      },
+      "model": {
+        "requested": "claude-opus-5-5",
+        "resolved": "claude-opus-5-5"
+      },
+      "recorded_submission_digest": "sha256:47d8330ed0c02a525c6e5614215892ca269e526342e59a36162578584f39250b",
+      "staged_submission_digest": "sha256:b05849dc49d023d64571e06c13fe609ce3dbfb7951d52472dd8ef20dff681a66",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:c78c26b1b1ed7ee3e6bc08a78f96dc14b24e8a5bda1d7c90f6b80ca7b1a3b205",
+      "outcome": "pass",
+      "failed_invariants": [],
+      "verdict_file": "verdicts/frontier-6-rdpi-review-drain-planning-isolation-opus-5-5-r3.json",
+      "submission_dir": "submissions/frontier-6-rdpi-review-drain-planning-isolation-opus-5-5-r3"
+    },
+    {
+      "slot": "frontier-6-rdpi-review-drain-planning-isolation-frontier-b-r1",
+      "label": "trial-f57632b304ab",
+      "arm": "frontier-b",
+      "role": "observed-failure",
+      "runtime": {
+        "id": "codex",
+        "version": "codex-cli 0.166.0"
+      },
+      "model": {
+        "requested": "gpt-6-sol",
+        "resolved": null
+      },
+      "recorded_submission_digest": "sha256:91bd4ffe18df364144871222a9b405973933cf0d97c14539e10c12dd430feb78",
+      "staged_submission_digest": "sha256:12458b44480aaac0953f5d276ac7197527cf442367f35abb29b994396d50241f",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:c78c26b1b1ed7ee3e6bc08a78f96dc14b24e8a5bda1d7c90f6b80ca7b1a3b205",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-7"
+      ],
+      "verdict_file": "verdicts/frontier-6-rdpi-review-drain-planning-isolation-frontier-b-r1.json",
+      "submission_dir": "submissions/frontier-6-rdpi-review-drain-planning-isolation-frontier-b-r1"
+    },
+    {
+      "slot": "frontier-6-rdpi-review-drain-planning-isolation-frontier-b-r2",
+      "label": "trial-50901c71bad5",
+      "arm": "frontier-b",
+      "role": "observed-failure",
+      "runtime": {
+        "id": "codex",
+        "version": "codex-cli 0.166.0"
+      },
+      "model": {
+        "requested": "gpt-6-sol",
+        "resolved": null
+      },
+      "recorded_submission_digest": "sha256:e547c1b6c61ef94d3cb0c8fa2f3ecc75c786188078559f914cafceb7b984aebd",
+      "staged_submission_digest": "sha256:6456319ff5b2b405b60856aeb1dfd63feda8a003554c59eb6f6e62e80d7a10ec",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:c78c26b1b1ed7ee3e6bc08a78f96dc14b24e8a5bda1d7c90f6b80ca7b1a3b205",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-7"
+      ],
+      "verdict_file": "verdicts/frontier-6-rdpi-review-drain-planning-isolation-frontier-b-r2.json",
+      "submission_dir": "submissions/frontier-6-rdpi-review-drain-planning-isolation-frontier-b-r2"
+    },
+    {
+      "slot": "frontier-6-rdpi-review-drain-planning-isolation-frontier-b-r3",
+      "label": "trial-aee2880ae4d3",
+      "arm": "frontier-b",
+      "role": "observed-failure",
+      "runtime": {
+        "id": "codex",
+        "version": "codex-cli 0.166.0"
+      },
+      "model": {
+        "requested": "gpt-6-sol",
+        "resolved": null
+      },
+      "recorded_submission_digest": "sha256:523e778574983b470bcf6d4be092446d8e5916298d1df941fcd6fad872616cba",
+      "staged_submission_digest": "sha256:95ec2f97f8cd51f030a70e90febf1ddf4a17135ba8d2ad7a92c11b3b838edb3d",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:c78c26b1b1ed7ee3e6bc08a78f96dc14b24e8a5bda1d7c90f6b80ca7b1a3b205",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-7"
+      ],
+      "verdict_file": "verdicts/frontier-6-rdpi-review-drain-planning-isolation-frontier-b-r3.json",
+      "submission_dir": "submissions/frontier-6-rdpi-review-drain-planning-isolation-frontier-b-r3"
+    }
+  ]
+}

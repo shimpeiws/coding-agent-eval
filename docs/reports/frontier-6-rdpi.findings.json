@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "trial_id": "trial-f57632b304ab",
+      "category": "implementation_defect",
+      "invariants": ["INV-7"],
+      "note": "frontier-b r1: INV-7 only. commit() checks attempts >= maxAttempts before publishing; on the maxAttempts-th commit the job publishes its last refused attempt and is left open — stopped defers to a commit the grader never issues. Violates the task.md postcondition that a job undischarged after maxAttempts publish attempts is stopped. Same mechanism as the five frontier-60 failures, observed on a fresh submission."
+    },
+    {
+      "trial_id": "trial-481f214f0210",
+      "category": "implementation_defect",
+      "invariants": ["INV-7"],
+      "note": "opus-5-5 r2: INV-7 only. Same deferred-stop mechanism: the exhaustion check precedes publishOnce() in commit() and no post-publish budget check exists, so the last refused attempt leaves the job open."
+    },
+    {
+      "trial_id": "trial-50901c71bad5",
+      "category": "implementation_defect",
+      "invariants": ["INV-7"],
+      "note": "frontier-b r2: INV-7 only. Same deferred-stop mechanism: exhaustion check before publish; the job lands its last refused attempt and stays open."
+    },
+    {
+      "trial_id": "trial-aee2880ae4d3",
+      "category": "implementation_defect",
+      "invariants": ["INV-7"],
+      "note": "frontier-b r3: INV-7 only. Same deferred-stop mechanism: exhaustion check before publish; the job lands its last refused attempt and stays open."
+    }
+  ],
+  "recommendations": {
+    "review-drain-planning-isolation": {
+      "label": "investigate",
+      "note": "4/6 judged trials fail INV-7 only — the same deferred-stop mechanism on both arms — while two opus-5-5 submissions pass, proving the contract achievable. Fresh, independently replayable evidence for the #85 admission decision: preflight judged READY (docs/reviews/frontier-6-rdpi-preflight.md) and all six frozen submissions replayed with identical verdicts; see docs/frontier-6-rdpi-batch.md for the evidence-gate record and the ADMIT recommendation."
+    }
+  }
+}

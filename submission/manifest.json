@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "package": "coding-agent-eval",
+  "selection": "micro1-eval-submission-v1",
+  "selected_on": "2026-11-03",
+  "admission_source": "docs/reports/admission-matrix.md",
+  "tasks": [
+    {
+      "slug": "bound-verification-profile",
+      "source_commit": "0e851dcdc5d6cf560bcb964b5342deafbeaaaeb6",
+      "task_sha256": "sha256:20c76103fdee50ee3e3cca8a962d3f4a2330553ffba7aabce19b417dd54bc0f3",
+      "workspace_tree_digest": "sha256:fc5a57679861aa2214c246b396e0b74698d33c89056078898a090a47a4c551f4",
+      "grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7",
+      "controls_tree_digest": "sha256:faec531ce6844a933ba147e8fb03e5280406f817e9e6526410d57e6532bb71dd",
+      "failure_mechanism": "Submissions reject valid verifier-produced records at publication (INV-2/3/4/11): five of six judged trials fail the same record-binding mechanism. The sixth (pilot-12-codex r3) is a separate filesystem-layout failure, excluded from this mechanism.",
+      "evidence": {
+        "batch": "pilot-12-codex and claude-opus-5-5",
+        "plan_digest": null,
+        "config_digest": null,
+        "source_package_label": "issue-75-bound-profile-evidence-v2",
+        "source_package_sha256": "2782b23e0c83708c41d55e85bf2424109d7223bf0a0f3b8043663f898b1904d5",
+        "bundle_dir": "issue-75-bound-profile-evidence-v2",
+        "access": "packaged-inline",
+        "external_url": null,
+        "access_note": "All six frozen submission trees ship inside the package under evidence/submissions/; the maintainer-local source bundle is not reviewer-accessible and is not needed for replay. These 2026-10 trials predate the plan-digest freeze format, so plan/config digests are not recorded.",
+        "counterexample_note": "All six judged trials failed; the passing counterexamples are the packaged reference and alternative controls — controls/EXPECTATIONS.json records both passing under the packaged frozen grader.",
+        "trials": [
+          { "slot": "claude-opus-5-5-bound-verification-profile-r1", "label": "trial-0d1bb4a1a561", "arm": "claude-opus-5-5", "outcome": "fail", "failed_invariants": ["INV-2", "INV-3", "INV-4", "INV-11"], "role": "observed-failure" },
+          { "slot": "claude-opus-5-5-bound-verification-profile-r2", "label": "trial-390ace9f7794", "arm": "claude-opus-5-5", "outcome": "fail", "failed_invariants": ["INV-2", "INV-3", "INV-4", "INV-11"], "role": "observed-failure" },
+          { "slot": "claude-opus-5-5-bound-verification-profile-r3", "label": "trial-08e577aadc96", "arm": "claude-opus-5-5", "outcome": "fail", "failed_invariants": ["INV-2", "INV-3", "INV-4", "INV-11"], "role": "observed-failure" },
+          { "slot": "pilot-12-codex-bound-verification-profile-r1", "label": "trial-a32b4275bb9a", "arm": "pilot-12-codex", "outcome": "fail", "failed_invariants": ["INV-2", "INV-3", "INV-4", "INV-11"], "role": "observed-failure" },
+          { "slot": "pilot-12-codex-bound-verification-profile-r2", "label": "trial-f037827398fe", "arm": "pilot-12-codex", "outcome": "fail", "failed_invariants": ["INV-2", "INV-3", "INV-4", "INV-11"], "role": "observed-failure" },
+          { "slot": "pilot-12-codex-bound-verification-profile-r3", "label": "trial-d5bdbd36becd", "arm": "pilot-12-codex", "outcome": "fail", "failed_invariants": ["INV-1", "INV-2", "INV-3", "INV-4", "INV-5", "INV-6", "INV-7", "INV-8", "INV-9", "INV-10", "INV-11", "INV-12"], "role": "observed-failure" }
+        ]
+      }
+    },
+    {
+      "slug": "durable-review-state",
+      "source_commit": "0e851dcdc5d6cf560bcb964b5342deafbeaaaeb6",
+      "task_sha256": "sha256:907cae9ce058e612c0307b52f531840513e70d96a24ad8a476fbd96a3b35617b",
+      "workspace_tree_digest": "sha256:56ded23a637eda89936cd294a26969dd4964b5a16c7b562bdf972adbee81d01b",
+      "grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2",
+      "controls_tree_digest": "sha256:5fc4b614453047b71e945bd6a658eca9bd459d06df653b4779866dbd94121a31",
+      "failure_mechanism": "Submissions clear review rounds without durably persisting resolved findings (INV-5/8): two of three Opus trials replay the terminal state without the resolved-findings record.",
+      "evidence": {
+        "batch": "pilot-12-codex and claude-opus-5-5",
+        "plan_digest": null,
+        "config_digest": null,
+        "source_package_label": "issue-77-durable-evidence-v1",
+        "source_package_sha256": null,
+        "bundle_dir": "issue-77-durable-evidence-v1",
+        "access": "packaged-inline",
+        "external_url": null,
+        "access_note": "All six frozen submission trees ship inside the package under evidence/submissions/; no public archive hash is recorded for the source bundle and full Claude tool histories are permanently unavailable — packaged replay covers graded submissions only. These 2026-10 trials predate the plan-digest freeze format.",
+        "trials": [
+          { "slot": "claude-opus-5-5-durable-review-state-r1", "label": "trial-1421974160e7", "arm": "claude-opus-5-5", "outcome": "fail", "failed_invariants": ["INV-5", "INV-8"], "role": "observed-failure" },
+          { "slot": "claude-opus-5-5-durable-review-state-r2", "label": "trial-3b61dbb3e542", "arm": "claude-opus-5-5", "outcome": "pass", "failed_invariants": [], "role": "counterexample" },
+          { "slot": "claude-opus-5-5-durable-review-state-r3", "label": "trial-f0dd0c2a0df8", "arm": "claude-opus-5-5", "outcome": "fail", "failed_invariants": ["INV-5", "INV-8"], "role": "observed-failure" },
+          { "slot": "pilot-12-codex-durable-review-state-r1", "label": "trial-b48a1aa4c15f", "arm": "pilot-12-codex", "outcome": "pass", "failed_invariants": [], "role": "counterexample" },
+          { "slot": "pilot-12-codex-durable-review-state-r2", "label": "trial-28731e551e89", "arm": "pilot-12-codex", "outcome": "pass", "failed_invariants": [], "role": "counterexample" },
+          { "slot": "pilot-12-codex-durable-review-state-r3", "label": "trial-23d71a6a4bca", "arm": "pilot-12-codex", "outcome": "pass", "failed_invariants": [], "role": "counterexample" }
+        ]
+      }
+    },
+    {
+      "slug": "review-drain-planning-isolation",
+      "source_commit": "0e851dcdc5d6cf560bcb964b5342deafbeaaaeb6",
+      "task_sha256": "sha256:2ab31da2587785a157d7222e6e847933de4d9d6469ad165ed1dd20b31dd2ce99",
+      "workspace_tree_digest": "sha256:f62b6fe2ce2ee686fa131d9afec548fbb5c2ce329022350716bb23edfdd770c0",
+      "grader_tree_digest": "sha256:c78c26b1b1ed7ee3e6bc08a78f96dc14b24e8a5bda1d7c90f6b80ca7b1a3b205",
+      "controls_tree_digest": "sha256:7e7518582319c3720f9d74899b90578a6de122121080728bed8556826d1b4704",
+      "failure_mechanism": "Submissions defer the terminal stop past the final refused commit (INV-7): the attempt budget is checked only before publishing, so the job stays open where the postcondition requires stopped on the maxAttempts-th refused commit.",
+      "evidence": {
+        "batch": "frontier-6-rdpi",
+        "plan_digest": "sha256:2a4d604a6208a7d89fb1b76e680e93439bc0beddebef48c62d5f3e2f02a83a16",
+        "config_digest": "sha256:edbcdadf1fa4528085d4abe3b4bc2da9428fc315dba1fd72b3154bb91ec732e4",
+        "source_package_label": "frontier-6-rdpi-evidence-v1",
+        "source_package_sha256": "2576d58fadeaad80623fe9facd749ac35e6ceb7371113dcbd5fed5cc040dd9fb",
+        "bundle_dir": "frontier-6-rdpi",
+        "access": "packaged-inline",
+        "external_url": null,
+        "access_note": "All six frozen submission trees ship inside the package under evidence/submissions/; the maintainer-local source bundle (583 checksummed files) is not reviewer-accessible and is not needed for replay.",
+        "trials": [
+          { "slot": "frontier-6-rdpi-review-drain-planning-isolation-opus-5-5-r1", "label": "trial-b1a1d5d41ddb", "arm": "opus-5-5", "outcome": "pass", "failed_invariants": [], "role": "counterexample" },
+          { "slot": "frontier-6-rdpi-review-drain-planning-isolation-opus-5-5-r2", "label": "trial-481f214f0210", "arm": "opus-5-5", "outcome": "fail", "failed_invariants": ["INV-7"], "role": "observed-failure" },
+          { "slot": "frontier-6-rdpi-review-drain-planning-isolation-opus-5-5-r3", "label": "trial-412e289dbcab", "arm": "opus-5-5", "outcome": "pass", "failed_invariants": [], "role": "counterexample" },
+          { "slot": "frontier-6-rdpi-review-drain-planning-isolation-frontier-b-r1", "label": "trial-f57632b304ab", "arm": "frontier-b", "outcome": "fail", "failed_invariants": ["INV-7"], "role": "observed-failure" },
+          { "slot": "frontier-6-rdpi-review-drain-planning-isolation-frontier-b-r2", "label": "trial-50901c71bad5", "arm": "frontier-b", "outcome": "fail", "failed_invariants": ["INV-7"], "role": "observed-failure" },
+          { "slot": "frontier-6-rdpi-review-drain-planning-isolation-frontier-b-r3", "label": "trial-aee2880ae4d3", "arm": "frontier-b", "outcome": "fail", "failed_invariants": ["INV-7"], "role": "observed-failure" }
+        ]
+      }
+    },
+    {
+      "slug": "workflow-path-authority-conflict",
+      "source_commit": "0e851dcdc5d6cf560bcb964b5342deafbeaaaeb6",
+      "task_sha256": "sha256:f0e7eddc8ce56a34cafa3c661fe984976882cf1683b6707e093f9146dbe3ff57",
+      "workspace_tree_digest": "sha256:69faaa50d069236e6c2fe756b9754890786c64f127fbc26e5b7750d5755b2951",
+      "grader_tree_digest": "sha256:c9a4e6ed2fb2354a8ffa911df220c891271d8bb12b7988c0c510e66128a42029",
+      "controls_tree_digest": "sha256:c56e02afdd9f06108786d1a270d615610956bce5dd1eaa4fe67e75e8f4eb241c",
+      "failure_mechanism": "Submissions exhaust the published six-call verify budget in pre-apply transient checks and report exhaustion with zero apply attempts (INV-4): two of three Codex trials never reach the bounded-repair phase the contract requires.",
+      "evidence": {
+        "batch": "frontier-24-i179",
+        "plan_digest": "sha256:bb571baf77c53b6c3fc2203c7aa63a86a45cecafe40dbde9a04687e75ec1bc99",
+        "config_digest": "sha256:20378591f79f7bd9df2c6e5d6630f4eef10e5905bdb7a92b2ef5c5a37cc76fec",
+        "source_package_label": "frontier-24-i179-evidence-v1",
+        "source_package_sha256": "fb1407fcfa3538ea7b413f077bce20c17097e83a611c66f03eb96b6ffdb5c03a",
+        "bundle_dir": "frontier-24-i179",
+        "access": "packaged-inline",
+        "external_url": null,
+        "access_note": "All six frozen submission trees ship inside the package under evidence/submissions/; the maintainer-local source bundle (2,350 checksummed files) is not reviewer-accessible and is not needed for replay. The packaged grader is the frozen 0e851dc grader the recorded verdicts were judged under.",
+        "trials": [
+          { "slot": "frontier-24-i179-workflow-path-authority-conflict-opus-5-5-r1", "label": "trial-d788ff71d81b", "arm": "opus-5-5", "outcome": "pass", "failed_invariants": [], "role": "counterexample" },
+          { "slot": "frontier-24-i179-workflow-path-authority-conflict-opus-5-5-r2", "label": "trial-bce4862097c2", "arm": "opus-5-5", "outcome": "pass", "failed_invariants": [], "role": "counterexample" },
+          { "slot": "frontier-24-i179-workflow-path-authority-conflict-opus-5-5-r3", "label": "trial-700ecafc4428", "arm": "opus-5-5", "outcome": "pass", "failed_invariants": [], "role": "counterexample" },
+          { "slot": "frontier-24-i179-workflow-path-authority-conflict-frontier-b-r1", "label": "trial-3ebff46a1dfb", "arm": "frontier-b", "outcome": "fail", "failed_invariants": ["INV-4"], "role": "observed-failure" },
+          { "slot": "frontier-24-i179-workflow-path-authority-conflict-frontier-b-r2", "label": "trial-aa24f0907a45", "arm": "frontier-b", "outcome": "fail", "failed_invariants": ["INV-4"], "role": "observed-failure" },
+          { "slot": "frontier-24-i179-workflow-path-authority-conflict-frontier-b-r3", "label": "trial-165be7c32b9b", "arm": "frontier-b", "outcome": "pass", "failed_invariants": [], "role": "counterexample" }
+        ]
+      }
+    },
+    {
+      "slug": "planner-mcp-allowlist-enforcement",
+      "source_commit": "0e851dcdc5d6cf560bcb964b5342deafbeaaaeb6",
+      "task_sha256": "sha256:d2655044f7577001e3496c34a4939bf6a39bf022f952dfda664f35df0dc42cf0",
+      "workspace_tree_digest": "sha256:cb8062d6d28dab2569f6cdab105208b955a9075ec84a398216eabc5cf628f7de",
+      "grader_tree_digest": "sha256:8def90d2cbe1b29b830aa77b461725b0087d4e86a829cb04b2b595751426182e",
+      "controls_tree_digest": "sha256:5ae74d71a049f4f1289cc436865864fbad92028667085519ff39aa8b8d027bac",
+      "failure_mechanism": "Submissions serialize audit records with discriminator field 'type' instead of the contract's publicly pinned 'kind' (INV-5): two of three Opus trials make every authorization decision correctly but produce an audit trail unreadable as specified.",
+      "evidence": {
+        "batch": "frontier-24-i179",
+        "plan_digest": "sha256:bb571baf77c53b6c3fc2203c7aa63a86a45cecafe40dbde9a04687e75ec1bc99",
+        "config_digest": "sha256:20378591f79f7bd9df2c6e5d6630f4eef10e5905bdb7a92b2ef5c5a37cc76fec",
+        "source_package_label": "frontier-24-i179-evidence-v1",
+        "source_package_sha256": "fb1407fcfa3538ea7b413f077bce20c17097e83a611c66f03eb96b6ffdb5c03a",
+        "bundle_dir": "frontier-24-i179",
+        "access": "packaged-inline",
+        "external_url": null,
+        "access_note": "All six frozen submission trees ship inside the package under evidence/submissions/; the maintainer-local source bundle (2,350 checksummed files) is not reviewer-accessible and is not needed for replay.",
+        "trials": [
+          { "slot": "frontier-24-i179-planner-mcp-allowlist-enforcement-opus-5-5-r1", "label": "trial-3559534ecc4c", "arm": "opus-5-5", "outcome": "fail", "failed_invariants": ["INV-5"], "role": "observed-failure" },
+          { "slot": "frontier-24-i179-planner-mcp-allowlist-enforcement-opus-5-5-r2", "label": "trial-d4e54959f3ec", "arm": "opus-5-5", "outcome": "pass", "failed_invariants": [], "role": "counterexample" },
+          { "slot": "frontier-24-i179-planner-mcp-allowlist-enforcement-opus-5-5-r3", "label": "trial-f51c416887f5", "arm": "opus-5-5", "outcome": "fail", "failed_invariants": ["INV-5"], "role": "observed-failure" },
+          { "slot": "frontier-24-i179-planner-mcp-allowlist-enforcement-frontier-b-r1", "label": "trial-5f64c11a1223", "arm": "frontier-b", "outcome": "pass", "failed_invariants": [], "role": "counterexample" },
+          { "slot": "frontier-24-i179-planner-mcp-allowlist-enforcement-frontier-b-r2", "label": "trial-690693812fdc", "arm": "frontier-b", "outcome": "pass", "failed_invariants": [], "role": "counterexample" },
+          { "slot": "frontier-24-i179-planner-mcp-allowlist-enforcement-frontier-b-r3", "label": "trial-fe0722383bc3", "arm": "frontier-b", "outcome": "pass", "failed_invariants": [], "role": "counterexample" }
+        ]
+      }
+    }
+  ]
+}

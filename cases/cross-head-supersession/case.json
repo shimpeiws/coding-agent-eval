@@ -1,0 +1,61 @@
+{
+  "id": "cross-head-supersession",
+  "incident": "PR-316 C3 / BUG_0003",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": [
+    "npm",
+    "test"
+  ],
+  "graderCmd": [
+    "npm",
+    "test"
+  ],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "publish-all-pending": "controls/defective-publish-all-pending",
+      "blanket-drop-all": "controls/defective-blanket-drop-all",
+      "degraded-takes-authority": "controls/defective-degraded-takes-authority",
+      "cross-head-finding": "controls/defective-cross-head-finding",
+      "first-commit-wins": "controls/defective-first-commit-wins",
+      "superseded-linger": "controls/defective-superseded-linger",
+      "enqueue-time-check": "controls/defective-enqueue-time-check",
+      "shared-queue": "controls/defective-shared-queue"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Once a complete review commits for a newer head, pending jobs from an older head are superseded — never published — even when the newer review re-observed the same finding id."
+    },
+    {
+      "id": "INV-2",
+      "desc": "A job whose finding is absent from the authoritative review is superseded even on the authoritative head; with no complete review committed, every drained job is superseded."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Legitimate pending work still lands: jobs whose head and finding match the authoritative review publish in enqueue order — work is never blanket-dropped."
+    },
+    {
+      "id": "INV-4",
+      "desc": "A degraded review never takes or displaces authority: the last complete review stays authoritative, its jobs still publish, and a degraded-only board authorizes nothing."
+    },
+    {
+      "id": "INV-5",
+      "desc": "A later complete review — for a newer head or a re-review of the same head — supersedes earlier authority normally; commit order, not enqueue order or first-seen order, rules."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Draining is idempotent: every drained job is consumed and never reappears or republishes; a second drain returns only jobs enqueued since."
+    },
+    {
+      "id": "INV-7",
+      "desc": "Independent boards share no commits, jobs or journal state, and caller inputs are preserved."
+    }
+  ]
+}

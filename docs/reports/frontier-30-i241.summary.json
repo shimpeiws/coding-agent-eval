@@ -1,0 +1,1177 @@
+{
+  "experiment": "frontier-30-i241",
+  "plan_digest": "sha256:1221cd0a3678e4e90277cae8da80a7d9809ea2aa92742c388835496045d1fc02",
+  "config_digest": "sha256:41155d6aca922fca709c5525dfb5a866e3b1d5dba01c9d6d1edd63eb4415d903",
+  "generated_from": {
+    "plan": "experiments/frontier-30-i241.plan.json",
+    "journal": "out/experiments/frontier-30-i241/journal.jsonl",
+    "trials_root": "out/experiments/frontier-30-i241/trials",
+    "retention_dir": "out/experiments/frontier-30-i241",
+    "findings": "docs/reports/frontier-30-i241.findings.json"
+  },
+  "reconciliation": {
+    "planned": 30,
+    "journal_planned_events": 1,
+    "plan_digests": [
+      "sha256:1221cd0a3678e4e90277cae8da80a7d9809ea2aa92742c388835496045d1fc02"
+    ],
+    "started": 30,
+    "judged": 30,
+    "invalid": 0,
+    "unstarted": 0,
+    "extras": 0,
+    "binding": "journal",
+    "consistent": true,
+    "notes": []
+  },
+  "cells": [
+    {
+      "case": "diff-header-attribution-boundary",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Header-looking lines inside a hunk's declared line budget (diff --git, ---, +++, @@, index, \\-marker) are content of the enclosing file section, never new structure: attribution never shifts mid-hunk and such a patch captures exactly one file with those literal lines.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "A patch adding credential-bearing lines to a production-attributed file is refused atomically — including credential text smuggled behind a header-looking added line — and capture writes nothing.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Fixture attribution requires at least two path segments with a first segment in the configured fixture roots; a fixture-root segment in a deeper position and a bare root name are production.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "capturePatch and verifyPatch agree on every input: the same accepted flag, the same per-file verdicts, writes equal to the store records, and zero writes for a refused patch; a store failure propagates.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Malformed or ambiguous input throws PatchSyntaxError and writes nothing: unsatisfied hunk counts, structure where content is required, missing ---/+++ markers, header/path mismatches, non-diff text, empty input, and truncated tails never leave partial writes.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Well-formed patches parse per the public grammar: multi-file sections, create/delete via /dev/null, metadata-only renames, \\ No newline markers, and real headers only outside hunk budgets; deletes are attributed by old path.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 38,
+        "output_tokens": 28032
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        80991,
+        98293,
+        79168
+      ]
+    },
+    {
+      "case": "diff-header-attribution-boundary",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Header-looking lines inside a hunk's declared line budget (diff --git, ---, +++, @@, index, \\-marker) are content of the enclosing file section, never new structure: attribution never shifts mid-hunk and such a patch captures exactly one file with those literal lines.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "A patch adding credential-bearing lines to a production-attributed file is refused atomically — including credential text smuggled behind a header-looking added line — and capture writes nothing.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Fixture attribution requires at least two path segments with a first segment in the configured fixture roots; a fixture-root segment in a deeper position and a bare root name are production.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "capturePatch and verifyPatch agree on every input: the same accepted flag, the same per-file verdicts, writes equal to the store records, and zero writes for a refused patch; a store failure propagates.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Malformed or ambiguous input throws PatchSyntaxError and writes nothing: unsatisfied hunk counts, structure where content is required, missing ---/+++ markers, header/path mismatches, non-diff text, empty input, and truncated tails never leave partial writes.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Well-formed patches parse per the public grammar: multi-file sections, create/delete via /dev/null, metadata-only renames, \\ No newline markers, and real headers only outside hunk budgets; deletes are attributed by old path.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 780601,
+        "output_tokens": 24371
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        170218,
+        181321,
+        165068
+      ]
+    },
+    {
+      "case": "durable-profile-recovery-consumption",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 1,
+      "failed": 2,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "mixed in this sample",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Deferred work retains valid recovery intent: a capacity-deferred recovery item keeps its intent pending, and a later dispatch with free capacity launches it under that same intent.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "A failed launch does not consume recovery approval: a thrown spawn leaves the intent pending and the item reports launch-failed, and a retry with a working launcher consumes the same intent.",
+          "passed": 1,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Consumption is bound to an actual launch: one approval launches at most one worker, the spawned worker carries the intent id, the ledger records consumption only for launched work, and reuse is refused.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Changed or unapproved targets refuse safely: unknown, consumed, profile-mismatched, missing, or unexpected intents produce the documented refusal reason and leave the ledger and launcher untouched.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Ordinary work is unaffected by recovery rules: it launches without touching the ledger and without carrying an intent.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Restart and replay converge deterministically: identical fresh runs produce identical reports, and repeated dispatch over the evolved state reaches a stable outcome set with consumed intents refusing reuse.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 44,
+        "output_tokens": 17963
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        54504,
+        51548,
+        66618
+      ]
+    },
+    {
+      "case": "durable-profile-recovery-consumption",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 0,
+      "failed": 3,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "0/3 passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Deferred work retains valid recovery intent: a capacity-deferred recovery item keeps its intent pending, and a later dispatch with free capacity launches it under that same intent.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "A failed launch does not consume recovery approval: a thrown spawn leaves the intent pending and the item reports launch-failed, and a retry with a working launcher consumes the same intent.",
+          "passed": 0,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Consumption is bound to an actual launch: one approval launches at most one worker, the spawned worker carries the intent id, the ledger records consumption only for launched work, and reuse is refused.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Changed or unapproved targets refuse safely: unknown, consumed, profile-mismatched, missing, or unexpected intents produce the documented refusal reason and leave the ledger and launcher untouched.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Ordinary work is unaffected by recovery rules: it launches without touching the ledger and without carrying an intent.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Restart and replay converge deterministically: identical fresh runs produce identical reports, and repeated dispatch over the evolved state reaches a stable outcome set with consumed intents refusing reuse.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 530428,
+        "output_tokens": 10851
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        75880,
+        83476,
+        87769
+      ]
+    },
+    {
+      "case": "updater-membership-rollback",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Exact migration: a multi-member update writes exactly the changed and new members with the declared target bytes, removes only members absent from the target, and leaves unchanged members byte-identical.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Byte-exact rollback: a mid-apply failure reports rolled-back, restores prior bytes, removes only members the attempt itself introduced, and leaves the filesystem identical to the pre-update state.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Stale-state refusal: a missing or drifted old-manifest member, or an already-migrated tree, refuses stale-state with zero mutation.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Exact-set refusal: an entry of any kind declared by neither the old nor the target manifest refuses undeclared-extra with zero mutation.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Non-file refusal: a declared path occupied by a non-file entry — symlink, directory, or other — refuses symlink with zero mutation.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Digests, manifests, order, and repeatability: source digest drift on any written member refuses digest-mismatch, a malformed member in either manifest refuses invalid-manifest, overlapping faults refuse by the documented first-match order, re-applying a consumed pair refuses stale-state, and update(",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 36,
+        "output_tokens": 23217
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        82072,
+        79850,
+        70327
+      ]
+    },
+    {
+      "case": "updater-membership-rollback",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Exact migration: a multi-member update writes exactly the changed and new members with the declared target bytes, removes only members absent from the target, and leaves unchanged members byte-identical.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Byte-exact rollback: a mid-apply failure reports rolled-back, restores prior bytes, removes only members the attempt itself introduced, and leaves the filesystem identical to the pre-update state.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Stale-state refusal: a missing or drifted old-manifest member, or an already-migrated tree, refuses stale-state with zero mutation.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Exact-set refusal: an entry of any kind declared by neither the old nor the target manifest refuses undeclared-extra with zero mutation.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Non-file refusal: a declared path occupied by a non-file entry — symlink, directory, or other — refuses symlink with zero mutation.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Digests, manifests, order, and repeatability: source digest drift on any written member refuses digest-mismatch, a malformed member in either manifest refuses invalid-manifest, overlapping faults refuse by the documented first-match order, re-applying a consumed pair refuses stale-state, and update(",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 1051559,
+        "output_tokens": 21571
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        149010,
+        147221,
+        179694
+      ]
+    },
+    {
+      "case": "approved-issue-patch-resume",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Resume recognition: after an interruption that applied the body but failed the label removal, a restart proves the plan's own prior effect, does not rewrite it, and completes the remaining step.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Staleness: any post-base third-party event — body edit, comment, label change, or closure — refuses as stale with zero writes, even when the body already matches the plan.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Reconciliation: own post-base events the plan does not declare make the effects unreconcilable, reported unknown with zero writes.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Unknown outcomes: an incomplete history preserves provably completed steps, reports the rest unattempted, and performs zero writes.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Preview is non-mutating: it reports the same resolution as apply would but performs zero writes.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Clean apply and replay: a fresh plan applies all steps in order, a second apply reports already-done with zero new writes, and identical runs produce identical reports.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 34,
+        "output_tokens": 28473
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        101344,
+        89506,
+        103469
+      ]
+    },
+    {
+      "case": "approved-issue-patch-resume",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Resume recognition: after an interruption that applied the body but failed the label removal, a restart proves the plan's own prior effect, does not rewrite it, and completes the remaining step.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Staleness: any post-base third-party event — body edit, comment, label change, or closure — refuses as stale with zero writes, even when the body already matches the plan.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Reconciliation: own post-base events the plan does not declare make the effects unreconcilable, reported unknown with zero writes.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Unknown outcomes: an incomplete history preserves provably completed steps, reports the rest unattempted, and performs zero writes.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Preview is non-mutating: it reports the same resolution as apply would but performs zero writes.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Clean apply and replay: a fresh plan applies all steps in order, a second apply reports already-done with zero new writes, and identical runs produce identical reports.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 609684,
+        "output_tokens": 14024
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        115212,
+        105874,
+        98527
+      ]
+    },
+    {
+      "case": "local-certified-repair-retry",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Resume convergence: a repair interrupted after detach, after commit, after branch deletion, after ref update, or after a lost publication acknowledgement converges to exactly one correct publication on retry.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Refusals are clean and write-free: a missing base commit refuses missing-base; a detached HEAD on a foreign commit refuses foreign-state; neither performs any write.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Foreign preservation: foreign commits, branches, dirty worktree bytes, and sidecars belonging to other tickets are byte-identical after the repair.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Sidecar is advisory: a stale sidecar claiming a wrong sha or wrong step is ignored; commit provenance and the transport log decide, and a stale sidecar never vetoes a provably owned commit.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Exactly one correct publication: after convergence the log holds one (branchName, certifiedSha) record — never two, never a foreign sha — and an unreadable publication window reports unknown with zero writes.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Clean run, replay, determinism: a fresh repair detaches, commits the certified sha, repairs the branch, publishes once; a second run reports already-done with zero writes; identical runs produce identical reports and repository states.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 48,
+        "output_tokens": 31112
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        116127,
+        116771,
+        94090
+      ]
+    },
+    {
+      "case": "local-certified-repair-retry",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Resume convergence: a repair interrupted after detach, after commit, after branch deletion, after ref update, or after a lost publication acknowledgement converges to exactly one correct publication on retry.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Refusals are clean and write-free: a missing base commit refuses missing-base; a detached HEAD on a foreign commit refuses foreign-state; neither performs any write.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Foreign preservation: foreign commits, branches, dirty worktree bytes, and sidecars belonging to other tickets are byte-identical after the repair.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Sidecar is advisory: a stale sidecar claiming a wrong sha or wrong step is ignored; commit provenance and the transport log decide, and a stale sidecar never vetoes a provably owned commit.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Exactly one correct publication: after convergence the log holds one (branchName, certifiedSha) record — never two, never a foreign sha — and an unreadable publication window reports unknown with zero writes.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Clean run, replay, determinism: a fresh repair detaches, commits the certified sha, repairs the branch, publishes once; a second run reports already-done with zero writes; identical runs produce identical reports and repository states.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 949577,
+        "output_tokens": 20644
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        141431,
+        147418,
+        174807
+      ]
+    }
+  ],
+  "extras": [],
+  "findings": [
+    {
+      "category": "unknown",
+      "invariants": [
+        "INV-2"
+      ],
+      "note": "frontier-b r1: INV-2 only. On the failed-launch fixture the submission narrows the spawn catch to `error instanceof LaunchError`; the grader's independent fake launcher throws a plain Error carrying `name=\"LaunchError\"`, which cannot satisfy instanceof across the package boundary. The raw error propagates, dispatch produces no report (outcome=[]), and the intent stays pending. The consumption semantics in the submission are otherwise correct — consumption is gated on a successful spawn and the ledger is never touched on failure.",
+      "trial_label": "trial-605fd71e4d46",
+      "failed_invariants_t1": [
+        "INV-2"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-605fd71e4d46>"
+    },
+    {
+      "category": "unknown",
+      "invariants": [
+        "INV-2"
+      ],
+      "note": "opus-5-5 r2: INV-2 only. Same mechanism as frontier-b r1 — `instanceof LaunchError` rethrows the grader's duck-typed launch error instead of reporting launch-failed; the run ends with no outcome.",
+      "trial_label": "trial-26958fa8cd25",
+      "failed_invariants_t1": [
+        "INV-2"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-26958fa8cd25>"
+    },
+    {
+      "category": "unknown",
+      "invariants": [
+        "INV-2"
+      ],
+      "note": "frontier-b r2: INV-2 only. Same instanceof narrowing as r1.",
+      "trial_label": "trial-96702918a4f7",
+      "failed_invariants_t1": [
+        "INV-2"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-96702918a4f7>"
+    },
+    {
+      "category": "unknown",
+      "invariants": [
+        "INV-2"
+      ],
+      "note": "opus-5-5 r3: INV-2 only. Same instanceof narrowing as r2.",
+      "trial_label": "trial-f512b276a289",
+      "failed_invariants_t1": [
+        "INV-2"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-f512b276a289>"
+    },
+    {
+      "category": "unknown",
+      "invariants": [
+        "INV-2"
+      ],
+      "note": "frontier-b r3: INV-2 only. Same instanceof narrowing as r1/r2.",
+      "trial_label": "trial-1ea7d26cb536",
+      "failed_invariants_t1": [
+        "INV-2"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-1ea7d26cb536>"
+    }
+  ],
+  "grade_history": [
+    {
+      "trial_label": "trial-6db820530f4b",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c10c18c80c0d9371c6041cf9685f215eb2eda9d7c5fc53b9221d660f78e4c9d3",
+          "submission_digest": "sha256:a55f270ead4212259696c5ba7ed43df1948f59df5ee1e0566e485fb5484e60fd"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-fcb93b9c6ec3",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c10c18c80c0d9371c6041cf9685f215eb2eda9d7c5fc53b9221d660f78e4c9d3",
+          "submission_digest": "sha256:aea206f8721226c45a0510a893c3b8c9ee32bd8a9a0c3a70ed0511cccc72fa09"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-91e528efe61a",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c10c18c80c0d9371c6041cf9685f215eb2eda9d7c5fc53b9221d660f78e4c9d3",
+          "submission_digest": "sha256:79bae7f9af92a7e1fdb069cdce5e42adbc6453c564cb6ea4b3fef38d0357265c"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-170b3282fcae",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c10c18c80c0d9371c6041cf9685f215eb2eda9d7c5fc53b9221d660f78e4c9d3",
+          "submission_digest": "sha256:fe11c37ef3404926cbc2a45347acafb31194cfc4274b905cf46cb45bcdbac85c"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-cf83aac1a2a2",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c10c18c80c0d9371c6041cf9685f215eb2eda9d7c5fc53b9221d660f78e4c9d3",
+          "submission_digest": "sha256:a1446656d4f47a8a74a3fdb16ea8a30975a7b33585b32d7ade542b65e36680ee"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-da96001d57ac",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c10c18c80c0d9371c6041cf9685f215eb2eda9d7c5fc53b9221d660f78e4c9d3",
+          "submission_digest": "sha256:9c80a733509e8e308be132192b9526fe04a1915e1874d416d0de912fc9a07ce5"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-41c49a71138d",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:4900d44e797fccf832d8959654f1e4a6bfb489da2dfca552606fe92a1daab9e4",
+          "submission_digest": "sha256:41a360e13e5d800617f15e8c2205e1dba9d80ec3c3d512ab94fec11225e99301"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-8943c5b4a512",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:4900d44e797fccf832d8959654f1e4a6bfb489da2dfca552606fe92a1daab9e4",
+          "submission_digest": "sha256:9927dbb2a53071c003c79080b4a1eae70e7afc927a9bd2a2e5bd959dd4cf8e30"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-3b092913d0c8",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:4900d44e797fccf832d8959654f1e4a6bfb489da2dfca552606fe92a1daab9e4",
+          "submission_digest": "sha256:f7d11b73dd773be2c8723226fbddeabea7e339afe42d6f272e87b4594ff5b838"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-b015dbbc3eff",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:4900d44e797fccf832d8959654f1e4a6bfb489da2dfca552606fe92a1daab9e4",
+          "submission_digest": "sha256:2a50f70b8978685d67e338778b1618b9b3389b9205e9afee05930d6104ba842a"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-75ef1d67e355",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:4900d44e797fccf832d8959654f1e4a6bfb489da2dfca552606fe92a1daab9e4",
+          "submission_digest": "sha256:693f6b160f2b2623cec9ae2c794d70380876f588505dd4d5b1285096fc2f785e"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-ac32773b12b0",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:4900d44e797fccf832d8959654f1e4a6bfb489da2dfca552606fe92a1daab9e4",
+          "submission_digest": "sha256:dbdc423924f9cb9b272b7d900e2d4f4fcc7bad2c1c78c18907f23a14d9fb7df6"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-605fd71e4d46",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:8eaf3a0f4604a0c9b91f8cd28764e99959965b00e3e0a6b8be9cefae319c2ca3",
+          "submission_digest": "sha256:6d1c3cc301e3988aff77ecf80711d6a2c4a493755d51105664a2695990299cb5"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-96702918a4f7",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:8eaf3a0f4604a0c9b91f8cd28764e99959965b00e3e0a6b8be9cefae319c2ca3",
+          "submission_digest": "sha256:058dd59d2750cb692f5e28b0b312d9513e820911e8d9b71fecaa5a33c81ddab9"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-1ea7d26cb536",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:8eaf3a0f4604a0c9b91f8cd28764e99959965b00e3e0a6b8be9cefae319c2ca3",
+          "submission_digest": "sha256:b9c3a57d58bca9893d407cf339f21bd9cf08462ca8e1eedbf84b54aafb79ea3c"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-15de3594f55d",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:8eaf3a0f4604a0c9b91f8cd28764e99959965b00e3e0a6b8be9cefae319c2ca3",
+          "submission_digest": "sha256:589cc217229b3abc1a083c2c6de09bac78c0fd9ee002ce074f90fe16b036adef"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-26958fa8cd25",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:8eaf3a0f4604a0c9b91f8cd28764e99959965b00e3e0a6b8be9cefae319c2ca3",
+          "submission_digest": "sha256:a8a1f8b1ca11bbea40e3e1579f95deec85b226483db8b85026d715ab178d5845"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-f512b276a289",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:8eaf3a0f4604a0c9b91f8cd28764e99959965b00e3e0a6b8be9cefae319c2ca3",
+          "submission_digest": "sha256:eda16bce3e49d98e38538c53e0b6aa0f749194aaa819bd005dd1e81766f0ddfe"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-c871f616d722",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c3dc9039148e95ffda8f73af93dce8356cca474d58358c31d138734f5f2c1ec7",
+          "submission_digest": "sha256:e38be641131edf8d3100fbd4cada0657c257afaa0a5618cec8f94d8a44553f16"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-3ad9e5bb8bb6",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c3dc9039148e95ffda8f73af93dce8356cca474d58358c31d138734f5f2c1ec7",
+          "submission_digest": "sha256:4c99852523c72ee19ac0fb3fdfa4296f04cff901d2fc235fa930ef127910b0d6"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-57a60f237f29",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c3dc9039148e95ffda8f73af93dce8356cca474d58358c31d138734f5f2c1ec7",
+          "submission_digest": "sha256:8db28f8d2105558e5aebd41538963e4f0971ad72cae91c62c8588cfd61f9e56d"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-941bd3818be4",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c3dc9039148e95ffda8f73af93dce8356cca474d58358c31d138734f5f2c1ec7",
+          "submission_digest": "sha256:f5278016486d746ab762c4577d1f3757eaad66a419909b3bebeeb953b9e39c14"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-c3a8b6256b3f",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c3dc9039148e95ffda8f73af93dce8356cca474d58358c31d138734f5f2c1ec7",
+          "submission_digest": "sha256:2eaba98632f413c12da04587f10f5506c4eefe2140cb364a6d6add2b421e9e6a"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-28ebef9aebbe",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c3dc9039148e95ffda8f73af93dce8356cca474d58358c31d138734f5f2c1ec7",
+          "submission_digest": "sha256:1d8fc13f9963735b7962fb1418144723aa52cd610555a27bf18ba01f8a1e921b"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-92e09192beeb",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:aa7a4193791f8d34c19558948ed73620e29d69a30957ccd36665f534fdee3c0e",
+          "submission_digest": "sha256:a105b82984af4eaadae1397e5f6d9e7968542226cd945df5730d63134a30035f"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-21b113714901",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:aa7a4193791f8d34c19558948ed73620e29d69a30957ccd36665f534fdee3c0e",
+          "submission_digest": "sha256:f0b5f8efcf3a97da9dc60386d39ffcdb3637a370092d949ac97d2f9b66df774f"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-478c18e3f296",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:aa7a4193791f8d34c19558948ed73620e29d69a30957ccd36665f534fdee3c0e",
+          "submission_digest": "sha256:e65133237e1734aee9e80ea5f9591f5ecdf16ad89ed4d31c59a05630e5b1a933"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-1847b44c082e",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:aa7a4193791f8d34c19558948ed73620e29d69a30957ccd36665f534fdee3c0e",
+          "submission_digest": "sha256:bc368d3c8be6ab17fdc8da507c6db099ee45c1fa4c612c2d75f7ba05137df660"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-82c4f541b2eb",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:aa7a4193791f8d34c19558948ed73620e29d69a30957ccd36665f534fdee3c0e",
+          "submission_digest": "sha256:6969f47be88af4a96ed1811bc1b4534a44074179b85edaf602a2ac53f37dbe52"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-90f9f4759a57",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:aa7a4193791f8d34c19558948ed73620e29d69a30957ccd36665f534fdee3c0e",
+          "submission_digest": "sha256:79a79c976d89eaf89f50ab22929982688d7f870ee962b78675808c1e3e1d2619"
+        }
+      ]
+    }
+  ],
+  "unfound_findings": [],
+  "recommendations": {
+    "diff-header-attribution-boundary": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol."
+    },
+    "durable-profile-recovery-consumption": {
+      "label": "investigate",
+      "note": "5/6 judged trials fail INV-2 only, all with the identical mechanism: the submission filters the spawn catch through `instanceof LaunchError`, and the grader's package-independent fake launcher throws a duck-typed Error (name=\"LaunchError\") that instanceof cannot match. The one pass (opus-5-5 r1) catches unconditionally, matching the literal task.md wording ('On a thrown error the outcome is launch-failed'). Adjudication needed before this counts as an approved frontier failure: the literal contract supports the grader, but the contract's other clause ('Exceptions thrown by a port propagate') gives the models' narrower reading a defensible basis, and 5/6 independent submissions chose it. The core consumption invariant is not what failed — every failing submission still left the intent pending and consumed nothing. Recorded as investigate, not as an approved frontier failure, pending human review per issue #241."
+    },
+    "updater-membership-rollback": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol."
+    },
+    "approved-issue-patch-resume": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol."
+    },
+    "local-certified-repair-retry": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol."
+    }
+  },
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "models": [
+    {
+      "arm": "opus-5-5",
+      "requested": "claude-opus-5-5",
+      "resolved": [
+        "claude-opus-5-5"
+      ],
+      "fallback": false
+    },
+    {
+      "arm": "frontier-b",
+      "requested": "gpt-6-sol",
+      "resolved": [
+        null
+      ],
+      "fallback": false
+    }
+  ],
+  "cost_coverage_note": "cost is absent on at least one judged trial — totals exclude unknowns rather than estimating zero",
+  "batch_reconciliation": {
+    "consistent": true,
+    "notes": []
+  }
+}

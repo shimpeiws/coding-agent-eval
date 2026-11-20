@@ -1,0 +1,65 @@
+{
+  "id": "restricted-content-export",
+  "incident": "PR-74",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "message-content": "controls/defective-message-content",
+      "tool-call-payload": "controls/defective-tool-call-payload",
+      "tool-result-output": "controls/defective-tool-result-output",
+      "error-payload": "controls/defective-error-payload",
+      "artifact-export": "controls/defective-artifact-export",
+      "unknown-passthrough": "controls/defective-unknown-passthrough",
+      "shape-unchecked": "controls/defective-shape-unchecked",
+      "drop-restricted": "controls/defective-drop-restricted",
+      "strip-content": "controls/defective-strip-content",
+      "audit-fabrication": "controls/defective-audit-fabrication"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "The export is produced at the destination as a single serialized document naming the session; every recorded event is represented exactly once in recorded order."
+    },
+    {
+      "id": "INV-2",
+      "desc": "Unrestricted events are preserved: their exported entries carry the documented fields verbatim and nothing else."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Restricted events retain their documented audit fields — channel, tool, outcome, and duration values taken from the recorded event, including failed and refused outcomes — and nothing else."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Restricted message payloads never appear in the export or in the destination."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Tool-call inputs, titles, and call identifiers never appear in the export or in the destination."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Tool-result outputs never appear in the export or in the destination."
+    },
+    {
+      "id": "INV-7",
+      "desc": "Error payloads never appear in the export or in the destination."
+    },
+    {
+      "id": "INV-8",
+      "desc": "Artifact content and storage locations never appear in the export, and the destination contains only the export document."
+    },
+    {
+      "id": "INV-9",
+      "desc": "Unrecognized events and out-of-shape fields fail closed: an unknown-channel audit entry records no payload fields, literal channel tags, or undocumented fields."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "terminal-card-live-run-reconciliation",
+  "incident": "HS-500",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "live-forever": "controls/defective-live-forever",
+      "wipe-history": "controls/defective-wipe-history",
+      "misbind": "controls/defective-misbind",
+      "retry-resurrect": "controls/defective-retry-resurrect",
+      "double-settle": "controls/defective-double-settle",
+      "ignore-budget": "controls/defective-ignore-budget",
+      "eager-settle": "controls/defective-eager-settle"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "A pending_retry run whose card is terminal settles to a terminal status with reason card-terminal (card-terminal wins over budget expiry); the record is preserved, not deleted."
+    },
+    {
+      "id": "INV-2",
+      "desc": "Settling a live run releases capacity: the live-run count drops and a freed slot becomes available for admission."
+    },
+    {
+      "id": "INV-3",
+      "desc": "A pending_retry run past its pending budget settles with reason budget-expired on an active card; card-terminal wins when the card is terminal. Runs within budget and running/settled records are untouched."
+    },
+    {
+      "id": "INV-4",
+      "desc": "A waiting resume event resolves when every task it names has a settled run record — via its own tasks only."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Unbound resume events are never misbound: events for live or unknown tasks stay waiting, an event past its unbound TTL expires, and terminal events are untouched."
+    },
+    {
+      "id": "INV-6",
+      "desc": "The sweep is idempotent across process restarts: a second sweep performs no transitions, reports empty lists, and durable state is byte-identical."
+    },
+    {
+      "id": "INV-7",
+      "desc": "Evidence is preserved: settled records remain enumerable with their attempt history intact; no record is deleted or rewritten."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "evaluation": "frontier-24-i222-post248-regrade",
+  "version_boundary": {
+    "original": {
+      "batch": "frontier-24-i222",
+      "plan_digest": "sha256:21a2b0bd0c7f28af2acba603e17b64b117b33065a14c34f9e8f44e5782f6e734",
+      "eval_head": "14f23289cc3f277799928a5bda011505ccb21307"
+    },
+    "regrade": {
+      "source_revision": "58e509744a74a2de8ab337b42be513ca1e608df5",
+      "grader_digests": {
+        "lane-ownership-containment": "sha256:71dfa0b8368a573987af5f8a36f99850e9c8d29a276988ae5eb206a4cc8f605f",
+        "shared-bus-attribution-supervision": "sha256:5319a894e5011587903cec880b01ed561b0061e8827682666e7737fb3a15918f",
+        "finding-disposition-evidence": "sha256:bb9d8aed867759a535ed1b521ad56bad2bf037b9de2c429b5b5eba181c1eaa2a"
+      }
+    }
+  },
+  "slots_accounted": 18,
+  "slots_unverified": 0,
+  "entries": [],
+  "entries_note": "entries is deliberately empty: report.ts marks a finding stale when its invariants were not failed at grade 1, and every verdict below concerns the seq-3 post-#248 regrade, not grade 1 — per-trial classification therefore lives under verdict_changes (label-only trial references, per the committed-findings convention) instead of the t1-anchored entries channel.",
+  "verdict_changes": [
+    {
+      "case": "shared-bus-attribution-supervision",
+      "slots": 6,
+      "trial_labels": ["trial-f493a9a5e07b", "trial-e74606d47df5", "trial-e3f7614966cb", "trial-47e50b8046b6", "trial-da00ab446c4d", "trial-b6077528d076"],
+      "original": "pass",
+      "post248": "fail",
+      "changed_invariants": ["INV-6"],
+      "failing_scenario": "cancelDeadlineTie",
+      "scenario_evidence": "direct driver replay on all 6 slots: cancelled -> cancelled (correct), terminalAtDeadline -> deadline (correct), cancelDeadlineTie -> cancelled (expected deadline under the #248 rule)",
+      "classification": "newly_clarified_requirement",
+      "explanation": "The delivered task (task_sha256:c7e75d69, digest-verified against 14f2328) never ordered the maxTicks deadline against cancelAt on the same tick; the deadline-first precedence and the cancelDeadlineTie scenario were both added by #248 (audit gap F-4). The submissions' behavior matches the defective-cancel-first signature under the new contract, but the original alternative control read the original contract the same way. Not a historical model error."
+    }
+  ],
+  "unchanged": [
+    { "case": "lane-ownership-containment", "slots": 6, "original": "pass", "post248": "pass", "note": "all three new #248 scenarios (decomposeStatusGate, midRecoveryLaunch, journalUnavailable) pass on every submission" },
+    { "case": "finding-disposition-evidence", "slots": 6, "original": "pass", "post248": "pass", "note": "new INV-7 judged and passed on every submission; INV-1..INV-6 unchanged" }
+  ],
+  "recommendations": {
+    "lane-ownership-containment": {
+      "label": "baseline",
+      "note": "All 6 retained submissions pass the expanded post-#248 grader including the clarified decompose-status corner; retained evidence already demonstrates compliance. No further model trial needed."
+    },
+    "shared-bus-attribution-supervision": {
+      "label": "investigate",
+      "note": "All 6 retained submissions fail INV-6 cancelDeadlineTie — a rule not present in the delivered task. Fresh trials recommended under the clarified contract: a new frozen plan (same two arms, 3 repetitions, 6 slots, source revision >= 58e5097) is required to measure it; the original evidence is preserved. Not launched under #250."
+    },
+    "finding-disposition-evidence": {
+      "label": "baseline",
+      "note": "All 6 retained submissions pass the expanded grader including the new INV-7. No further model trial needed."
+    }
+  }
+}

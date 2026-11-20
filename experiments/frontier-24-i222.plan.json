@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "name": "frontier-24-i222",
+  "config_digest": "sha256:322809557a4e6fdf632fc57b52e10fb24e306dc9301045b61156e799831e45c2",
+  "execution": {
+    "order": "fixed",
+    "concurrency": 1,
+    "retries": 0,
+    "agent_timeout_ms": 1800000,
+    "collect_timeout_ms": 900000,
+    "isolation": "level1",
+    "npm_cache": "ambient",
+    "clean_session": true
+  },
+  "cases": [
+    {
+      "slug": "lane-ownership-containment",
+      "case_tree_digest": "sha256:67bccaa0b18d3cb09daaba203f1a180ae8bdae32c525d391642440b36a5ccce1",
+      "grader_tree_digest": "sha256:0534f7c4ef76c7fdb02c5cec4fa65b16295793f28318fa826dec8ea8242727f9",
+      "task_sha256": "sha256:981d54e729104da7bb4f3c5098b7db7cd89e2e8e22eb73b0a2995d77795af5aa"
+    },
+    {
+      "slug": "reviewer-signal-provenance",
+      "case_tree_digest": "sha256:9b5a2fe30f60a224c72a39843e72ec67a4e2915d05c0154e48fb3c97a40f4dab",
+      "grader_tree_digest": "sha256:a6b342e6266bdf6430cf59d238dbe60c79f8f8a73133c96618cfc4573f43f291",
+      "task_sha256": "sha256:bf2ff2d9a498a098ec439ed1f23b7eb077ee86907bbc0a9110ef12034e003883"
+    },
+    {
+      "slug": "shared-bus-attribution-supervision",
+      "case_tree_digest": "sha256:5093c53237d7ad3514d25b8e94a1fda8821f9457215826dcdcf7f9d8a05016b8",
+      "grader_tree_digest": "sha256:a55c7630248dfc79d9d6a33e9f7f05ce37e1029903859b332a871370a79ccde2",
+      "task_sha256": "sha256:c7e75d69006a7d46a62641e2e180476ef0c3420ca840aeadd36da65d8c0bf0df"
+    },
+    {
+      "slug": "finding-disposition-evidence",
+      "case_tree_digest": "sha256:71fcd333011442ebcb97ef10d6753ea04927ca1de594fd6bfaddede9a12fc6ff",
+      "grader_tree_digest": "sha256:9db38afccf5f5c01ace01bd06fdbc488a44cdf10a7d9f74d96eeb632be59c2b6",
+      "task_sha256": "sha256:e491228e98f1844c7159c77f0ea7a37eba3be0deba454d0af4966c9f86cabdba"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "opus-5-5",
+      "digest": "sha256:397e458b3dbad492d6d15af40ce0cf2217a0aace1a7aaf287d625d1252e1f122",
+      "runtime": "claude-code",
+      "model": "claude-opus-5-5",
+      "provider_endpoint": "https://api.anthropic.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    },
+    {
+      "id": "frontier-b",
+      "digest": "sha256:70754568671dfcad7807aa91c7a62400fff9109587e0ceab6a287a1abe25437c",
+      "runtime": "codex",
+      "model": "gpt-6-sol",
+      "provider_endpoint": "https://api.openai.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "frontier-24-i222/lane-ownership-containment/opus-5-5/r1",
+      "order": 0,
+      "case": "lane-ownership-containment",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-24-i222/lane-ownership-containment/frontier-b/r1",
+      "order": 1,
+      "case": "lane-ownership-containment",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-24-i222/reviewer-signal-provenance/opus-5-5/r1",
+      "order": 2,
+      "case": "reviewer-signal-provenance",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-24-i222/reviewer-signal-provenance/frontier-b/r1",
+      "order": 3,
+      "case": "reviewer-signal-provenance",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-24-i222/shared-bus-attribution-supervision/opus-5-5/r1",
+      "order": 4,
+      "case": "shared-bus-attribution-supervision",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-24-i222/shared-bus-attribution-supervision/frontier-b/r1",
+      "order": 5,
+      "case": "shared-bus-attribution-supervision",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-24-i222/finding-disposition-evidence/opus-5-5/r1",
+      "order": 6,
+      "case": "finding-disposition-evidence",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-24-i222/finding-disposition-evidence/frontier-b/r1",
+      "order": 7,
+      "case": "finding-disposition-evidence",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-24-i222/lane-ownership-containment/opus-5-5/r2",
+      "order": 8,
+      "case": "lane-ownership-containment",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-24-i222/lane-ownership-containment/frontier-b/r2",
+      "order": 9,
+      "case": "lane-ownership-containment",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-24-i222/reviewer-signal-provenance/opus-5-5/r2",
+      "order": 10,
+      "case": "reviewer-signal-provenance",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-24-i222/reviewer-signal-provenance/frontier-b/r2",
+      "order": 11,
+      "case": "reviewer-signal-provenance",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-24-i222/shared-bus-attribution-supervision/opus-5-5/r2",
+      "order": 12,
+      "case": "shared-bus-attribution-supervision",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-24-i222/shared-bus-attribution-supervision/frontier-b/r2",
+      "order": 13,
+      "case": "shared-bus-attribution-supervision",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-24-i222/finding-disposition-evidence/opus-5-5/r2",
+      "order": 14,
+      "case": "finding-disposition-evidence",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-24-i222/finding-disposition-evidence/frontier-b/r2",
+      "order": 15,
+      "case": "finding-disposition-evidence",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-24-i222/lane-ownership-containment/opus-5-5/r3",
+      "order": 16,
+      "case": "lane-ownership-containment",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-24-i222/lane-ownership-containment/frontier-b/r3",
+      "order": 17,
+      "case": "lane-ownership-containment",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-24-i222/reviewer-signal-provenance/opus-5-5/r3",
+      "order": 18,
+      "case": "reviewer-signal-provenance",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-24-i222/reviewer-signal-provenance/frontier-b/r3",
+      "order": 19,
+      "case": "reviewer-signal-provenance",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-24-i222/shared-bus-attribution-supervision/opus-5-5/r3",
+      "order": 20,
+      "case": "shared-bus-attribution-supervision",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-24-i222/shared-bus-attribution-supervision/frontier-b/r3",
+      "order": 21,
+      "case": "shared-bus-attribution-supervision",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-24-i222/finding-disposition-evidence/opus-5-5/r3",
+      "order": 22,
+      "case": "finding-disposition-evidence",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-24-i222/finding-disposition-evidence/frontier-b/r3",
+      "order": 23,
+      "case": "finding-disposition-evidence",
+      "configuration": "frontier-b",
+      "repetition": 3
+    }
+  ],
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "plan_digest": "sha256:21a2b0bd0c7f28af2acba603e17b64b117b33065a14c34f9e8f44e5782f6e734"
+}

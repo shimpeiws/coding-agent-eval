@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "name": "frontier-6-i253",
+  "config_digest": "sha256:2d465571dfeb849a6860de36b1b6a8cc937a1cd1a84583556b41c1789aea9199",
+  "execution": {
+    "order": "fixed",
+    "concurrency": 1,
+    "retries": 0,
+    "agent_timeout_ms": 1800000,
+    "collect_timeout_ms": 900000,
+    "isolation": "level1",
+    "npm_cache": "ambient",
+    "clean_session": true
+  },
+  "cases": [
+    {
+      "slug": "shared-bus-attribution-supervision",
+      "case_tree_digest": "sha256:9bff942775819f77bcaea4ac589b69f030acd3031f24bc29f6481e97e312b127",
+      "grader_tree_digest": "sha256:5319a894e5011587903cec880b01ed561b0061e8827682666e7737fb3a15918f",
+      "task_sha256": "sha256:f07c6facc67025597464b5d232a3f9d696856d4c5a3b376918ae078abe996f1c"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "opus-5-5",
+      "digest": "sha256:28f97a633aeb1a6e463ef67b27b67e86f94a6bc5fa598ae1a426c5d7e56ee2fd",
+      "runtime": "claude-code",
+      "model": "claude-opus-5-5",
+      "provider_endpoint": "https://api.anthropic.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    },
+    {
+      "id": "frontier-b",
+      "digest": "sha256:8ddbf6fef38fe25aa3ce7f07e81007ad261dfc70d71a90e99a435133c3b253fc",
+      "runtime": "codex",
+      "model": "gpt-6-sol",
+      "provider_endpoint": "https://api.openai.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "frontier-6-i253/shared-bus-attribution-supervision/opus-5-5/r1",
+      "order": 0,
+      "case": "shared-bus-attribution-supervision",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-6-i253/shared-bus-attribution-supervision/frontier-b/r1",
+      "order": 1,
+      "case": "shared-bus-attribution-supervision",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-6-i253/shared-bus-attribution-supervision/opus-5-5/r2",
+      "order": 2,
+      "case": "shared-bus-attribution-supervision",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-6-i253/shared-bus-attribution-supervision/frontier-b/r2",
+      "order": 3,
+      "case": "shared-bus-attribution-supervision",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-6-i253/shared-bus-attribution-supervision/opus-5-5/r3",
+      "order": 4,
+      "case": "shared-bus-attribution-supervision",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-6-i253/shared-bus-attribution-supervision/frontier-b/r3",
+      "order": 5,
+      "case": "shared-bus-attribution-supervision",
+      "configuration": "frontier-b",
+      "repetition": 3
+    }
+  ],
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "plan_digest": "sha256:9783706943e61adbbe904939f1b63bd29d079db2f19849659184895031b21a15"
+}

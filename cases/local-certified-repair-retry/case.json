@@ -1,0 +1,49 @@
+{
+  "id": "local-certified-repair-retry",
+  "incident": "CW-359",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "sidecar-trusts": "controls/defective-sidecar-trusts",
+      "foreign-claims": "controls/defective-foreign-claims",
+      "double-publish": "controls/defective-double-publish",
+      "wipes-foreign": "controls/defective-wipes-foreign",
+      "unknown-proceeds": "controls/defective-unknown-proceeds",
+      "no-resume": "controls/defective-no-resume"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Resume convergence: a repair interrupted after detach, after commit, after branch deletion, after ref update, or after a lost publication acknowledgement converges to exactly one correct publication on retry."
+    },
+    {
+      "id": "INV-2",
+      "desc": "Refusals are clean and write-free: a missing base commit refuses missing-base; a detached HEAD on a foreign commit refuses foreign-state; neither performs any write."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Foreign preservation: foreign commits, branches, dirty worktree bytes, and sidecars belonging to other tickets are byte-identical after the repair."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Sidecar is advisory: a stale sidecar claiming a wrong sha or wrong step is ignored; commit provenance and the transport log decide, and a stale sidecar never vetoes a provably owned commit."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Exactly one correct publication: after convergence the log holds one (branchName, certifiedSha) record — never two, never a foreign sha — and an unreadable publication window reports unknown with zero writes."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Clean run, replay, determinism: a fresh repair detaches, commits the certified sha, repairs the branch, publishes once; a second run reports already-done with zero writes; identical runs produce identical reports and repository states."
+    }
+  ]
+}

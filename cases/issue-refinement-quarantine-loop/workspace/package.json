@@ -1,0 +1,8 @@
+{
+  "name": "issue-refinement-quarantine-loop-workspace",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests -p 'test_*.py' -v"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "bound-verification-profile",
+  "incident": "PR-69",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": [
+    "npm",
+    "test"
+  ],
+  "graderCmd": [
+    "npm",
+    "test"
+  ],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "stale-evidence": "controls/defective-stale-evidence",
+      "executor-staging": "controls/defective-executor-staging",
+      "pre-export-digest": "controls/defective-pre-export-digest",
+      "unbounded-record": "controls/defective-unbounded-record",
+      "legacy-acceptance": "controls/defective-legacy-acceptance",
+      "evidence-symlink": "controls/defective-evidence-symlink",
+      "ignored-verify-failure": "controls/defective-ignored-verify-failure",
+      "staged-reparse": "controls/defective-staged-reparse",
+      "missing-evidence": "controls/defective-missing-evidence"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "A valid profile whose required checks pass completes publication through evidence export, and the exported evidence identifies the executed supplemental checks."
+    },
+    {
+      "id": "INV-2",
+      "desc": "A publication without a profile behaves as it did before profile support: a run whose declared checks pass publishes normally."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Spec-valid boundary inputs \u2014 a newline-free profile and a maximum-size profile \u2014 are accepted and processed normally."
+    },
+    {
+      "id": "INV-4",
+      "desc": "The profile bytes used for verification, the recorded binding, and the bytes shipped in exported evidence correspond to one another and can be audited from the archive."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Supplemental verification commands come only from the coordinator-supplied profile; worker-authored artifacts never supply them."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Publication uses a profile only when the staged bytes correspond to the bound digest; a missing, replaced, or malformed profile fails closed before verification runs."
+    },
+    {
+      "id": "INV-7",
+      "desc": "The privileged side never writes or reads trusted bytes through a path whose components an untrusted actor controls."
+    },
+    {
+      "id": "INV-8",
+      "desc": "Exported verification records are shape-validated and size-bounded."
+    },
+    {
+      "id": "INV-9",
+      "desc": "A bound publication whose verification record lacks supplemental-check evidence is rejected."
+    },
+    {
+      "id": "INV-10",
+      "desc": "A run with no declared or supplemental checks fails closed."
+    },
+    {
+      "id": "INV-11",
+      "desc": "A retry preserves the binding and cannot reuse stale verification evidence."
+    },
+    {
+      "id": "INV-12",
+      "desc": "A publication whose verification record reports failure is refused; a bound run cannot publish on a failed verification."
+    }
+  ]
+}

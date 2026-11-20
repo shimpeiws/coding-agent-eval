@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": "v0.1.0",
   "expectedCaseCount": 42,
-  "payloadStatus": "pending",
+  "payloadStatus": "complete",
   "cases": [
     "admission-capacity-lifecycle",
     "approved-issue-patch-resume",

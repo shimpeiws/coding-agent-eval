@@ -1,0 +1,52 @@
+{
+  "id": "finding-ledger-across-heads",
+  "incident": "PR-316",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "line-mapping": "controls/defective-line-mapping",
+      "comparison-collapse": "controls/defective-comparison-collapse",
+      "resolved-dedupe": "controls/defective-resolved-dedupe",
+      "foreign-marker": "controls/defective-foreign-marker",
+      "same-anchor": "controls/defective-same-anchor"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "An active concern's anchor is recorded at the new-head line the comparison maps it to, not the line it was recorded on."
+    },
+    {
+      "id": "INV-2",
+      "desc": "An unavailable comparison defers the reconciliation: every recorded entry, status, anchor, and comment is preserved untouched and no review or comment action runs."
+    },
+    {
+      "id": "INV-3",
+      "desc": "A tracked concern whose anchor line is gone from the new head becomes outdated — the entry is preserved and its owned comment is marked outdated — rather than being resolved or left active at a stale line."
+    },
+    {
+      "id": "INV-4",
+      "desc": "A finding that recurs after a resolved or outdated entry with the same concern key is posted and tracked as a new active entry; resolved or outdated history never suppresses a new active recurrence."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Findings with different claims at the same anchor are posted and tracked as distinct concerns."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Only comments authored by the authenticated author are resolved or marked outdated; marker text alone never establishes ownership."
+    },
+    {
+      "id": "INV-7",
+      "desc": "A concern the new review pass no longer reports is resolved through its owned comment, and every finding with no matching active entry is posted and tracked with the returned comment id."
+    }
+  ]
+}
