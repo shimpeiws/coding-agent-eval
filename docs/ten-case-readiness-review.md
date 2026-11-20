@@ -21,11 +21,11 @@ the index and decision matrix.
 | `cross-head-supersession` | PR-316 `BUG_0003`, re-read | pass | pass | 13/13 (2 pos, 9 neg) | clean | pass | **ready** |
 | `layered-record-contract-parity` | infra PR-74 `BUG_0002` (C2c); C2a/C2b synthetic | pass | pass | 10/10 (2 pos, 7 neg) | clean | pass | **ready** |
 | `review-drain-planning-isolation` | PR-316 `BUG_0004` + dry-run attempt burn | pass | pass | 10/10 (2 pos, 6 neg) | clean | pass | **ready** |
-| `failure-disposition-taxonomy` | cw #293/#300/#306/#320, hs #462/#488/#501 | pass | pass | 11/11 (2 pos, 7 neg) | clean | pass | **ready** |
-| `durable-decision-carry-forward` | cw #290/#349, hs #459 | pass | pass | 11/11 (2 pos, 7 neg) | clean | pass | **ready** |
-| `single-flight-work-admission` | hs #508/#381/#346 et al., cw #331 | pass | pass | 10/10 (2 pos, 6 neg) | clean | pass | **ready** |
-| `protected-record-sweep` | hs #476/#433/#485/#500/#503 et al. | pass | pass | 10/10 (2 pos, 6 neg) | clean | pass | **ready** |
-| `executor-stage-parity` | hs #445/#417/#446 et al., cw #250/#254 | pass | pass | 11/11 (2 pos, 8 neg) | clean | pass | **ready** |
+| `failure-disposition-taxonomy` | CW-293/CW-300/CW-306/CW-320, HS-462/HS-488/HS-501 | pass | pass | 11/11 (2 pos, 7 neg) | clean | pass | **ready** |
+| `durable-decision-carry-forward` | CW-290/CW-349, HS-459 | pass | pass | 11/11 (2 pos, 7 neg) | clean | pass | **ready** |
+| `single-flight-work-admission` | HS-508/HS-381/HS-346 et al., CW-331 | pass | pass | 10/10 (2 pos, 6 neg) | clean | pass | **ready** |
+| `protected-record-sweep` | HS-476/HS-433/HS-485/HS-500/HS-503 et al. | pass | pass | 10/10 (2 pos, 6 neg) | clean | pass | **ready** |
+| `executor-stage-parity` | HS-445/HS-417/HS-446 et al., CW-250/CW-254 | pass | pass | 11/11 (2 pos, 8 neg) | clean | pass | **ready** |
 
 "Controls" counts are subtests of each case's root regression
 (`dist/scripts/lib/<slug>.test.js`): every control is staged on a fresh
@@ -35,9 +35,9 @@ by judged behavior and a clean reference replay must be reproducible.
 
 Source legend: `PR-316`/`PR-74` = merged upstream pull requests in the
 private repositories, cited as opaque identifiers per
-`docs/confidentiality.md`; `cw` = private worker repository;
-`hs` = private setup repository; `infra` = private worker-infrastructure
-repository (`cw-infra-74` package).
+`docs/confidentiality.md`; `CW-*`/`HS-*` and other lettered ids are
+opaque incident identifiers, and `dev-*`/`infra-*` labels name
+maintainer-local evidence packages that are not tracked here.
 
 ## Findings handled in this PR
 

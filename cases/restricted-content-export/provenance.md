@@ -22,7 +22,7 @@ Maintainer-only. Never copied into an agent workspace.
   are not resolvable without the private repository.
 - The private evidence package (session logs, review snapshots, git
   bundle, consumption record, candidate ledger) is retained by the
-  maintainer outside this repository under the label `cw-infra-74`. It
+  maintainer outside this repository under the label `infra-74`. It
   is not tracked here and must not be copied into this repository; a
   local pointer lives in `provenance.local/`.
 

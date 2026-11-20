@@ -113,7 +113,7 @@ Each row: why the existing case cannot subsume this one.
 - `single-flight-work-admission` cannot derive `INV-1`: it refuses a
   duplicate mint in one scope; it never models a producer choosing
   among work items by a separate ownership registry plus a capability
-  catalog, so "select only owned+capable" is not expressible.
+  catalog, so a select-only-owned-and-capable rule is not expressible.
 - `unbound-shadow-findings-provenance` cannot derive `INV-3`: its
   bindings are finding origins; there is no claim boundary where a
   display field must be ignored in favor of a trusted record.

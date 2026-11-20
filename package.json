@@ -2,7 +2,7 @@
   "name": "coding-agent-eval",
   "version": "0.1.0",
   "private": true,
-  "description": "Reproducible coding-agent evaluation cases derived from documented failures in a private upstream project",
+  "description": "Self-contained coding-agent evaluation cases derived from documented failures in a private upstream project",
   "type": "module",
   "license": "MIT",
   "engines": {

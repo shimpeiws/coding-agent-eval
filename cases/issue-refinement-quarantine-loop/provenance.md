@@ -27,7 +27,7 @@ The mechanism shape comes from the merged causal report:
   2026-11-01, caused by a plausible-but-wrong semantic finding plus absent
   durable human-resolution state;
 - upstream review evolution informing the gate: quote-presence filter,
-  "quote alone is not evidence", comment fingerprint dedup, judge
+  a quote-alone-is-not-evidence rule, comment fingerprint dedup, judge
   diagnostics, dated clarification/decision sections treated as settled.
 
 ## What is reconstructed

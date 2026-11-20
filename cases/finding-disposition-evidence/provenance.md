@@ -31,7 +31,7 @@ merged. The original implementations are not copied as ground truth.
   tracked content. Only issue/PR numbers and opaque commit prefixes are
   recorded.
 - CW-183: in the observed run a separate verify failure stopped
-  publication, so "a wrong addressed was actually posted" is *not*
+  publication, so a wrong addressed disposition actually being posted is *not*
   claimed — the mechanism was possible, not observed end to end.
 - CW-364: the seventeen-thread audit result is the source issue's own
   report; this investigation did not re-run those threads.

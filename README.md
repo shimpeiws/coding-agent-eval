@@ -1,7 +1,7 @@
 # coding-agent-eval
 
-Reproducible, self-contained coding-agent evaluation cases derived from
-documented failures in a private upstream project.
+Self-contained coding-agent evaluation cases derived from documented
+failures in a private upstream project.
 
 Each case converts one historical agent failure into a small, self-contained
 project (TypeScript or Python, per the case contract) that an evaluated agent

@@ -25,7 +25,7 @@ Eval-synthetic choices:
 
 - Surfaces are durable fakes — a verdict log, an inline-comment store
   and a JSONL journal — not GitHub, SQLite or markdown files.
-- "Own-authored" is reduced to an `author` field plus an embedded
+- Own-authored is reduced to an `author` field plus an embedded
   `<!-- finding:<id> -->` marker; upstream marker/ownership verification
   is simplified accordingly.
 - Review-body (multi-finding summary) publication is out of scope; the

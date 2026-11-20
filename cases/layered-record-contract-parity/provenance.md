@@ -10,7 +10,7 @@ Maintainer-only; never copied to an agent workspace.
 - Source lead: mechanism **C2 — parallel-layer drift** in
   `docs/candidates/PR-74.md`, selected by the 13-case corpus comparison as
   the next implementation option for this environment axis.
-- Private evidence package: label `cw-infra-74` (pointer:
+- Private evidence package: label `infra-74` (pointer:
   `provenance.local/`). Nothing from the package is tracked here.
 
 ## Observed versus reconstructed
@@ -62,7 +62,7 @@ not share this decision surface.
 - An *unverifiable* clearance (unserved ref, digest mismatch, undecodable
   container) is review-required, not a halt: the record claimed a clearance
   that evidence does not support, so the owed step is a fresh dispatch. The
-  upstream record shows only that such a manifest "does not resume".
+  upstream record shows only that such a manifest does not resume.
 - `unverified` outranks `profile-missing`: a clearance claimed but failed is
   reported as unverified even when no profile is installed.
 - Unknown record fields are ignored; only the declared shape is validated.

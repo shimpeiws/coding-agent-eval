@@ -29,7 +29,7 @@ The retained mechanism is classification-driven disposition in both
 directions: permanent-as-retryable (infinite retry, wasted attempts,
 waiting forever) and transient/budget-as-terminal (lost recoverable work,
 misdiagnosed escalation). The retry-context requirement reconstructs the
-"no blind identical replay" obligation — a retried attempt must carry the
+no-blind-identical-replay obligation — a retried attempt must carry the
 previous failure's provenance — and the exhausted disposition reconstructs
 bounded escalation with evidence instead of silent terminal or fabricated
 success. The degraded mode reconstructs the bound-exceeded incident's

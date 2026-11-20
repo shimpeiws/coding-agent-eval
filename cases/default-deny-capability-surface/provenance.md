@@ -39,8 +39,8 @@ the incident ledger itself. The upstream pull requests were assessed
 through the prior discovery report and the candidate ledger maintained in
 `docs/candidates/incident-stock.md`; this pass did not independently
 replay upstream revisions or retrieve raw execution records. The ledger
-records the mechanism ("declared deny misses inherited or ambient tool
-grants, permitting unauthorized execution") and the promotion gates used
+records the mechanism — a declared deny that misses inherited or ambient
+tool grants, permitting unauthorized execution — and the promotion gates used
 to define this case's contract:
 
 - stage refusal is distinguished from call refusal;

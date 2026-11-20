@@ -10,7 +10,7 @@ Maintainer-only. Never copied into an agent workspace.
   (`projection-drain.ts:478`, "Concurrent review erases completed
   projections"), unfixed at capture. Commit identifiers are opaque; they are
   not resolvable without the private repository.
-- Supporting material: the private evidence package `cw-316` (review
+- Supporting material: the private evidence package `dev-316` (review
   snapshots, candidate ledger, git bundle) and the private source repository
   were re-read for this implementation. No private source text, repository
   URLs or host paths are recorded here; commit identifiers are opaque.

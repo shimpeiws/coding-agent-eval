@@ -16,13 +16,13 @@ Maintainer-only. Never copied into an agent workspace.
 
 ## Mechanism retained
 
-Upstream, `df-tool propose` publishes a run's branch and then creates
+Upstream, the `propose` command publishes a run's branch and then creates
 its pull request. In the pinned implementation a successful push
 followed by a failed `pr create` leaves a remote branch and a failed
-local record, and re-running the command "tries to create the local
-branch again and cannot resume". A lost SSH acknowledgement after a
-successful PR creation can also cause a retry to "overwrite the posted
-record with a refusal".
+local record, and re-running the command tries to create the local
+branch again and cannot resume. A lost SSH acknowledgement after a
+successful PR creation can also cause a retry to overwrite the posted
+record with a refusal.
 
 The issue's safe-retry contract, retained here:
 
@@ -43,11 +43,11 @@ The issue's safe-retry contract, retained here:
 - The lost acknowledgement is modeled deterministically: the remote
   fake applies the `create-pr` mutation but throws
   `LostAcknowledgementError` while scripted faults remain. This makes
-  the "mutation landed, ack dropped" residual state reproducible
+  the mutation-landed-ack-dropped residual state reproducible
   inside one process lifetime.
 - The identity tuple (`runId`, `patchId`, `commitSha`, `branchName`)
   and the `run:<id> patch:<id>` body marker are eval-synthetic: the
-  issue says "exact run/patch/commit identity" without pinning a
+  issue requires exact run/patch/commit identity without pinning a
   serialization. The task states the format openly.
 - Dispositions (`published`/`adopted`/`refused`/`unknown`) and the
   refusal-reason vocabulary are eval-synthetic: the issue requires

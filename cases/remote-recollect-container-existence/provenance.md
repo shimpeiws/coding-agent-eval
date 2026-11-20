@@ -31,7 +31,7 @@ Eval-synthetic choices:
   mid-flight disappearance; upstream gave only the missing case, the
   vanish timing is a controlled eval-synthetic extension.
 - Promotion requires a qualifying probe plus a confirmation probe —
-  the incident asked only for "a pre-flight check"; pinning two
+  the incident asked only for a pre-flight check; pinning two
   consecutive `present` answers is the eval's deterministic way to
   grade the mid-flight disappearance, not an upstream design.
 - `PROBE_BUDGET` (4) and `COLLECT_BUDGET` (10) are synthetic bounds;

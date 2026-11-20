@@ -24,7 +24,7 @@ Maintainer-only. Never copied into an agent workspace.
   are not resolvable without the private repository.
 - The private evidence package (session logs, review snapshots, git
   bundle, candidate ledger) is retained by the maintainer outside this
-  repository under the label `cw-316`; see the
+  repository under the label `dev-316`; see the
   `publication-evidence-recovery` provenance for its description. It is
   not tracked here and must not be copied into this repository.
 
@@ -113,5 +113,5 @@ original implementation exercised — not the repair of a named defect.
 
 A Mode B variant would hand the agent a synthetic intermediate state in
 which the ledger resolves comments by marker match plus one valid finding
-("a foreign comment carrying the concern marker is resolved as if owned").
+(a foreign comment carrying the concern marker is resolved as if owned).
 Any Mode B work must label the starting state as synthetic, not historical.

@@ -18,7 +18,7 @@ underlying policy see `docs/confidentiality.md`; for the release plan see
   check-submission, check-reproducible, ci-classify, ci-gate, seed-cache,
   case-actions, mode-b harness, staging/packaging for `submission/`, and
   `scripts/lib/` shared modules with their unit tests.
-- **`runner/` — the Yuurei trial runner** (`runner/lib/`, `runner/tools/`,
+- **`runner/` — the Yuurei trial runner** (`runner/lib/`,
   `runner/fixtures/`) including the Anthropic/Codex credential-bridge
   conventions documented in `AGENTS.md`.
 - **`experiments/` — 15 frozen experiment protocols** (`*.config.json` +
@@ -81,10 +81,14 @@ as allowed provenance records.
 | `README.md` | Retitled to `coding-agent-eval`; status and case table updated to the complete 42-case collection. |
 | `AGENTS.md` | Rewritten as the merged repository conventions (publication boundary + operational verification/credential sections). |
 | Case docs (`provenance.md`, `review.md`, `README.md`, `requirements.md` in ~12 cases) | Private repository names replaced with generic phrases; one inconsistent opaque incident label normalized to `HS-502`; issue/PR numbers retained. |
+| `submission/README.md`, `submission/.env.example`, `package.json`, `README.md` | The package title and descriptions no longer carry the "reproducible coding-agent eval" naming; the public name is `coding-agent-eval` throughout. |
+| `docs/ten-case-readiness-review.md`, `docs/four-case-readiness-review.md` | Removed the legend lines decoding `cw`/`hs`/`infra` identifier prefixes to specific private repositories; lowercase per-repo issue refs (`cw #`, `hs #`, `hs issue`, `cw issue`) normalized to the opaque `CW-*`/`HS-*` incident-id form. |
+| Maintainer docs across `cases/` and `docs/` | Repo-keyed evidence-package labels `cw-infra-69`/`cw-infra-74`/`cw-316` renamed to the non-identifying `infra-69`/`infra-74`/`dev-316`; the internal tool name `df-tool` replaced with generic phrasing; quoted upstream issue/PR/commit/finding titles and verbatim upstream phrases de-quoted or removed (issue/PR numbers retained). |
+| `submission/tasks/bound-verification-profile/docs/README.md` | Same `cw-infra-69` → `infra-69` label rename inside the staged package. |
+| `docs/submission/PACKAGING.md` | Restated event requirement specifics (video format/hosting/content rules, deadline, agreement step) replaced with pointers to the maintainer-local requirements record. |
 | `docs/reports/frontier-24-independent-audit.md`, `measured-corpus-13.md`, `issue-refinement-quarantine-loop-causal.md`, `corpus-13/evidence-matrix.md` | Private-repo URLs removed; issue/PR numbers and commit SHAs kept as opaque references; links to withheld `docs/candidates/*` converted to maintainer-local path mentions. |
 | `docs/case-design.md` | Marker list updated to match the shipped `FORBIDDEN_TEXT`. |
 | `docs/validation.md`, `docs/ci-change-classes.md` | CI description updated to the shipped workflow (PR + weekly schedule + manual dispatch, single `full` mode). |
-| `docs/submission/PACKAGING.md` | Requirements-record references rewritten as maintainer-local. |
 | `submission/manifest.json`, `submission/README.md` | Package name updated to `coding-agent-eval`. Staged task bytes unchanged. |
 | `LICENSE` | MIT license, unchanged from source (`Copyright (c) 2026 shimpeiws`). |
 
@@ -110,7 +114,7 @@ Executed in this worktree on 2026-11-20 (Node v24.22.0, `npm ci` install):
 | `npm run lint` (`tsc --noEmit --strict`) | pass |
 | `npm run build` (`tsc -p tsconfig.json`) | pass |
 | `npm run test:unit` (`node --test dist/scripts/lib/*.test.js dist/runner/lib/*.test.js`) | **745 pass / 0 fail** |
-| `npm run check:submission` | `sharing ok` — 5 staged tasks, 1,776,009 bytes, no findings |
+| `npm run check:submission` | `sharing ok` — 5 staged tasks, 1,775,980 bytes, no findings |
 | `npm run seed:cache` | all 42 case workspaces + graders seeded |
 | `npm run prepare:case` + `test:public` + `check:isolation` — `issue-refinement-quarantine-loop` | prepared; 16 Python unittest cases OK; isolation ok |
 | same — `single-flight-work-admission` | prepared; 2 public tests pass; isolation ok |

@@ -21,8 +21,8 @@ makes no claim about model behavior.
   seven single-defect overlays
 - `scripts/lib/admission-capacity-lifecycle.test.ts`
 - Source: private pull request #98 in the worker infrastructure repository
-  indexed as `cw-infra-74` — "Add coordinator-configured multi-slot
-  admission (#96)" — read directly this pass (title, summary, file list);
+  indexed in the `infra-74` evidence package — read directly this pass
+  (title, summary, file list);
   it also merges recordless admission-owner recovery (#94).
 
 ## Findings

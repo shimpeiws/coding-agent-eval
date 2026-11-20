@@ -42,8 +42,8 @@ The synchronous port signature collapses transport, containers and
 remotes into three ports; the two adapters differ only in their
 declared inputs, so parity is judged on observable delivery,
 verification and reporting — never on implementation structure. The
-`landedOn` oracle reduces "published to the current head" to a binding
-check; `repository.canonical` reduces the boundary-field requirement
+`landedOn` oracle reduces the published-to-current-head requirement to a
+binding check; `repository.canonical` reduces the boundary-field requirement
 to one named field.
 
 There is no claim this reduced contract is intrinsically difficult for

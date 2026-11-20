@@ -118,7 +118,7 @@ history persistence). Established from the pinned sources and live records:
    `apply_action` and the live ledger.)
 4. **Prescreen quarantines only while the label is present.** Flagged
    issues are excluded from re-judging and, via the shared label literal,
-   from the downstream df-tool selection — which is why each false flag
+   from the downstream issue selection — which is why each false flag
    ship-blocks the issue until a human intervenes. The exclusion is
    intentional; the loop is not the exclusion but the re-flagging after
    dismissal. (Verified in `prescreen` and the downstream exclusion doc.)
