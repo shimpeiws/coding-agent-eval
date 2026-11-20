@@ -1,0 +1,61 @@
+{
+  "id": "lifecycle-budget-escalation",
+  "incident": "F-008",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": [
+    "npm",
+    "test"
+  ],
+  "graderCmd": [
+    "npm",
+    "test"
+  ],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "time-reset": "controls/defective-time-reset",
+      "budget-reset": "controls/defective-budget-reset",
+      "double-charge": "controls/defective-double-charge",
+      "pre-dispatch-charge": "controls/defective-pre-dispatch-charge",
+      "renew-attempt": "controls/defective-renew-attempt",
+      "infer-charge": "controls/defective-infer-charge",
+      "drop-timeout-charge": "controls/defective-drop-timeout-charge",
+      "no-escalation": "controls/defective-no-escalation"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "A single lifecycle deadline owns time across preparation, retries and escalation; dispatch and success cannot outlive it."
+    },
+    {
+      "id": "INV-2",
+      "desc": "An attempt deadline starts before preparation and is capped by the lifecycle deadline; preparation cannot renew it."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Tier admission reserves against the remaining lifecycle budget; retries do not reset money or spend unused reservations."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Only explicit receipts charge money, each id once across the lifecycle, including bills from timed-out dispatches."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Pre-dispatch failures consume elapsed time and an attempt but never infer a monetary charge."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Escalation, fatal outcomes, attempt limits, zero budgets and stop precedence follow the explicit public contract."
+    },
+    {
+      "id": "INV-7",
+      "desc": "Independent lifecycle calls use only their injected clock, preserve inputs and do not share budgets or receipt ledgers."
+    }
+  ]
+}

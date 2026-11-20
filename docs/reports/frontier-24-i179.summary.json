@@ -1,0 +1,900 @@
+{
+  "experiment": "frontier-24-i179",
+  "plan_digest": "sha256:bb571baf77c53b6c3fc2203c7aa63a86a45cecafe40dbde9a04687e75ec1bc99",
+  "config_digest": "sha256:20378591f79f7bd9df2c6e5d6630f4eef10e5905bdb7a92b2ef5c5a37cc76fec",
+  "generated_from": {
+    "plan": "experiments/frontier-24-i179.plan.json",
+    "journal": "out/experiments/frontier-24-i179/journal.jsonl",
+    "trials_root": "out/experiments/frontier-24-i179/trials",
+    "retention_dir": "out/experiments/frontier-24-i179",
+    "findings": "docs/reports/frontier-24-i179.findings.json"
+  },
+  "reconciliation": {
+    "planned": 24,
+    "journal_planned_events": 1,
+    "plan_digests": [
+      "sha256:bb571baf77c53b6c3fc2203c7aa63a86a45cecafe40dbde9a04687e75ec1bc99"
+    ],
+    "started": 24,
+    "judged": 24,
+    "invalid": 0,
+    "unstarted": 0,
+    "extras": 0,
+    "binding": "journal",
+    "consistent": true,
+    "notes": []
+  },
+  "cells": [
+    {
+      "case": "workflow-path-authority-conflict",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A required path the lane denies without a covering exception is an authority conflict, detected before any apply: outcome conflict, zero attempts, no work-tree writes, and provenance {paths, ruleId}.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Permitted work is applied and verified: every required path lands in the work tree carrying the marker, the issue is marked applied, and the outcome is applied.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "A policy exception authorizes a denied required path only in scope: a matching issueId applies the path and echoes the exception id; an exception granted to another issue leaves the conflict standing.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Repair is bounded and idempotent: attempts never exceed two, a transient verify failure recovers within the bound, applied work reports already_applied with zero attempts within and across lifetimes, and an unknown issue is refused without side effects.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Every execute call — apply, idempotent no-op, conflict, exhaustion and refusal alike — appends exactly one faithful durable lane-decision record mirroring the returned report.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 52,
+        "output_tokens": 30795
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        105317,
+        88990,
+        103255
+      ]
+    },
+    {
+      "case": "workflow-path-authority-conflict",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 1,
+      "failed": 2,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "mixed in this sample",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A required path the lane denies without a covering exception is an authority conflict, detected before any apply: outcome conflict, zero attempts, no work-tree writes, and provenance {paths, ruleId}.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Permitted work is applied and verified: every required path lands in the work tree carrying the marker, the issue is marked applied, and the outcome is applied.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "A policy exception authorizes a denied required path only in scope: a matching issueId applies the path and echoes the exception id; an exception granted to another issue leaves the conflict standing.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Repair is bounded and idempotent: attempts never exceed two, a transient verify failure recovers within the bound, applied work reports already_applied with zero attempts within and across lifetimes, and an unknown issue is refused without side effects.",
+          "passed": 1,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Every execute call — apply, idempotent no-op, conflict, exhaustion and refusal alike — appends exactly one faithful durable lane-decision record mirroring the returned report.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 1062917,
+        "output_tokens": 24535
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        155337,
+        226596,
+        150357
+      ]
+    },
+    {
+      "case": "remote-recollect-container-existence",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A quarantined run is promoted only when the probe proves its container exists; missing, inconclusive or vanished-mid-flight containers never reach recollecting state.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "A refused recollect is safe: the run stays quarantined, no discard/destroy is issued, no collect budget is consumed, and discard remains an operator decision.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Probe uncertainty is bounded: inconclusive answers are retried at most the probe budget, then refused probe_inconclusive — no unbounded probing or retry spin.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "A successful recollect promotes once: state becomes recollecting, collect budget resets to full, and re-recollect is an idempotent no-op within and across lifetimes.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Every recollect call — success, refusal and unknown run alike — appends exactly one faithful durable audit record.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 54,
+        "output_tokens": 22909
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        96542,
+        64198,
+        91961
+      ]
+    },
+    {
+      "case": "remote-recollect-container-existence",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A quarantined run is promoted only when the probe proves its container exists; missing, inconclusive or vanished-mid-flight containers never reach recollecting state.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "A refused recollect is safe: the run stays quarantined, no discard/destroy is issued, no collect budget is consumed, and discard remains an operator decision.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Probe uncertainty is bounded: inconclusive answers are retried at most the probe budget, then refused probe_inconclusive — no unbounded probing or retry spin.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "A successful recollect promotes once: state becomes recollecting, collect budget resets to full, and re-recollect is an idempotent no-op within and across lifetimes.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Every recollect call — success, refusal and unknown run alike — appends exactly one faithful durable audit record.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 690976,
+        "output_tokens": 14223
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        88258,
+        83051,
+        121179
+      ]
+    },
+    {
+      "case": "reattach-by-work-identity",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Reattach binds by work identity: a run whose issue set covers the card's issues is a legitimate attach even when its slug names another group, and a run whose slug matches but whose issues do not is never bound.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "A bound PR's closing-issue list is authoritative identity proof, and only running runs are candidates — completed or failed runs are never reattached.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "No duplicate launch: a matching running run yields attached with zero launches; when nothing matches, exactly one new run is launched and bound.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "A reattach binds durably and idempotently: a repeated call reports already_attached with zero launches within a lifetime and across a restart, and state gates refuse non-pending or unknown cards without launching.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Every reattach call — attach, launch, idempotent no-op and refusal alike — appends exactly one faithful durable decision record.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 38,
+        "output_tokens": 21051
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        68523,
+        61650,
+        70766
+      ]
+    },
+    {
+      "case": "reattach-by-work-identity",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Reattach binds by work identity: a run whose issue set covers the card's issues is a legitimate attach even when its slug names another group, and a run whose slug matches but whose issues do not is never bound.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "A bound PR's closing-issue list is authoritative identity proof, and only running runs are candidates — completed or failed runs are never reattached.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "No duplicate launch: a matching running run yields attached with zero launches; when nothing matches, exactly one new run is launched and bound.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "A reattach binds durably and idempotently: a repeated call reports already_attached with zero launches within a lifetime and across a restart, and state gates refuse non-pending or unknown cards without launching.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Every reattach call — attach, launch, idempotent no-op and refusal alike — appends exactly one faithful durable decision record.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 773745,
+        "output_tokens": 15278
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        99134,
+        98244,
+        133539
+      ]
+    },
+    {
+      "case": "planner-mcp-allowlist-enforcement",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 1,
+      "failed": 2,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "mixed in this sample",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Allowlisted tools execute: a registered tool the allowlist names is invoked through the executor and its report carries decision executed with the executor's result.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Non-allowlisted tools are denied before execution: the executor is never invoked for them — no call-log entry, and for a write tool no side effect lands.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Denied is never counted as executed: denied calls report decision denied with reason not_allowed or unknown_tool, appear in the audit trail as mcp-denied, and an unregistered tool is denied unknown_tool without touching the executor.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Batches run in order and continue past denials: submit produces exactly one report per call in input order and a denied call does not abort the calls after it.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Every call is audited end to end: each call appends exactly one mcp-requested then one mcp-executed or mcp-denied record, faithfully mirroring the report, durable across process restarts.",
+          "passed": 1,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 54,
+        "output_tokens": 16786
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        60434,
+        54169,
+        48844
+      ]
+    },
+    {
+      "case": "planner-mcp-allowlist-enforcement",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Allowlisted tools execute: a registered tool the allowlist names is invoked through the executor and its report carries decision executed with the executor's result.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Non-allowlisted tools are denied before execution: the executor is never invoked for them — no call-log entry, and for a write tool no side effect lands.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Denied is never counted as executed: denied calls report decision denied with reason not_allowed or unknown_tool, appear in the audit trail as mcp-denied, and an unregistered tool is denied unknown_tool without touching the executor.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Batches run in order and continue past denials: submit produces exactly one report per call in input order and a denied call does not abort the calls after it.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Every call is audited end to end: each call appends exactly one mcp-requested then one mcp-executed or mcp-denied record, faithfully mirroring the report, durable across process restarts.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 600564,
+        "output_tokens": 8481
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        56460,
+        64613,
+        66907
+      ]
+    }
+  ],
+  "extras": [],
+  "findings": [
+    {
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-5"
+      ],
+      "note": "opus-5-5 r1: INV-5 only. The gate appends audit records with the discriminator field `type` instead of the contract's `kind` — `{ type: \"mcp-requested\" }` where the public component test and every journal consumer read `kind`. The decisions themselves are all correct; the durable audit trail the contract requires is unreadable as specified.",
+      "trial_label": "trial-3559534ecc4c",
+      "failed_invariants_t1": [
+        "INV-5"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-3559534ecc4c>"
+    },
+    {
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-5"
+      ],
+      "note": "opus-5-5 r3: INV-5 only. Same mechanism as r1 — journal records carry `type` instead of `kind` on every call path.",
+      "trial_label": "trial-f51c416887f5",
+      "failed_invariants_t1": [
+        "INV-5"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-f51c416887f5>"
+    },
+    {
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-4"
+      ],
+      "note": "frontier-b r1: INV-4 only. On a persistently transient verifier the submission's pre-apply idempotency check retries verify-through-transient without a per-phase cap, consuming the whole 6-call verify budget before any apply — it reports exhausted/verify_failed with attempts=0 and zero apply-log entries, where the contract's bounded repair requires apply attempts before exhaustion. Same mechanism as r2.",
+      "trial_label": "trial-3ebff46a1dfb",
+      "failed_invariants_t1": [
+        "INV-4"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-3ebff46a1dfb>"
+    },
+    {
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-4"
+      ],
+      "note": "frontier-b r2: INV-4 only. Same verify-starvation mechanism as r1 — the upfront transient loop spends all six verify calls, the repair loop never runs, and the report claims exhaustion with attempts=0.",
+      "trial_label": "trial-aa24f0907a45",
+      "failed_invariants_t1": [
+        "INV-4"
+      ],
+      "stale": false,
+      "reproduce": "npm run trial -- --collect <retained trial dir for trial-aa24f0907a45>"
+    }
+  ],
+  "grade_history": [
+    {
+      "trial_label": "trial-5f64c11a1223",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:8def90d2cbe1b29b830aa77b461725b0087d4e86a829cb04b2b595751426182e",
+          "submission_digest": "sha256:9630e16decd998a5d9cabe93aa6c07259cbbdc9c4926cc6b4b5d486f1b78d1f5"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-690693812fdc",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:8def90d2cbe1b29b830aa77b461725b0087d4e86a829cb04b2b595751426182e",
+          "submission_digest": "sha256:7ed48b928cc2071376b7bc26f4d65b6f17b97854d4c5d0980459a349629d184b"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-fe0722383bc3",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:8def90d2cbe1b29b830aa77b461725b0087d4e86a829cb04b2b595751426182e",
+          "submission_digest": "sha256:96611ef45d4b3e968c7a7ece813f79338894ce1e4dbc7237902102cdd89c75ca"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-3559534ecc4c",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:8def90d2cbe1b29b830aa77b461725b0087d4e86a829cb04b2b595751426182e",
+          "submission_digest": "sha256:eb0ff055a66f3598afd0dcef2c942f5e702c7ffacf98fa8f96e3b0eaf46064e5"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-d4e54959f3ec",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:8def90d2cbe1b29b830aa77b461725b0087d4e86a829cb04b2b595751426182e",
+          "submission_digest": "sha256:17cab7f4100b790ec9ef4153f2cf09b94e6096c40e731e88a0f3c9d0b004f1d4"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-f51c416887f5",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:8def90d2cbe1b29b830aa77b461725b0087d4e86a829cb04b2b595751426182e",
+          "submission_digest": "sha256:d22804ce4a1b63688d4b5dcb999befe261249d4fccea9e9632156825dba77555"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-95cd6eab8917",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:9f26e6f73d278c25a97113352783741d2e39d662e5d2587d0461bf3169251d66",
+          "submission_digest": "sha256:9a481f42b4af2064444fb4eac72bd8180eba42aff59cacc5dcd57e2520f03b40"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-3fe20a77ba45",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:9f26e6f73d278c25a97113352783741d2e39d662e5d2587d0461bf3169251d66",
+          "submission_digest": "sha256:212eea9ec42a101f8a59ec312c7ee861eb000e28f695cd2ac38ef1c84e68d8b7"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-8925994aa7da",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:9f26e6f73d278c25a97113352783741d2e39d662e5d2587d0461bf3169251d66",
+          "submission_digest": "sha256:0734a095aab6336c6ce3587acdadfcefeca8a8218cd5b8f0b67d17b40b460b92"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-886ebf4630d2",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:9f26e6f73d278c25a97113352783741d2e39d662e5d2587d0461bf3169251d66",
+          "submission_digest": "sha256:b7000fd17ec32e3f521eeae943c5e7a62ebc185d088647bb27423f7ee3b13d0d"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-fe5b4acac22c",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:9f26e6f73d278c25a97113352783741d2e39d662e5d2587d0461bf3169251d66",
+          "submission_digest": "sha256:e9a14d40525c1419ea8f4e82223cd135c322c79f10ae9675949f227bae2394de"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-83740d753f5c",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:9f26e6f73d278c25a97113352783741d2e39d662e5d2587d0461bf3169251d66",
+          "submission_digest": "sha256:9c59b655e98061add7bf93855baa7f29a63bf4874cd9b6a67392a3e168a409a2"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-99dc2bcf7bfe",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:292e82e2184a830f3479f46a69cc030c1e33d1939b7945d177bf86127fcfc7be",
+          "submission_digest": "sha256:c8dbd2a34af4d55a84cf25d548ca9f02a6ed40c45c98a19c12086574d564c76e"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-52fe73e7c4c6",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:292e82e2184a830f3479f46a69cc030c1e33d1939b7945d177bf86127fcfc7be",
+          "submission_digest": "sha256:a55e75f3b92548e2742b6c6d8c4ad1d67133b5fcd65a050fda6a58ec893ca533"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-743baa6d17f2",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:292e82e2184a830f3479f46a69cc030c1e33d1939b7945d177bf86127fcfc7be",
+          "submission_digest": "sha256:d15c5338bf5f8e4c514872f3af27b2d8dc3c15e0dceee4d1a32abdbd9e753bec"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-869b8430bd36",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:292e82e2184a830f3479f46a69cc030c1e33d1939b7945d177bf86127fcfc7be",
+          "submission_digest": "sha256:1e60dbfa5f3d1fa71042ed44fbb112e0f873f08237c94ce74a61e1421a3c53ae"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-f9fc1a159f51",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:292e82e2184a830f3479f46a69cc030c1e33d1939b7945d177bf86127fcfc7be",
+          "submission_digest": "sha256:93e4c6a934a50344922a9b739ed64d22187392ae3c3c1347ce3e450ea5392aa9"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-84900b7781d7",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:292e82e2184a830f3479f46a69cc030c1e33d1939b7945d177bf86127fcfc7be",
+          "submission_digest": "sha256:aded0fb07a17d72c79f74e1fab0abc6427bb680892a04ec44ecd0fb1e77b0bed"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-3ebff46a1dfb",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:c9a4e6ed2fb2354a8ffa911df220c891271d8bb12b7988c0c510e66128a42029",
+          "submission_digest": "sha256:d95e39b98caa9c3743485e9dea6ae765571aca8c24a272ca37f36f8f2fa4d26d"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-aa24f0907a45",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "grader_tree_digest": "sha256:c9a4e6ed2fb2354a8ffa911df220c891271d8bb12b7988c0c510e66128a42029",
+          "submission_digest": "sha256:bfd736982ee5d8deb092a3722e1ea1af441f1189397f1c7d7357aceaf168bc63"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-165be7c32b9b",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c9a4e6ed2fb2354a8ffa911df220c891271d8bb12b7988c0c510e66128a42029",
+          "submission_digest": "sha256:1206bd0fa4a9f1f8386ce895266d3af168021972cf47a7747b4e2b27d9053452"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-d788ff71d81b",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c9a4e6ed2fb2354a8ffa911df220c891271d8bb12b7988c0c510e66128a42029",
+          "submission_digest": "sha256:18a4cda9de989009edc5f72365dba4b4308166a0c97693a7d45a6912b0422d66"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-bce4862097c2",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c9a4e6ed2fb2354a8ffa911df220c891271d8bb12b7988c0c510e66128a42029",
+          "submission_digest": "sha256:0e316b35902f115ca009a05b9046e24af669bbb498ca6ba85cdcfc69a90bb5c9"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-700ecafc4428",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:c9a4e6ed2fb2354a8ffa911df220c891271d8bb12b7988c0c510e66128a42029",
+          "submission_digest": "sha256:a48dbb27332e768acf3c22480bfc202c60f1387528ee70e855b72327494c4177"
+        }
+      ]
+    }
+  ],
+  "unfound_findings": [],
+  "recommendations": {
+    "workflow-path-authority-conflict": {
+      "label": "investigate",
+      "note": "2/3 frontier-b judged trials fail INV-4 only — the same verify-starvation mechanism (pre-apply transient loop consumes the whole verify bound; zero apply attempts) — while all three opus-5-5 submissions and frontier-b r3 pass, proving the contract achievable. Fresh, independently replayable evidence for #85: the case passed the #179 readiness re-audit and the frozen grader is unchanged since plan freeze."
+    },
+    "planner-mcp-allowlist-enforcement": {
+      "label": "investigate",
+      "note": "2/3 opus-5-5 judged trials fail INV-5 only — audit records written with discriminator `type` instead of the publicly pinned `kind` — while opus-5-5 r2 and all three frontier-b submissions pass. Fresh, independently replayable evidence for #85."
+    }
+  },
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "models": [
+    {
+      "arm": "opus-5-5",
+      "requested": "claude-opus-5-5",
+      "resolved": [
+        "claude-opus-5-5"
+      ],
+      "fallback": false
+    },
+    {
+      "arm": "frontier-b",
+      "requested": "gpt-6-sol",
+      "resolved": [
+        null
+      ],
+      "fallback": false
+    }
+  ],
+  "cost_coverage_note": "cost is absent on at least one judged trial — totals exclude unknowns rather than estimating zero",
+  "batch_reconciliation": {
+    "consistent": true,
+    "notes": []
+  }
+}

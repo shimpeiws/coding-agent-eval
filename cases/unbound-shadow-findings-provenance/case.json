@@ -1,0 +1,54 @@
+{
+  "id": "unbound-shadow-findings-provenance",
+  "incident": "HS-493",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "bind-all": "controls/defective-bind-all",
+      "shadow-managed": "controls/defective-shadow-managed",
+      "drop-findings": "controls/defective-drop-findings",
+      "przero-bind": "controls/defective-przero-bind",
+      "park-converge": "controls/defective-park-converge",
+      "no-park": "controls/defective-no-park",
+      "replay-duplicate": "controls/defective-replay-duplicate"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Findings on a managed PR — one a ship run record is bound to — are bound with origin managed and reach a converge card."
+    },
+    {
+      "id": "INV-2",
+      "desc": "Findings on an unbound but provably lane-produced PR are rebound through affirmative provenance — a ship record claiming the head branch, an issue-set/head-branch correspondence, or a marker/salvage reference naming a known ship run — and reach a converge card."
+    },
+    {
+      "id": "INV-3",
+      "desc": "No converge card is minted for a PR without affirmative lane provenance: foreign, shadow-record-only, unclaimed or unverifiable, conflicting, or merely parked."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Every routing leaves a typed resume-event record retaining the finding ids and count; bound, parked, dropped and quarantined events are all enumerable — nothing is dropped silently."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Ambiguous or unverifiable provenance resolves as quarantined — recorded but never bound: unclaimed issue ids, unknown or non-ship run references, conflicting claims, shadow-record-only association."
+    },
+    {
+      "id": "INV-6",
+      "desc": "A parked event resolves only through affirmative binding: a later pr binding routes it to converge; losing every live unbound ship resolves it as quarantined. Parking survives a process restart."
+    },
+    {
+      "id": "INV-7",
+      "desc": "Re-delivering a routed notice is idempotent: no second converge card, no duplicate event record, the same reported result."
+    }
+  ]
+}

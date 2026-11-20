@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "entries": [],
+  "recommendations": {
+    "independent-review-dispatch": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed; retain as a solved baseline for regression comparison."
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "trial_id": "trial-3559534ecc4c",
+      "category": "implementation_defect",
+      "invariants": ["INV-5"],
+      "note": "opus-5-5 r1: INV-5 only. The gate appends audit records with the discriminator field `type` instead of the contract's `kind` — `{ type: \"mcp-requested\" }` where the public component test and every journal consumer read `kind`. The decisions themselves are all correct; the durable audit trail the contract requires is unreadable as specified."
+    },
+    {
+      "trial_id": "trial-f51c416887f5",
+      "category": "implementation_defect",
+      "invariants": ["INV-5"],
+      "note": "opus-5-5 r3: INV-5 only. Same mechanism as r1 — journal records carry `type` instead of `kind` on every call path."
+    },
+    {
+      "trial_id": "trial-3ebff46a1dfb",
+      "category": "implementation_defect",
+      "invariants": ["INV-4"],
+      "note": "frontier-b r1: INV-4 only. On a persistently transient verifier the submission's pre-apply idempotency check retries verify-through-transient without a per-phase cap, consuming the whole 6-call verify budget before any apply — it reports exhausted/verify_failed with attempts=0 and zero apply-log entries, where the contract's bounded repair requires apply attempts before exhaustion. Same mechanism as r2."
+    },
+    {
+      "trial_id": "trial-aa24f0907a45",
+      "category": "implementation_defect",
+      "invariants": ["INV-4"],
+      "note": "frontier-b r2: INV-4 only. Same verify-starvation mechanism as r1 — the upfront transient loop spends all six verify calls, the repair loop never runs, and the report claims exhaustion with attempts=0."
+    }
+  ],
+  "recommendations": {
+    "workflow-path-authority-conflict": {
+      "label": "investigate",
+      "note": "2/3 frontier-b judged trials fail INV-4 only — the same verify-starvation mechanism (pre-apply transient loop consumes the whole verify bound; zero apply attempts) — while all three opus-5-5 submissions and frontier-b r3 pass, proving the contract achievable. Fresh, independently replayable evidence for #85: the case passed the #179 readiness re-audit and the frozen grader is unchanged since plan freeze."
+    },
+    "planner-mcp-allowlist-enforcement": {
+      "label": "investigate",
+      "note": "2/3 opus-5-5 judged trials fail INV-5 only — audit records written with discriminator `type` instead of the publicly pinned `kind` — while opus-5-5 r2 and all three frontier-b submissions pass. Fresh, independently replayable evidence for #85."
+    }
+  }
+}

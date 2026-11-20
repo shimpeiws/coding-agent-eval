@@ -1,0 +1,49 @@
+{
+  "id": "approved-issue-patch-resume",
+  "incident": "DF-88",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "stale-blind": "controls/defective-stale-blind",
+      "noop-shortcut": "controls/defective-noop-shortcut",
+      "blind-rewrite": "controls/defective-blind-rewrite",
+      "unknown-proceeds": "controls/defective-unknown-proceeds",
+      "preview-writes": "controls/defective-preview-writes",
+      "any-own": "controls/defective-any-own"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Resume recognition: after an interruption that applied the body but failed the label removal, a restart proves the plan's own prior effect, does not rewrite it, and completes the remaining step."
+    },
+    {
+      "id": "INV-2",
+      "desc": "Staleness: any post-base third-party event — body edit, comment, label change, or closure — refuses as stale with zero writes, even when the body already matches the plan."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Reconciliation: own post-base events the plan does not declare make the effects unreconcilable, reported unknown with zero writes."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Unknown outcomes: an incomplete history preserves provably completed steps, reports the rest unattempted, and performs zero writes."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Preview is non-mutating: it reports the same resolution as apply would but performs zero writes."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Clean apply and replay: a fresh plan applies all steps in order, a second apply reports already-done with zero new writes, and identical runs produce identical reports."
+    }
+  ]
+}

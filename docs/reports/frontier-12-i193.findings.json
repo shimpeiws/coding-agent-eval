@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "entries": [],
+  "recommendations": {
+    "same-anchor-finding-preservation": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol — per issue #193 the all-pass outcome is reported without inventing a failure."
+    },
+    "retry-exhaustion-proof-boundary": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol — per issue #193 the all-pass outcome is reported without inventing a failure."
+    }
+  }
+}

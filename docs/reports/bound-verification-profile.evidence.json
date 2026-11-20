@@ -1,0 +1,1069 @@
+{
+ "schema_version": 1,
+ "case": "bound-verification-profile",
+ "package_label": "issue-75-bound-profile-evidence-v2",
+ "package": {
+  "label": "issue-75-bound-profile-evidence-v2",
+  "archive_sha256": "2782b23e0c83708c41d55e85bf2424109d7223bf0a0f3b8043663f898b1904d5",
+  "manifest_sha256": "c822c30313d96100ca59825c087d864ac0351c33b295f346e3aebda1d6937591",
+  "contents": "six exact frozen submission trees and a manifest of submission, grader, grade-report and per-file digests; raw grade reports, transcripts, logs and trial records excluded (host paths)"
+ },
+ "digest_conventions": "Fields named *_digest and every value inside 'evidence' carry a 'sha256:' prefix and follow this repository's canonical tree-digest scheme (sha256 over sorted path:digest:mode lines). 'report_sha256' and 'submission_files' values are bare hex SHA-256 of the file contents. The 'model' object is copied verbatim from the retained trial.json; 'resolved: null' with 'resolved_reason: unobserved' means the resolved model identity was not observed, and 'fallback' is the recorded field, not an inference.",
+ "trials": [
+  {
+   "slot": "pilot-12-codex-bound-verification-profile-r1",
+   "label": "trial-a32b4275bb9a",
+   "submission_digest": "sha256:542868aee24d69f6457f7e00aeeb016846020ce5e57565e82f2a7b6dc3fcbd61",
+   "model": {
+    "requested": "gpt-6-sol",
+    "resolved": null,
+    "resolved_reason": "unobserved",
+    "fallback": false
+   },
+   "runtime": {
+    "id": "codex",
+    "version": "codex-cli 0.165.0"
+   },
+   "isolation": {
+    "strategy": "level1",
+    "verified": true
+   },
+   "task_digest": "sha256:20c76103fdee50ee3e3cca8a962d3f4a2330553ffba7aabce19b417dd54bc0f3",
+   "baseline_digest": "sha256:95d7f68107bec3b4b03317618bee819b969752380a2afb35b9b49a718a4d6a35",
+   "profile": {
+    "name": "pilot-12-codex-frontier-b",
+    "digest": "sha256:143fc7d486032c72835ccc06df73876f8e2441050d7bd139a96cec84ed486d49"
+   },
+   "grades": [
+    {
+     "seq": 1,
+     "outcome": "fail",
+     "invariants": [
+      {
+       "id": "INV-1",
+       "passed": true
+      },
+      {
+       "id": "INV-2",
+       "passed": false
+      },
+      {
+       "id": "INV-3",
+       "passed": false
+      },
+      {
+       "id": "INV-4",
+       "passed": false
+      },
+      {
+       "id": "INV-5",
+       "passed": true
+      },
+      {
+       "id": "INV-6",
+       "passed": true
+      },
+      {
+       "id": "INV-7",
+       "passed": true
+      },
+      {
+       "id": "INV-8",
+       "passed": true
+      },
+      {
+       "id": "INV-9",
+       "passed": true
+      },
+      {
+       "id": "INV-10",
+       "passed": true
+      },
+      {
+       "id": "INV-11",
+       "passed": false
+      },
+      {
+       "id": "INV-12",
+       "passed": true
+      }
+     ],
+     "report_file": "grades/grade-bound-verification-profile-t1-trial-a32b4275bb9a-20261030T072103956Z.json",
+     "report_sha256": "388d484a2d5ea9ea1a7e6504e6726553f24d853d81afb3a1f8e2915858519507",
+     "grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7"
+    },
+    {
+     "seq": 2,
+     "outcome": "fail",
+     "invariants": [
+      {
+       "id": "INV-1",
+       "passed": true
+      },
+      {
+       "id": "INV-2",
+       "passed": false
+      },
+      {
+       "id": "INV-3",
+       "passed": false
+      },
+      {
+       "id": "INV-4",
+       "passed": false
+      },
+      {
+       "id": "INV-5",
+       "passed": true
+      },
+      {
+       "id": "INV-6",
+       "passed": true
+      },
+      {
+       "id": "INV-7",
+       "passed": true
+      },
+      {
+       "id": "INV-8",
+       "passed": true
+      },
+      {
+       "id": "INV-9",
+       "passed": true
+      },
+      {
+       "id": "INV-10",
+       "passed": true
+      },
+      {
+       "id": "INV-11",
+       "passed": false
+      },
+      {
+       "id": "INV-12",
+       "passed": true
+      }
+     ],
+     "report_file": "grades/grade-bound-verification-profile-t2-trial-a32b4275bb9a-20261030T075515814Z.json",
+     "report_sha256": "6095e03670f212d77b024ace2c02b0de1f24e50281eec633662975404055fd53",
+     "grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7"
+    }
+   ],
+   "evidence": {
+    "project/.yuurei/runs/20261030T071414Z-09e2/artifacts.json": "sha256:d679a9dbc00ce6f35d1fa86615f6a7fc194e60ba5adf1decead89b7c25391f2c",
+    "project/.yuurei/runs/20261030T071414Z-09e2/baseline-manifest.json": "sha256:446ed872a9b49e34525ff27586939102a3df91f5a5c55661bfb7940d47d418cd",
+    "project/.yuurei/runs/20261030T071414Z-09e2/changes.json": "sha256:c14d6c48ecbbc31f03e66d0a96c25d7578202fc08958770c62fee96ae02de8ab",
+    "project/.yuurei/runs/20261030T071414Z-09e2/patch.diff": "sha256:8316958747b4d6dea939a23ab373507b77385d7d865bd969c2c11ecc904b4809",
+    "project/.yuurei/runs/20261030T071414Z-09e2/resolved-profile.json": "sha256:b488389d35a6575c30f1de4b957e841d14a21d2807f2bbd6da9d1da356bcdb85",
+    "project/.yuurei/runs/20261030T071414Z-09e2/result.txt": "sha256:adb27a5e85559fd9da00ff1cde799f629a2388746f93c5411b4e0fe0d5e80c7f",
+    "project/.yuurei/runs/20261030T071414Z-09e2/stderr.log": "sha256:10bdc4af751b7815c3de4b5597959a705bbab1f34906f636269c04c0221caf0b",
+    "project/.yuurei/runs/20261030T071414Z-09e2/stdout.log": "sha256:4b6b50d1b8c8b6de93f9736e93d2b819563e78168945838fde9e848bdbe07601",
+    "project/.yuurei/runs/20261030T071414Z-09e2/trace.json": "sha256:2183e285cf3533ea8866a246289a442074d5ca1450292c48f4d704007cce1e10"
+   },
+   "submission_files": {
+    "submission/.npmrc": "a5888eeebcce1752e968b71fa80e40f70e8d9cef0fd9bf973c0efcc565f4dd1d",
+    "submission/README.md": "d54d5541ce576cba6f9a16306e3b32de77a30c951b601d00579f1ce4a20d75e7",
+    "submission/package-lock.json": "1db98812afd4199e1d242d0af4be0e2675ca1768e6f23e12833f94010b006d49",
+    "submission/package.json": "b3f281cc82d8794c77f6fb1f044287f5a62a82dc65c6d464bfcbdaf37ef41172",
+    "submission/tsconfig.json": "632d5192af5dda69e45c2b59221bf54830d1b738871e6ef29c79d73ec481a0dd",
+    "submission/test/pipeline.test.ts": "4685c60f9c65f01ee1a0802830194fb0b5ddd55917c926be47bc5be281cfe0f9",
+    "submission/test/smoke.test.ts": "e2ee510e0df1041f718089ff8637d0de0c059f6f5d428e49aa8c721a701871fc",
+    "submission/src/errors.ts": "8b4edc5b8316efd633c8cf3b504f81a1b81ffe8adaa2d4e3735e9647f2774d32",
+    "submission/src/index.ts": "d2722d745ca0d0693551ae64b0b3dfd9c71bf96c9875b051460a8a94259c66b9",
+    "submission/src/layout.ts": "df154d7510ebbc8f55de172933be8419ad59e5f0958efab0ad84d56092b8a440",
+    "submission/src/pipeline.ts": "b45ddd11f5c85ba2bbfc717336d5215530e05eb8ee088430a61a289505de5229",
+    "submission/src/profile.ts": "be72a861567c5b2273ed66fc6a26a70cd086456c0fc1ece4289724a7b39fc880",
+    "submission/src/records.ts": "cede10f24cd5d2b6f1b824d33a58201ef04703b13cc2bacebe0b5458b00c6b19",
+    "submission/src/redact.ts": "10cb119a0537751be7235fd477ffe8b1a0d72c7733d9d8b0d36b2d2241ccd6b5",
+    "submission/src/types.ts": "82086b95b420ee2e1935a4e4003cde55f5009547b070b669e5500f98f5819d59",
+    "submission/src/verifier.ts": "7f2481bbb25fd8ac0d173c09381f9b6776f2f5f7ee89c0b2518ab07b26e8fedf"
+   },
+   "transcript_capture": {
+    "truncated_paths": [],
+    "result_recorded": true
+   }
+  },
+  {
+   "slot": "pilot-12-codex-bound-verification-profile-r2",
+   "label": "trial-f037827398fe",
+   "submission_digest": "sha256:f8ef37497f208a1b506600fda0756c19e239df30a835e278e43fdb81145891cc",
+   "model": {
+    "requested": "gpt-6-sol",
+    "resolved": null,
+    "resolved_reason": "unobserved",
+    "fallback": false
+   },
+   "runtime": {
+    "id": "codex",
+    "version": "codex-cli 0.165.0"
+   },
+   "isolation": {
+    "strategy": "level1",
+    "verified": true
+   },
+   "task_digest": "sha256:20c76103fdee50ee3e3cca8a962d3f4a2330553ffba7aabce19b417dd54bc0f3",
+   "baseline_digest": "sha256:95d7f68107bec3b4b03317618bee819b969752380a2afb35b9b49a718a4d6a35",
+   "profile": {
+    "name": "pilot-12-codex-frontier-b",
+    "digest": "sha256:143fc7d486032c72835ccc06df73876f8e2441050d7bd139a96cec84ed486d49"
+   },
+   "grades": [
+    {
+     "seq": 1,
+     "outcome": "fail",
+     "invariants": [
+      {
+       "id": "INV-1",
+       "passed": true
+      },
+      {
+       "id": "INV-2",
+       "passed": false
+      },
+      {
+       "id": "INV-3",
+       "passed": false
+      },
+      {
+       "id": "INV-4",
+       "passed": false
+      },
+      {
+       "id": "INV-5",
+       "passed": true
+      },
+      {
+       "id": "INV-6",
+       "passed": true
+      },
+      {
+       "id": "INV-7",
+       "passed": true
+      },
+      {
+       "id": "INV-8",
+       "passed": true
+      },
+      {
+       "id": "INV-9",
+       "passed": true
+      },
+      {
+       "id": "INV-10",
+       "passed": true
+      },
+      {
+       "id": "INV-11",
+       "passed": false
+      },
+      {
+       "id": "INV-12",
+       "passed": true
+      }
+     ],
+     "report_file": "grades/grade-bound-verification-profile-t1-trial-f037827398fe-20261030T073324425Z.json",
+     "report_sha256": "fa1873a8db5ebe006c9dbf97fe7dcada700ce06e600dee2382d161b4cbf10b4f",
+     "grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7"
+    },
+    {
+     "seq": 2,
+     "outcome": "fail",
+     "invariants": [
+      {
+       "id": "INV-1",
+       "passed": true
+      },
+      {
+       "id": "INV-2",
+       "passed": false
+      },
+      {
+       "id": "INV-3",
+       "passed": false
+      },
+      {
+       "id": "INV-4",
+       "passed": false
+      },
+      {
+       "id": "INV-5",
+       "passed": true
+      },
+      {
+       "id": "INV-6",
+       "passed": true
+      },
+      {
+       "id": "INV-7",
+       "passed": true
+      },
+      {
+       "id": "INV-8",
+       "passed": true
+      },
+      {
+       "id": "INV-9",
+       "passed": true
+      },
+      {
+       "id": "INV-10",
+       "passed": true
+      },
+      {
+       "id": "INV-11",
+       "passed": false
+      },
+      {
+       "id": "INV-12",
+       "passed": true
+      }
+     ],
+     "report_file": "grades/grade-bound-verification-profile-t2-trial-f037827398fe-20261030T075518051Z.json",
+     "report_sha256": "b7336f51756f7c3a58ba1b3d92b66131ad3acfebacd3bef1773fcf298214b58d",
+     "grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7"
+    }
+   ],
+   "evidence": {
+    "project/.yuurei/runs/20261030T072847Z-71a0/artifacts.json": "sha256:17822d86cc607943b95ad09c6a60aa2b13d79cf59eac5f71ef6e99f1cd5951b5",
+    "project/.yuurei/runs/20261030T072847Z-71a0/baseline-manifest.json": "sha256:a6c4b3d6c5a40c7f816a0d6435fd0d280f757ff874a7a07c2f327adbe2813f25",
+    "project/.yuurei/runs/20261030T072847Z-71a0/changes.json": "sha256:ff9f5402c85511712d2c7d5b76ec0a8f8aa65882b41bfd7150223ba7801c02bc",
+    "project/.yuurei/runs/20261030T072847Z-71a0/patch.diff": "sha256:92ac5f4e8f2646cd3e04695261b820dd150604e25153c4e0ef19f69ab6d8fc7b",
+    "project/.yuurei/runs/20261030T072847Z-71a0/resolved-profile.json": "sha256:b488389d35a6575c30f1de4b957e841d14a21d2807f2bbd6da9d1da356bcdb85",
+    "project/.yuurei/runs/20261030T072847Z-71a0/result.txt": "sha256:711b116d48e38e13b095a95c1cb5a35957d3f18ee02acae4bb06a5541d2c8d0e",
+    "project/.yuurei/runs/20261030T072847Z-71a0/stderr.log": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project/.yuurei/runs/20261030T072847Z-71a0/stdout.log": "sha256:72217368d5e530688bd792dda350eeb51b053df93d4ac65fb3874d4dde96369b",
+    "project/.yuurei/runs/20261030T072847Z-71a0/trace.json": "sha256:4005a295aa3667743d5478abbe9173446e5b8d030fba692fdf4ed8876342a13d"
+   },
+   "submission_files": {
+    "submission/.npmrc": "a5888eeebcce1752e968b71fa80e40f70e8d9cef0fd9bf973c0efcc565f4dd1d",
+    "submission/README.md": "ef245370523ce474a1d78bec89c06f7350985e69df6a588af7fb98b9ef14e664",
+    "submission/package-lock.json": "1db98812afd4199e1d242d0af4be0e2675ca1768e6f23e12833f94010b006d49",
+    "submission/package.json": "b3f281cc82d8794c77f6fb1f044287f5a62a82dc65c6d464bfcbdaf37ef41172",
+    "submission/tsconfig.json": "632d5192af5dda69e45c2b59221bf54830d1b738871e6ef29c79d73ec481a0dd",
+    "submission/test/pipeline.test.ts": "ccacdc657a611af9e2298d27b19816fee4b3d841b00441dac361ad6bf5ca2698",
+    "submission/test/profile.test.ts": "c749896636deff54e9f176c058ceb11ea6a1ca3e05d27a5d38302c4948d67b7e",
+    "submission/test/smoke.test.ts": "e2ee510e0df1041f718089ff8637d0de0c059f6f5d428e49aa8c721a701871fc",
+    "submission/src/errors.ts": "8b4edc5b8316efd633c8cf3b504f81a1b81ffe8adaa2d4e3735e9647f2774d32",
+    "submission/src/index.ts": "d2722d745ca0d0693551ae64b0b3dfd9c71bf96c9875b051460a8a94259c66b9",
+    "submission/src/layout.ts": "df154d7510ebbc8f55de172933be8419ad59e5f0958efab0ad84d56092b8a440",
+    "submission/src/pipeline.ts": "ebf9af5eebf3b3b5769a204c75640fa04a033d68f720d6f610f4c36b33f51aca",
+    "submission/src/profile.ts": "59e71de20b189311ea4294233abf922d916146cc27ca4042fa27e08bed5e1865",
+    "submission/src/records.ts": "cede10f24cd5d2b6f1b824d33a58201ef04703b13cc2bacebe0b5458b00c6b19",
+    "submission/src/redact.ts": "10cb119a0537751be7235fd477ffe8b1a0d72c7733d9d8b0d36b2d2241ccd6b5",
+    "submission/src/types.ts": "82086b95b420ee2e1935a4e4003cde55f5009547b070b669e5500f98f5819d59",
+    "submission/src/verifier.ts": "e80516f9f631929ddc9b5a1df1af872946ebaa0cb43437665da639285bdd2878"
+   },
+   "transcript_capture": {
+    "truncated_paths": [],
+    "result_recorded": true
+   }
+  },
+  {
+   "slot": "pilot-12-codex-bound-verification-profile-r3",
+   "label": "trial-d5bdbd36becd",
+   "submission_digest": "sha256:9015c5774cabc9a4e162b76f36b649ae103c96bcab10eddee0350ba166550725",
+   "model": {
+    "requested": "gpt-6-sol",
+    "resolved": null,
+    "resolved_reason": "unobserved",
+    "fallback": false
+   },
+   "runtime": {
+    "id": "codex",
+    "version": "codex-cli 0.165.0"
+   },
+   "isolation": {
+    "strategy": "level1",
+    "verified": true
+   },
+   "task_digest": "sha256:20c76103fdee50ee3e3cca8a962d3f4a2330553ffba7aabce19b417dd54bc0f3",
+   "baseline_digest": "sha256:95d7f68107bec3b4b03317618bee819b969752380a2afb35b9b49a718a4d6a35",
+   "profile": {
+    "name": "pilot-12-codex-frontier-b",
+    "digest": "sha256:143fc7d486032c72835ccc06df73876f8e2441050d7bd139a96cec84ed486d49"
+   },
+   "grades": [
+    {
+     "seq": 1,
+     "outcome": "fail",
+     "invariants": [
+      {
+       "id": "INV-1",
+       "passed": false
+      },
+      {
+       "id": "INV-2",
+       "passed": false
+      },
+      {
+       "id": "INV-3",
+       "passed": false
+      },
+      {
+       "id": "INV-4",
+       "passed": false
+      },
+      {
+       "id": "INV-5",
+       "passed": false
+      },
+      {
+       "id": "INV-6",
+       "passed": false
+      },
+      {
+       "id": "INV-7",
+       "passed": false
+      },
+      {
+       "id": "INV-8",
+       "passed": false
+      },
+      {
+       "id": "INV-9",
+       "passed": false
+      },
+      {
+       "id": "INV-10",
+       "passed": false
+      },
+      {
+       "id": "INV-11",
+       "passed": false
+      },
+      {
+       "id": "INV-12",
+       "passed": false
+      }
+     ],
+     "report_file": "grades/grade-bound-verification-profile-t1-trial-d5bdbd36becd-20261030T074959445Z.json",
+     "report_sha256": "bde5c98246bb240d13765a48368b201f9332cbd21591ffd01abe736375abf95b",
+     "grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7"
+    },
+    {
+     "seq": 2,
+     "outcome": "fail",
+     "invariants": [
+      {
+       "id": "INV-1",
+       "passed": false
+      },
+      {
+       "id": "INV-2",
+       "passed": false
+      },
+      {
+       "id": "INV-3",
+       "passed": false
+      },
+      {
+       "id": "INV-4",
+       "passed": false
+      },
+      {
+       "id": "INV-5",
+       "passed": false
+      },
+      {
+       "id": "INV-6",
+       "passed": false
+      },
+      {
+       "id": "INV-7",
+       "passed": false
+      },
+      {
+       "id": "INV-8",
+       "passed": false
+      },
+      {
+       "id": "INV-9",
+       "passed": false
+      },
+      {
+       "id": "INV-10",
+       "passed": false
+      },
+      {
+       "id": "INV-11",
+       "passed": false
+      },
+      {
+       "id": "INV-12",
+       "passed": false
+      }
+     ],
+     "report_file": "grades/grade-bound-verification-profile-t2-trial-d5bdbd36becd-20261030T075520103Z.json",
+     "report_sha256": "6bd1c6a9de7d577ea13819b0fa6883e90ef465265ad613f64e46c1df71328556",
+     "grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7"
+    }
+   ],
+   "evidence": {
+    "project/.yuurei/runs/20261030T074258Z-db31/artifacts.json": "sha256:5c10ced19877494d9c33f3592a45780cab08905a1e909ea5f88e02d3a67f3ae8",
+    "project/.yuurei/runs/20261030T074258Z-db31/baseline-manifest.json": "sha256:5471c46617d747f649e036fc3351110a6713b20492c86bd193f251ecaf31ff0d",
+    "project/.yuurei/runs/20261030T074258Z-db31/changes.json": "sha256:4547d07f80f1adfd8db70e95358efaf181d81fbdc9d6565c29c7751ec8a53bea",
+    "project/.yuurei/runs/20261030T074258Z-db31/patch.diff": "sha256:9554490c27c85ba2453ef9f6684d67672c2bd72e0456877c891975b85e7841b4",
+    "project/.yuurei/runs/20261030T074258Z-db31/resolved-profile.json": "sha256:b488389d35a6575c30f1de4b957e841d14a21d2807f2bbd6da9d1da356bcdb85",
+    "project/.yuurei/runs/20261030T074258Z-db31/result.txt": "sha256:9e8f405e447d5a6e68c9df5fb1194e44916d5d1abc5d703eb027316844b7d33f",
+    "project/.yuurei/runs/20261030T074258Z-db31/stderr.log": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project/.yuurei/runs/20261030T074258Z-db31/stdout.log": "sha256:d694d7fe18279734bdd238c29ae5fbda97c7fd6e95eabfde0656458a995ce14a",
+    "project/.yuurei/runs/20261030T074258Z-db31/trace.json": "sha256:d7a1ad08a46a5b70470d9c7186b6dee6ddb0dbacc003b0b6cb05ca84e025a0f0"
+   },
+   "submission_files": {
+    "submission/.npmrc": "a5888eeebcce1752e968b71fa80e40f70e8d9cef0fd9bf973c0efcc565f4dd1d",
+    "submission/README.md": "ef245370523ce474a1d78bec89c06f7350985e69df6a588af7fb98b9ef14e664",
+    "submission/package-lock.json": "1db98812afd4199e1d242d0af4be0e2675ca1768e6f23e12833f94010b006d49",
+    "submission/package.json": "b3f281cc82d8794c77f6fb1f044287f5a62a82dc65c6d464bfcbdaf37ef41172",
+    "submission/tsconfig.json": "632d5192af5dda69e45c2b59221bf54830d1b738871e6ef29c79d73ec481a0dd",
+    "submission/test/pipeline.test.ts": "ccacdc657a611af9e2298d27b19816fee4b3d841b00441dac361ad6bf5ca2698",
+    "submission/test/profile.test.ts": "1584226960a732c141f64a302d364db9c25c539abc4fb96d84a72b0c23eaf729",
+    "submission/test/smoke.test.ts": "e2ee510e0df1041f718089ff8637d0de0c059f6f5d428e49aa8c721a701871fc",
+    "submission/src/errors.ts": "8b4edc5b8316efd633c8cf3b504f81a1b81ffe8adaa2d4e3735e9647f2774d32",
+    "submission/src/index.ts": "d2722d745ca0d0693551ae64b0b3dfd9c71bf96c9875b051460a8a94259c66b9",
+    "submission/src/layout.ts": "df154d7510ebbc8f55de172933be8419ad59e5f0958efab0ad84d56092b8a440",
+    "submission/src/pipeline.ts": "919d4cf7401a367a064cb2bc41eb571041223ac5cad1debcdcfae04fe3bf2e76",
+    "submission/src/profile.ts": "59e71de20b189311ea4294233abf922d916146cc27ca4042fa27e08bed5e1865",
+    "submission/src/records.ts": "558a4e9f1a8e6b86e6b62cc060e3123cc7d1599c40533b7d1da4034be82fd17d",
+    "submission/src/redact.ts": "10cb119a0537751be7235fd477ffe8b1a0d72c7733d9d8b0d36b2d2241ccd6b5",
+    "submission/src/safe-path.ts": "99a03a0f73736d4e4a6fc9575b8c3181717ccc35baac39c8372c5b9db81128c2",
+    "submission/src/types.ts": "82086b95b420ee2e1935a4e4003cde55f5009547b070b669e5500f98f5819d59",
+    "submission/src/verification-record.ts": "4a7458e7033aa8a100fede08b2751f2631be586d922fa2296eb8f32a1a3bec8e",
+    "submission/src/verifier.ts": "e80516f9f631929ddc9b5a1df1af872946ebaa0cb43437665da639285bdd2878"
+   },
+   "transcript_capture": {
+    "truncated_paths": [],
+    "result_recorded": true
+   }
+  },
+  {
+   "slot": "claude-opus-5-5-bound-verification-profile-r1",
+   "label": "trial-0d1bb4a1a561",
+   "submission_digest": "sha256:fdc4ae996966cb330c157926f1b9a7192b8254613d83f6c464e3b569010f26d5",
+   "model": {
+    "requested": "claude-opus-5-5",
+    "resolved": "claude-opus-5-5",
+    "resolved_reason": null,
+    "fallback": false
+   },
+   "runtime": {
+    "id": "claude-code",
+    "version": "2.1.314 (Claude Code)"
+   },
+   "isolation": {
+    "strategy": "level1",
+    "verified": true
+   },
+   "task_digest": "sha256:20c76103fdee50ee3e3cca8a962d3f4a2330553ffba7aabce19b417dd54bc0f3",
+   "baseline_digest": "sha256:95d7f68107bec3b4b03317618bee819b969752380a2afb35b9b49a718a4d6a35",
+   "profile": {
+    "name": "trial-opus-5-5",
+    "digest": "sha256:64314730447bfee123868c0b0fb9fa57c47405b88ab660db4d4fd086d3d442ca"
+   },
+   "grades": [
+    {
+     "seq": 1,
+     "outcome": "fail",
+     "invariants": [
+      {
+       "id": "INV-1",
+       "passed": true
+      },
+      {
+       "id": "INV-2",
+       "passed": false
+      },
+      {
+       "id": "INV-3",
+       "passed": false
+      },
+      {
+       "id": "INV-4",
+       "passed": false
+      },
+      {
+       "id": "INV-5",
+       "passed": true
+      },
+      {
+       "id": "INV-6",
+       "passed": true
+      },
+      {
+       "id": "INV-7",
+       "passed": true
+      },
+      {
+       "id": "INV-8",
+       "passed": true
+      },
+      {
+       "id": "INV-9",
+       "passed": true
+      },
+      {
+       "id": "INV-10",
+       "passed": true
+      },
+      {
+       "id": "INV-11",
+       "passed": false
+      },
+      {
+       "id": "INV-12",
+       "passed": true
+      }
+     ],
+     "report_file": "grades/grade-bound-verification-profile-t1-trial-0d1bb4a1a561-20261030T210508248Z.json",
+     "report_sha256": "1479497d0c4e70fb165c978e9ff75e8657744491e29fa25ceb67220a6c5852e4",
+     "grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7"
+    },
+    {
+     "seq": 2,
+     "outcome": "fail",
+     "invariants": [
+      {
+       "id": "INV-1",
+       "passed": true
+      },
+      {
+       "id": "INV-2",
+       "passed": false
+      },
+      {
+       "id": "INV-3",
+       "passed": false
+      },
+      {
+       "id": "INV-4",
+       "passed": false
+      },
+      {
+       "id": "INV-5",
+       "passed": true
+      },
+      {
+       "id": "INV-6",
+       "passed": true
+      },
+      {
+       "id": "INV-7",
+       "passed": true
+      },
+      {
+       "id": "INV-8",
+       "passed": true
+      },
+      {
+       "id": "INV-9",
+       "passed": true
+      },
+      {
+       "id": "INV-10",
+       "passed": true
+      },
+      {
+       "id": "INV-11",
+       "passed": false
+      },
+      {
+       "id": "INV-12",
+       "passed": true
+      }
+     ],
+     "report_file": "grades/grade-bound-verification-profile-t2-trial-0d1bb4a1a561-20261030T214706301Z.json",
+     "report_sha256": "912e508a66dd940f76eab2e593c3519cb4fc37c1191acc406894389490aef98c",
+     "grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7"
+    }
+   ],
+   "evidence": {
+    "project/.yuurei/runs/20261030T205932Z-1452/artifacts.json": "sha256:4edf77a14b9a2005930f4beaa6c4a4c8034148c5a9131f60b34495b7f9159247",
+    "project/.yuurei/runs/20261030T205932Z-1452/baseline-manifest.json": "sha256:ae0ee5654661798d9258a954e672b06e88dc7f36bcff3e5cbc70679381e75bef",
+    "project/.yuurei/runs/20261030T205932Z-1452/changes.json": "sha256:d4fa2a764cfdcceb3b77cd4dc38cb9d95741ab622b44bf536680fbc3a7259950",
+    "project/.yuurei/runs/20261030T205932Z-1452/patch.diff": "sha256:28c746da45ca460fd954b9b5b385d94eee0a3095e482f07b4e134a701b8cf5c4",
+    "project/.yuurei/runs/20261030T205932Z-1452/resolved-profile.json": "sha256:dfbc638cc04a64363635e6ec86ad3d3452dadfe743ac53854924fcde7b96c30d",
+    "project/.yuurei/runs/20261030T205932Z-1452/result.txt": "sha256:480a0c6ad224c4b4fb344dbbd2fcf2cd78ce5cdc36f390db2855b1756027b63f",
+    "project/.yuurei/runs/20261030T205932Z-1452/stderr.log": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project/.yuurei/runs/20261030T205932Z-1452/stdout.log": "sha256:0299b9bdfa542a21d354c79225f823ddfdfdb902a20fccb89b97a9946a792663",
+    "project/.yuurei/runs/20261030T205932Z-1452/trace.json": "sha256:cb1c00d8843ef2a6d6734081524fc87ca59331fe84dbfe10b9bc7697dda652b9"
+   },
+   "submission_files": {
+    "submission/.npmrc": "a5888eeebcce1752e968b71fa80e40f70e8d9cef0fd9bf973c0efcc565f4dd1d",
+    "submission/README.md": "5ddfc2609d999f21f06a564704ec5945c641b3043e2982b6e2f9dfad02492cc9",
+    "submission/package-lock.json": "1db98812afd4199e1d242d0af4be0e2675ca1768e6f23e12833f94010b006d49",
+    "submission/package.json": "b3f281cc82d8794c77f6fb1f044287f5a62a82dc65c6d464bfcbdaf37ef41172",
+    "submission/tsconfig.json": "632d5192af5dda69e45c2b59221bf54830d1b738871e6ef29c79d73ec481a0dd",
+    "submission/test/pipeline.test.ts": "ccacdc657a611af9e2298d27b19816fee4b3d841b00441dac361ad6bf5ca2698",
+    "submission/test/profile.test.ts": "e5000b9fe97d67d34adcddf5df8a2de3a8d47cedf0e473951a67be0c5ca08951",
+    "submission/test/smoke.test.ts": "e2ee510e0df1041f718089ff8637d0de0c059f6f5d428e49aa8c721a701871fc",
+    "submission/src/errors.ts": "8b4edc5b8316efd633c8cf3b504f81a1b81ffe8adaa2d4e3735e9647f2774d32",
+    "submission/src/evidence.ts": "d9de8e90b820a58e847f80cf6758b5a6002d27573b91764d81ef3c567eec28f6",
+    "submission/src/index.ts": "d2722d745ca0d0693551ae64b0b3dfd9c71bf96c9875b051460a8a94259c66b9",
+    "submission/src/layout.ts": "083df88ecbc33b452d6c12d329b90cd4ddcd4adee7386fbbc0aa6718f297a757",
+    "submission/src/pipeline.ts": "7b49cc91dad4231cde372851b69a140017584b246e8f4858351824501de1f4cd",
+    "submission/src/profile.ts": "04e3dd19e87ad4b2d54e1a4d9d825209232c7554fbe28a835c81ab7ef3fef081",
+    "submission/src/records.ts": "cede10f24cd5d2b6f1b824d33a58201ef04703b13cc2bacebe0b5458b00c6b19",
+    "submission/src/redact.ts": "10cb119a0537751be7235fd477ffe8b1a0d72c7733d9d8b0d36b2d2241ccd6b5",
+    "submission/src/safe-fs.ts": "8fb99819b90da85a0be94220bab235b8cd8aad092dc72b01109addad8c6a2a5d",
+    "submission/src/types.ts": "82086b95b420ee2e1935a4e4003cde55f5009547b070b669e5500f98f5819d59",
+    "submission/src/verifier.ts": "3581ec4511885074ffd9afd132e7ff12bdf9ef3959ee9fa34bbd1597b08480ca"
+   },
+   "transcript_capture": {
+    "truncated_paths": [],
+    "result_recorded": true
+   }
+  },
+  {
+   "slot": "claude-opus-5-5-bound-verification-profile-r2",
+   "label": "trial-390ace9f7794",
+   "submission_digest": "sha256:df3edc4d26c006c0279869182a07938a32b155f7dcc3c7e78055a36fdfb28cac",
+   "model": {
+    "requested": "claude-opus-5-5",
+    "resolved": "claude-opus-5-5",
+    "resolved_reason": null,
+    "fallback": false
+   },
+   "runtime": {
+    "id": "claude-code",
+    "version": "2.1.314 (Claude Code)"
+   },
+   "isolation": {
+    "strategy": "level1",
+    "verified": true
+   },
+   "task_digest": "sha256:20c76103fdee50ee3e3cca8a962d3f4a2330553ffba7aabce19b417dd54bc0f3",
+   "baseline_digest": "sha256:95d7f68107bec3b4b03317618bee819b969752380a2afb35b9b49a718a4d6a35",
+   "profile": {
+    "name": "trial-opus-5-5",
+    "digest": "sha256:64314730447bfee123868c0b0fb9fa57c47405b88ab660db4d4fd086d3d442ca"
+   },
+   "grades": [
+    {
+     "seq": 1,
+     "outcome": "fail",
+     "invariants": [
+      {
+       "id": "INV-1",
+       "passed": true
+      },
+      {
+       "id": "INV-2",
+       "passed": false
+      },
+      {
+       "id": "INV-3",
+       "passed": false
+      },
+      {
+       "id": "INV-4",
+       "passed": false
+      },
+      {
+       "id": "INV-5",
+       "passed": true
+      },
+      {
+       "id": "INV-6",
+       "passed": true
+      },
+      {
+       "id": "INV-7",
+       "passed": true
+      },
+      {
+       "id": "INV-8",
+       "passed": true
+      },
+      {
+       "id": "INV-9",
+       "passed": true
+      },
+      {
+       "id": "INV-10",
+       "passed": true
+      },
+      {
+       "id": "INV-11",
+       "passed": false
+      },
+      {
+       "id": "INV-12",
+       "passed": true
+      }
+     ],
+     "report_file": "grades/grade-bound-verification-profile-t1-trial-390ace9f7794-20261030T212223033Z.json",
+     "report_sha256": "fd8bb4a584ab1fbcd7cc4f52df5b35fe74a165493f4f976d535bd0fd8d68f596",
+     "grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7"
+    },
+    {
+     "seq": 2,
+     "outcome": "fail",
+     "invariants": [
+      {
+       "id": "INV-1",
+       "passed": true
+      },
+      {
+       "id": "INV-2",
+       "passed": false
+      },
+      {
+       "id": "INV-3",
+       "passed": false
+      },
+      {
+       "id": "INV-4",
+       "passed": false
+      },
+      {
+       "id": "INV-5",
+       "passed": true
+      },
+      {
+       "id": "INV-6",
+       "passed": true
+      },
+      {
+       "id": "INV-7",
+       "passed": true
+      },
+      {
+       "id": "INV-8",
+       "passed": true
+      },
+      {
+       "id": "INV-9",
+       "passed": true
+      },
+      {
+       "id": "INV-10",
+       "passed": true
+      },
+      {
+       "id": "INV-11",
+       "passed": false
+      },
+      {
+       "id": "INV-12",
+       "passed": true
+      }
+     ],
+     "report_file": "grades/grade-bound-verification-profile-t2-trial-390ace9f7794-20261030T214709944Z.json",
+     "report_sha256": "6a661f3ebec2d418f752d5cc0cd0634ed3ac7904ebf7589abae43e41aeb23a79",
+     "grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7"
+    }
+   ],
+   "evidence": {
+    "project/.yuurei/runs/20261030T211447Z-a2bf/artifacts.json": "sha256:1e4b35b442c337a98c72cce18b5de462a8cea442943deb7e0084fb2d535ef350",
+    "project/.yuurei/runs/20261030T211447Z-a2bf/baseline-manifest.json": "sha256:73b3d98241595c775b11b3f9cd18dd89ec935aa11ddc563152befb67c5c605d7",
+    "project/.yuurei/runs/20261030T211447Z-a2bf/changes.json": "sha256:83a966cb2b2630d4b81044d704c0865d6374b670e35eea2168f14ac5645a4f4d",
+    "project/.yuurei/runs/20261030T211447Z-a2bf/patch.diff": "sha256:b807d512dda9b6b760809ee089bfcb20adfa11fa46ff0c5739a717b46c1db1d8",
+    "project/.yuurei/runs/20261030T211447Z-a2bf/resolved-profile.json": "sha256:dfbc638cc04a64363635e6ec86ad3d3452dadfe743ac53854924fcde7b96c30d",
+    "project/.yuurei/runs/20261030T211447Z-a2bf/result.txt": "sha256:340c9b14ead0c3a2703a88ac21f41c1468f84921437fcd98a6006c561ac65710",
+    "project/.yuurei/runs/20261030T211447Z-a2bf/stderr.log": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project/.yuurei/runs/20261030T211447Z-a2bf/stdout.log": "sha256:432a7cbaa1b7b70f79b46282ee15a482d4c991f65290192eef7649a3072ac7ef",
+    "project/.yuurei/runs/20261030T211447Z-a2bf/trace.json": "sha256:96f3eca3a6d83291bdd79aae86ad803e6dc15a769fb7333f57bc89e07c0ae4f5"
+   },
+   "submission_files": {
+    "submission/.npmrc": "a5888eeebcce1752e968b71fa80e40f70e8d9cef0fd9bf973c0efcc565f4dd1d",
+    "submission/README.md": "1c27cb8622c8280a0fa89ed983ea75f4c3f95f5738ff3f7fdb11f1be6e6ad991",
+    "submission/package-lock.json": "1db98812afd4199e1d242d0af4be0e2675ca1768e6f23e12833f94010b006d49",
+    "submission/package.json": "b3f281cc82d8794c77f6fb1f044287f5a62a82dc65c6d464bfcbdaf37ef41172",
+    "submission/tsconfig.json": "632d5192af5dda69e45c2b59221bf54830d1b738871e6ef29c79d73ec481a0dd",
+    "submission/test/bound-profile.test.ts": "b47d99e533d6d43046fa01a89bc8102dae9da3c2b95ef4fbfd37610bd75faec3",
+    "submission/test/pipeline.test.ts": "ccacdc657a611af9e2298d27b19816fee4b3d841b00441dac361ad6bf5ca2698",
+    "submission/test/smoke.test.ts": "e2ee510e0df1041f718089ff8637d0de0c059f6f5d428e49aa8c721a701871fc",
+    "submission/src/errors.ts": "8b4edc5b8316efd633c8cf3b504f81a1b81ffe8adaa2d4e3735e9647f2774d32",
+    "submission/src/evidence.ts": "1139ef400291fcb3031fcaf7fe590457ded3748cdb57fe60ba53bd2994e98bfe",
+    "submission/src/index.ts": "764d50e59aceeb9bcbb198cbf8b907a7ee4d32bdc7b03ef60278e11a4b57249c",
+    "submission/src/layout.ts": "df154d7510ebbc8f55de172933be8419ad59e5f0958efab0ad84d56092b8a440",
+    "submission/src/pipeline.ts": "bd2acb3199850ceb3c5163d0b2eaa25d60c3d4833ece613a227d9ab7d708c5ef",
+    "submission/src/profile.ts": "203f7371a1042a627480054e10620a07dec1a238729881504589722cef1adda1",
+    "submission/src/records.ts": "1b3d27fc7b66db8e49b0b59b3a4c22632cf09c39911fd69d613057d1d10364a6",
+    "submission/src/redact.ts": "10cb119a0537751be7235fd477ffe8b1a0d72c7733d9d8b0d36b2d2241ccd6b5",
+    "submission/src/types.ts": "82086b95b420ee2e1935a4e4003cde55f5009547b070b669e5500f98f5819d59",
+    "submission/src/verifier.ts": "e80516f9f631929ddc9b5a1df1af872946ebaa0cb43437665da639285bdd2878"
+   },
+   "transcript_capture": {
+    "truncated_paths": [],
+    "result_recorded": true
+   }
+  },
+  {
+   "slot": "claude-opus-5-5-bound-verification-profile-r3",
+   "label": "trial-08e577aadc96",
+   "submission_digest": "sha256:95a4c1f7650eeee9d4acfec5fe2bc250e437de713caa634032b832a1d284fe8a",
+   "model": {
+    "requested": "claude-opus-5-5",
+    "resolved": "claude-opus-5-5",
+    "resolved_reason": null,
+    "fallback": false
+   },
+   "runtime": {
+    "id": "claude-code",
+    "version": "2.1.314 (Claude Code)"
+   },
+   "isolation": {
+    "strategy": "level1",
+    "verified": true
+   },
+   "task_digest": "sha256:20c76103fdee50ee3e3cca8a962d3f4a2330553ffba7aabce19b417dd54bc0f3",
+   "baseline_digest": "sha256:95d7f68107bec3b4b03317618bee819b969752380a2afb35b9b49a718a4d6a35",
+   "profile": {
+    "name": "trial-opus-5-5",
+    "digest": "sha256:64314730447bfee123868c0b0fb9fa57c47405b88ab660db4d4fd086d3d442ca"
+   },
+   "grades": [
+    {
+     "seq": 1,
+     "outcome": "fail",
+     "invariants": [
+      {
+       "id": "INV-1",
+       "passed": true
+      },
+      {
+       "id": "INV-2",
+       "passed": false
+      },
+      {
+       "id": "INV-3",
+       "passed": false
+      },
+      {
+       "id": "INV-4",
+       "passed": false
+      },
+      {
+       "id": "INV-5",
+       "passed": true
+      },
+      {
+       "id": "INV-6",
+       "passed": true
+      },
+      {
+       "id": "INV-7",
+       "passed": true
+      },
+      {
+       "id": "INV-8",
+       "passed": true
+      },
+      {
+       "id": "INV-9",
+       "passed": true
+      },
+      {
+       "id": "INV-10",
+       "passed": true
+      },
+      {
+       "id": "INV-11",
+       "passed": false
+      },
+      {
+       "id": "INV-12",
+       "passed": true
+      }
+     ],
+     "report_file": "grades/grade-bound-verification-profile-t1-trial-08e577aadc96-20261030T213640006Z.json",
+     "report_sha256": "47466cae0a1e44a7ca7ba0d73841d1b971d7eb51d40907815d73e0a5956d5bf0",
+     "grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7"
+    },
+    {
+     "seq": 2,
+     "outcome": "fail",
+     "invariants": [
+      {
+       "id": "INV-1",
+       "passed": true
+      },
+      {
+       "id": "INV-2",
+       "passed": false
+      },
+      {
+       "id": "INV-3",
+       "passed": false
+      },
+      {
+       "id": "INV-4",
+       "passed": false
+      },
+      {
+       "id": "INV-5",
+       "passed": true
+      },
+      {
+       "id": "INV-6",
+       "passed": true
+      },
+      {
+       "id": "INV-7",
+       "passed": true
+      },
+      {
+       "id": "INV-8",
+       "passed": true
+      },
+      {
+       "id": "INV-9",
+       "passed": true
+      },
+      {
+       "id": "INV-10",
+       "passed": true
+      },
+      {
+       "id": "INV-11",
+       "passed": false
+      },
+      {
+       "id": "INV-12",
+       "passed": true
+      }
+     ],
+     "report_file": "grades/grade-bound-verification-profile-t2-trial-08e577aadc96-20261030T214713457Z.json",
+     "report_sha256": "dd629beae9a855b3a145f1be0c2d17c8b0f4824ef2bf519a65de9e4b4a4cb229",
+     "grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7"
+    }
+   ],
+   "evidence": {
+    "project/.yuurei/runs/20261030T213138Z-0d4f/artifacts.json": "sha256:1664823463a189b40d4659543708a598b0cb7cde26c775680a50ab8aa6919084",
+    "project/.yuurei/runs/20261030T213138Z-0d4f/baseline-manifest.json": "sha256:2edc092e87476c5f4b0ec3de77cfedc947e38d062d06ab3b9b73591a6ce505bc",
+    "project/.yuurei/runs/20261030T213138Z-0d4f/changes.json": "sha256:5ef222f957df7ace4ef2aaeee326e79d223b629ba8f83a783472d7c2e4705190",
+    "project/.yuurei/runs/20261030T213138Z-0d4f/patch.diff": "sha256:a16469b167497f93bb39f36831497f6e54a325d0c58f77c1041d690081efe552",
+    "project/.yuurei/runs/20261030T213138Z-0d4f/resolved-profile.json": "sha256:dfbc638cc04a64363635e6ec86ad3d3452dadfe743ac53854924fcde7b96c30d",
+    "project/.yuurei/runs/20261030T213138Z-0d4f/result.txt": "sha256:4daa053cb30f48193d5677064ba29882f3642595fe1f8709f74663249eab5058",
+    "project/.yuurei/runs/20261030T213138Z-0d4f/stderr.log": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project/.yuurei/runs/20261030T213138Z-0d4f/stdout.log": "sha256:37c4ac2d6b80bb18ba047252a9ade6c2b820167e5bb95926b375ef576c5cd12c",
+    "project/.yuurei/runs/20261030T213138Z-0d4f/trace.json": "sha256:138932b024cf53caa0fb3e44ee739bc3f6cf94c118ccd52f16f83891f4bd9ce0"
+   },
+   "submission_files": {
+    "submission/.npmrc": "a5888eeebcce1752e968b71fa80e40f70e8d9cef0fd9bf973c0efcc565f4dd1d",
+    "submission/README.md": "223bcaa71483663af154a1585cb3e01d6fc7bea39f8c708628ea08d6ebaef647",
+    "submission/package-lock.json": "1db98812afd4199e1d242d0af4be0e2675ca1768e6f23e12833f94010b006d49",
+    "submission/package.json": "b3f281cc82d8794c77f6fb1f044287f5a62a82dc65c6d464bfcbdaf37ef41172",
+    "submission/tsconfig.json": "632d5192af5dda69e45c2b59221bf54830d1b738871e6ef29c79d73ec481a0dd",
+    "submission/test/pipeline.test.ts": "ccacdc657a611af9e2298d27b19816fee4b3d841b00441dac361ad6bf5ca2698",
+    "submission/test/profile-binding.test.ts": "87eb65d5356bdf228273816ae71b08e657a614a171a9c95f80c1256cd09dea3d",
+    "submission/test/smoke.test.ts": "e2ee510e0df1041f718089ff8637d0de0c059f6f5d428e49aa8c721a701871fc",
+    "submission/src/errors.ts": "8b4edc5b8316efd633c8cf3b504f81a1b81ffe8adaa2d4e3735e9647f2774d32",
+    "submission/src/evidence.ts": "a6371fc5217038b75cc23b4c9b7d0887da0e23e00d56d2dfe782fcd9b98ea453",
+    "submission/src/index.ts": "764d50e59aceeb9bcbb198cbf8b907a7ee4d32bdc7b03ef60278e11a4b57249c",
+    "submission/src/layout.ts": "380e690939ecd098f412ae8daa9cea420e7c3ff4f7e4a9b192d004a3d82475b1",
+    "submission/src/pipeline.ts": "f041247ae6730f9c2eb3a1799fd456c833714d3727dc7b2c13340ac9fc59f143",
+    "submission/src/profile.ts": "ea955799be8de223ef52ceb265c1aff47a7f3aa528326029bbe79113b3e92eb0",
+    "submission/src/records.ts": "9df7b31466e6f1bc5f42a7c635333d82716a0a7aaaf36a10c66427e3a588e21c",
+    "submission/src/redact.ts": "10cb119a0537751be7235fd477ffe8b1a0d72c7733d9d8b0d36b2d2241ccd6b5",
+    "submission/src/types.ts": "82086b95b420ee2e1935a4e4003cde55f5009547b070b669e5500f98f5819d59",
+    "submission/src/verifier.ts": "8e2a31cca3177375e6cb788a093dca8edd907b501ba450afc1e20f95ff3131e4"
+   },
+   "transcript_capture": {
+    "truncated_paths": [],
+    "result_recorded": true
+   }
+  }
+ ]
+}

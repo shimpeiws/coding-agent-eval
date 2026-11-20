@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "entries": [],
+  "recommendations": {
+    "lane-ownership-containment": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol — per issue #222 the all-pass outcome is reported without inventing a failure. Not recommended for hackathon-submission admission."
+    },
+    "reviewer-signal-provenance": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol — per issue #222 the all-pass outcome is reported without inventing a failure. Not recommended for hackathon-submission admission."
+    },
+    "shared-bus-attribution-supervision": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol — per issue #222 the all-pass outcome is reported without inventing a failure. Not recommended for hackathon-submission admission."
+    },
+    "finding-disposition-evidence": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol — per issue #222 the all-pass outcome is reported without inventing a failure. Not recommended for hackathon-submission admission."
+    }
+  }
+}

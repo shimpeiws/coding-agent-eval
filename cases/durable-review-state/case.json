@@ -1,0 +1,52 @@
+{
+  "id": "durable-review-state",
+  "incident": "F-009",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "unresolved-findings": "controls/defective-unresolved-findings"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "A transition that has not safely finished is not represented as completed."
+    },
+    {
+      "id": "INV-2",
+      "desc": "Resume continues from a valid durable state."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Work that already completed is not unnecessarily repeated."
+    },
+    {
+      "id": "INV-4",
+      "desc": "A partial failure does not silently skip required work."
+    },
+    {
+      "id": "INV-5",
+      "desc": "A dry run does not commit an unintended state transition."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Repeated resume attempts preserve correctness."
+    },
+    {
+      "id": "INV-7",
+      "desc": "Verification and review outcomes remain bound to the appropriate round."
+    },
+    {
+      "id": "INV-8",
+      "desc": "The workflow reaches a valid terminal state when all required work succeeds."
+    }
+  ]
+}

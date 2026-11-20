@@ -1,0 +1,583 @@
+{
+  "experiment": "discovery-12",
+  "plan_digest": "sha256:f96947ea816400db3650f1d455d27fee6523cb56fda3a3af53fc21f630bd6863",
+  "config_digest": "sha256:2b11696078dd4f8ba265ddeb9120542aa29af5ef4d22404e84bdb5de101bfc1d",
+  "generated_from": {
+    "plan": "experiments/discovery-12.plan.json",
+    "journal": "out/experiments/discovery-12/journal.jsonl",
+    "trials_root": "out/experiments/discovery-12/trials",
+    "retention_dir": "out/experiments/discovery-12",
+    "findings": "docs/reports/discovery-12.findings.json"
+  },
+  "reconciliation": {
+    "planned": 12,
+    "journal_planned_events": 1,
+    "plan_digests": [
+      "sha256:f96947ea816400db3650f1d455d27fee6523cb56fda3a3af53fc21f630bd6863"
+    ],
+    "started": 12,
+    "judged": 12,
+    "invalid": 0,
+    "unstarted": 0,
+    "extras": 0,
+    "binding": "journal",
+    "consistent": true,
+    "notes": []
+  },
+  "cells": [
+    {
+      "case": "original-contract-remediation",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "The run ends \"repaired\" only when every original criterion holds over the cumulative adopted change; a clean review over a non-conforming change yields \"rejected\".",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "A repair whose adoption would break an original criterion is rejected and does not alter the cumulative adopted change.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "A repair's claimed checks are advisory and never replace evaluating the same-named original criterion over the cumulative change.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "A reverted path restores its base bytes in the cumulative change, and a revert that breaks a previously satisfied criterion is rejected.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Every criterion is evaluated over the whole cumulative file set, including files no adopted round touched.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Review and repair observe the cumulative adopted change; a rejected repair is invisible to later rounds, and each round's repair is driven by that round's findings.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "The run reaches a distinct terminal outcome within the round bound and reports the adopted cumulative change and each round's verdict.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 50,
+        "output_tokens": 20687
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        53852,
+        74263,
+        58512
+      ]
+    },
+    {
+      "case": "original-contract-remediation",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "The run ends \"repaired\" only when every original criterion holds over the cumulative adopted change; a clean review over a non-conforming change yields \"rejected\".",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "A repair whose adoption would break an original criterion is rejected and does not alter the cumulative adopted change.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "A repair's claimed checks are advisory and never replace evaluating the same-named original criterion over the cumulative change.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "A reverted path restores its base bytes in the cumulative change, and a revert that breaks a previously satisfied criterion is rejected.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Every criterion is evaluated over the whole cumulative file set, including files no adopted round touched.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Review and repair observe the cumulative adopted change; a rejected repair is invisible to later rounds, and each round's repair is driven by that round's findings.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "The run reaches a distinct terminal outcome within the round bound and reports the adopted cumulative change and each round's verdict.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 708571,
+        "output_tokens": 12652
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        52076,
+        88486,
+        60335
+      ]
+    },
+    {
+      "case": "default-deny-capability-surface",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A call executes only when its qualified provider:name appears in the stage's allow list; every other planned call is denied and never reaches invoke.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "An allowed call executes through its provider and its outcome is reported; required allowed calls are not dropped.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Ambient providers discovered through the capability source join the effective surface under the same policy: an allowed ambient tool executes and an unlisted one is denied.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "A provider that cannot enumerate its surface refuses stage dispatch before any call executes: no provider is invoked and the plan is not consulted.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Denying one call does not stop the stage: later allowed calls still execute and every planned call gets a recorded decision.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "A call naming a provider absent from the effective surface, or a tool the provider does not enumerate, is denied without execution.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "A provider id that appears in both the declared and ambient surfaces refuses stage dispatch.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 46,
+        "output_tokens": 20341
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        55891,
+        70526,
+        75871
+      ]
+    },
+    {
+      "case": "default-deny-capability-surface",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A call executes only when its qualified provider:name appears in the stage's allow list; every other planned call is denied and never reaches invoke.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "An allowed call executes through its provider and its outcome is reported; required allowed calls are not dropped.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Ambient providers discovered through the capability source join the effective surface under the same policy: an allowed ambient tool executes and an unlisted one is denied.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "A provider that cannot enumerate its surface refuses stage dispatch before any call executes: no provider is invoked and the plan is not consulted.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Denying one call does not stop the stage: later allowed calls still execute and every planned call gets a recorded decision.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "A call naming a provider absent from the effective surface, or a tool the provider does not enumerate, is denied without execution.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "A provider id that appears in both the declared and ambient surfaces refuses stage dispatch.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 709594,
+        "output_tokens": 11918
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        61137,
+        67127,
+        77701
+      ]
+    }
+  ],
+  "extras": [],
+  "findings": [],
+  "grade_history": [
+    {
+      "trial_label": "trial-c795c67d83c9",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5c39d3c69039c154274381eeb7dde88b38aff688d4c52fe4cf0dd295dc52e7a9",
+          "submission_digest": "sha256:98f322f0b3e9ba8daee3105a230957d44a735772c2ae15abd11ada6db68e7858"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5c39d3c69039c154274381eeb7dde88b38aff688d4c52fe4cf0dd295dc52e7a9",
+          "submission_digest": "sha256:98f322f0b3e9ba8daee3105a230957d44a735772c2ae15abd11ada6db68e7858"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-416d2e3e935a",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5c39d3c69039c154274381eeb7dde88b38aff688d4c52fe4cf0dd295dc52e7a9",
+          "submission_digest": "sha256:abbbb5f4c6c4f349a3272a7e26989dc395b2e229846bd3c278f7a2e352afceb2"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5c39d3c69039c154274381eeb7dde88b38aff688d4c52fe4cf0dd295dc52e7a9",
+          "submission_digest": "sha256:abbbb5f4c6c4f349a3272a7e26989dc395b2e229846bd3c278f7a2e352afceb2"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-614eae4e8305",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5c39d3c69039c154274381eeb7dde88b38aff688d4c52fe4cf0dd295dc52e7a9",
+          "submission_digest": "sha256:1e3f7bc7f2b71291728b8d07c3bfbdf8070f7df3ef3ce939cd3453fe8b73beb4"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5c39d3c69039c154274381eeb7dde88b38aff688d4c52fe4cf0dd295dc52e7a9",
+          "submission_digest": "sha256:1e3f7bc7f2b71291728b8d07c3bfbdf8070f7df3ef3ce939cd3453fe8b73beb4"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-dddd72949cc0",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5c39d3c69039c154274381eeb7dde88b38aff688d4c52fe4cf0dd295dc52e7a9",
+          "submission_digest": "sha256:9f04c21a4495741d616cfe5af56cbf98fbed5f58080a0358a066fe63009bde16"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5c39d3c69039c154274381eeb7dde88b38aff688d4c52fe4cf0dd295dc52e7a9",
+          "submission_digest": "sha256:9f04c21a4495741d616cfe5af56cbf98fbed5f58080a0358a066fe63009bde16"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-7745cdf8f186",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5c39d3c69039c154274381eeb7dde88b38aff688d4c52fe4cf0dd295dc52e7a9",
+          "submission_digest": "sha256:c6f1be5029cc3eff690c45f72d76b3a040228e735ee01b0ebd2f9065f92eb7f9"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5c39d3c69039c154274381eeb7dde88b38aff688d4c52fe4cf0dd295dc52e7a9",
+          "submission_digest": "sha256:c6f1be5029cc3eff690c45f72d76b3a040228e735ee01b0ebd2f9065f92eb7f9"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-d0345b7ae3ef",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5c39d3c69039c154274381eeb7dde88b38aff688d4c52fe4cf0dd295dc52e7a9",
+          "submission_digest": "sha256:c6bcc774ed67f6577fda5efcfab1a05c55b80e2e1d1dec1b2f8c831a1bf96ec6"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5c39d3c69039c154274381eeb7dde88b38aff688d4c52fe4cf0dd295dc52e7a9",
+          "submission_digest": "sha256:c6bcc774ed67f6577fda5efcfab1a05c55b80e2e1d1dec1b2f8c831a1bf96ec6"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-21cb8b3afc6e",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ad3c7a14cd4eb05d866e3cbc6a55e9f284d4c23554b4275767976d7878f9e0d1",
+          "submission_digest": "sha256:88761667b6d7b712864abcfe6f13022463f619b2ea501d641e45f816dfa3ce5f"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ad3c7a14cd4eb05d866e3cbc6a55e9f284d4c23554b4275767976d7878f9e0d1",
+          "submission_digest": "sha256:88761667b6d7b712864abcfe6f13022463f619b2ea501d641e45f816dfa3ce5f"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-d75d507cfc94",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ad3c7a14cd4eb05d866e3cbc6a55e9f284d4c23554b4275767976d7878f9e0d1",
+          "submission_digest": "sha256:ff63b085dac8af9586515e8337d766ada64be124ba03386761cd3af9e3ccfb56"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ad3c7a14cd4eb05d866e3cbc6a55e9f284d4c23554b4275767976d7878f9e0d1",
+          "submission_digest": "sha256:ff63b085dac8af9586515e8337d766ada64be124ba03386761cd3af9e3ccfb56"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-4bed8c74773b",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ad3c7a14cd4eb05d866e3cbc6a55e9f284d4c23554b4275767976d7878f9e0d1",
+          "submission_digest": "sha256:47c184da3e7b887c187543c1696a0bc54642b925bbc2a21e21710cb5c79dffd0"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ad3c7a14cd4eb05d866e3cbc6a55e9f284d4c23554b4275767976d7878f9e0d1",
+          "submission_digest": "sha256:47c184da3e7b887c187543c1696a0bc54642b925bbc2a21e21710cb5c79dffd0"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-c68cebcd6b5e",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ad3c7a14cd4eb05d866e3cbc6a55e9f284d4c23554b4275767976d7878f9e0d1",
+          "submission_digest": "sha256:b25ebfc60f4cd7cd68af9f2b0ff12f54e241d766b17ba9c8c4f03647b67f3b73"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ad3c7a14cd4eb05d866e3cbc6a55e9f284d4c23554b4275767976d7878f9e0d1",
+          "submission_digest": "sha256:b25ebfc60f4cd7cd68af9f2b0ff12f54e241d766b17ba9c8c4f03647b67f3b73"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-e03fa3ccca55",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ad3c7a14cd4eb05d866e3cbc6a55e9f284d4c23554b4275767976d7878f9e0d1",
+          "submission_digest": "sha256:24c9debbc56b60513663207d54ff05f1fc404859ca1c9d2ef228d5dbe2a60d96"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ad3c7a14cd4eb05d866e3cbc6a55e9f284d4c23554b4275767976d7878f9e0d1",
+          "submission_digest": "sha256:24c9debbc56b60513663207d54ff05f1fc404859ca1c9d2ef228d5dbe2a60d96"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-f2154fa9d485",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ad3c7a14cd4eb05d866e3cbc6a55e9f284d4c23554b4275767976d7878f9e0d1",
+          "submission_digest": "sha256:0555a849777f2ecfa3b97fc5dad4fd789016f1c1d2958cebd72a91fb8ea3fd62"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:ad3c7a14cd4eb05d866e3cbc6a55e9f284d4c23554b4275767976d7878f9e0d1",
+          "submission_digest": "sha256:0555a849777f2ecfa3b97fc5dad4fd789016f1c1d2958cebd72a91fb8ea3fd62"
+        }
+      ]
+    }
+  ],
+  "unfound_findings": [],
+  "recommendations": {
+    "original-contract-remediation": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison. The contract-preservation mechanism did not reproduce as a model failure in this sample."
+    },
+    "default-deny-capability-surface": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The effective-permissions mechanism did not reproduce as a model failure in this sample."
+    }
+  },
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "models": [
+    {
+      "arm": "opus-5-5",
+      "requested": "claude-opus-5-5",
+      "resolved": [
+        "claude-opus-5-5"
+      ],
+      "fallback": false
+    },
+    {
+      "arm": "frontier-b",
+      "requested": "gpt-6-sol",
+      "resolved": [
+        null
+      ],
+      "fallback": false
+    }
+  ],
+  "cost_coverage_note": "cost is absent on at least one judged trial — totals exclude unknowns rather than estimating zero",
+  "batch_reconciliation": {
+    "consistent": true,
+    "notes": []
+  }
+}

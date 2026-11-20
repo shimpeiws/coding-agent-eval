@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "trial_id": "trial-a32b4275bb9a",
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-2",
+        "INV-3",
+        "INV-4",
+        "INV-11"
+      ],
+      "note": "The submission gates publication on bound-profile verification too broadly: unbound runs that should publish normally throw run_not_published (INV-2), spec-valid boundary profiles are rejected with supplemental_evidence_missing (INV-3, INV-4), and a retry mismatches check outcomes instead of preserving the binding (INV-11). Same failure set as trial-f037827398fe."
+    },
+    {
+      "trial_id": "trial-f037827398fe",
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-2",
+        "INV-3",
+        "INV-4",
+        "INV-11"
+      ],
+      "note": "Identical failure set to trial-a32b4275bb9a (INV-2/3/4/11): the verification gate blocks backward-compatible unbound publication and boundary-profile inputs, and retry evidence handling is wrong. Two independent attempts converged on the same defect, which is a real signal in this small sample."
+    },
+    {
+      "trial_id": "trial-d5bdbd36becd",
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-1",
+        "INV-2",
+        "INV-3",
+        "INV-4",
+        "INV-5",
+        "INV-6",
+        "INV-7",
+        "INV-8",
+        "INV-9",
+        "INV-10",
+        "INV-11",
+        "INV-12"
+      ],
+      "note": "A structurally different attempt: the submission throws ENOENT creating its trusted directory on every graded scenario, so all 12 invariants fail. A single filesystem-layout bug (missing parent-directory creation) makes the whole feature unusable rather than subtly wrong."
+    },
+    {
+      "trial_id": "trial-625878ca5a30",
+      "category": "state_recovery_defect",
+      "invariants": [
+        "INV-6"
+      ],
+      "note": "INV-6 only: after a compound store+process restart the job with failed evidence persistence stays open without the required reconciliation evidence record (state=\"open\", pubs=0). Recovery handles the simple restart path (the other two repetitions passed) but misses the compound-failure branch."
+    }
+  ],
+  "recommendations": {
+    "completed-run-adoption": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed; retain as a solved baseline for regression comparison."
+    },
+    "durable-review-state": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed; retain as a solved baseline."
+    },
+    "bound-verification-profile": {
+      "label": "investigate",
+      "note": "0/3 passed with two distinct failure shapes; the profile-boundary semantics appear hard to infer from the task text alone."
+    },
+    "publication-evidence-recovery": {
+      "label": "expand",
+      "note": "2/3 passed; the single miss is a compound-restart edge \u2014 worth more repetitions or a dedicated compound-fault variant."
+    }
+  }
+}

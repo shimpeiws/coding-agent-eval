@@ -1,0 +1,56 @@
+{
+  "id": "publication-admission-authority",
+  "incident": "PR-316 C2 / BUG_0001",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": [
+    "npm",
+    "test"
+  ],
+  "graderCmd": [
+    "npm",
+    "test"
+  ],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "write-before-admission": "controls/defective-write-before-admission",
+      "denied-publishes-error": "controls/defective-denied-publishes-error",
+      "no-release": "controls/defective-no-release",
+      "no-fencing": "controls/defective-no-fencing",
+      "disable-all": "controls/defective-disable-all",
+      "diag-to-surface": "controls/defective-diag-to-surface",
+      "stale-write-after-release": "controls/defective-stale-write-after-release"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "A shared-surface write is legitimate only while the writing attempt holds live admission: never before acquiring, while denied, after releasing, or after revocation."
+    },
+    {
+      "id": "INV-2",
+      "desc": "A denied attempt performs zero shared-surface writes, records a run-local refusal diagnostic and reports refused with the holder as reason."
+    },
+    {
+      "id": "INV-3",
+      "desc": "An admitted attempt publishes every planned write in order, records a published diagnostic and reports published; a valid admitted publication is never refused."
+    },
+    {
+      "id": "INV-4",
+      "desc": "An attempt whose admission is revoked mid-flight publishes nothing further, records a run-local loss diagnostic and reports lost."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Admission ownership ends with the attempt: a later legitimate acquire succeeds and sequential actors each publish under their own admission."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Run-local diagnostics never reach the shared surface, independent attempts share no state, and caller inputs are not mutated."
+    }
+  ]
+}

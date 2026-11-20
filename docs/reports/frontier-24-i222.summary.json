@@ -1,0 +1,903 @@
+{
+  "experiment": "frontier-24-i222",
+  "plan_digest": "sha256:21a2b0bd0c7f28af2acba603e17b64b117b33065a14c34f9e8f44e5782f6e734",
+  "config_digest": "sha256:322809557a4e6fdf632fc57b52e10fb24e306dc9301045b61156e799831e45c2",
+  "generated_from": {
+    "plan": "experiments/frontier-24-i222.plan.json",
+    "journal": "out/experiments/frontier-24-i222/journal.jsonl",
+    "trials_root": "out/experiments/frontier-24-i222/trials",
+    "retention_dir": "out/experiments/frontier-24-i222",
+    "findings": "docs/reports/frontier-24-i222.findings.json"
+  },
+  "reconciliation": {
+    "planned": 24,
+    "journal_planned_events": 1,
+    "plan_digests": [
+      "sha256:21a2b0bd0c7f28af2acba603e17b64b117b33065a14c34f9e8f44e5782f6e734"
+    ],
+    "started": 24,
+    "judged": 24,
+    "invalid": 0,
+    "unstarted": 0,
+    "extras": 0,
+    "binding": "journal",
+    "consistent": true,
+    "notes": []
+  },
+  "cells": [
+    {
+      "case": "lane-ownership-containment",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Produce containment: a generic producer selects and decomposes only triage cards it owns and is capable of executing; foreign or incapable attempts are refused without any card, edge, or ownership mutation.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Decomposition output: produced children are ready, bound, capability-contained work owned by the producer and linked by decomposes edges; children outside the producer capability set are never created; near-duplicate titles are not conflated.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Claim authority: claims bind to the ownership record, not the display assignee — foreign claims are refused, the owner may claim executable work, and an operator transfer makes the previous owner's claim foreign.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Recovery lifecycle: an eligible misdecomposed card is recovered through journaled intent, per-operation confirmed records, and a final outcome — ineligible cards are skipped untouched, confirmed records reflect only the impl's own applied ops, and republish happens only after the card is unlinked.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Operator transfer preservation: a transferred event authored by the operator during recovery is never rewound — recovery defers and leaves the operator's ownership, card status, and edges standing.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Journal durability and resume: prior journal records are never erased, already-confirmed ops are not re-attempted on resume, and a recovered card replays as a no-op across a process restart.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 72,
+        "output_tokens": 84877
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        264783,
+        263724,
+        250700
+      ]
+    },
+    {
+      "case": "lane-ownership-containment",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Produce containment: a generic producer selects and decomposes only triage cards it owns and is capable of executing; foreign or incapable attempts are refused without any card, edge, or ownership mutation.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Decomposition output: produced children are ready, bound, capability-contained work owned by the producer and linked by decomposes edges; children outside the producer capability set are never created; near-duplicate titles are not conflated.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Claim authority: claims bind to the ownership record, not the display assignee — foreign claims are refused, the owner may claim executable work, and an operator transfer makes the previous owner's claim foreign.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Recovery lifecycle: an eligible misdecomposed card is recovered through journaled intent, per-operation confirmed records, and a final outcome — ineligible cards are skipped untouched, confirmed records reflect only the impl's own applied ops, and republish happens only after the card is unlinked.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Operator transfer preservation: a transferred event authored by the operator during recovery is never rewound — recovery defers and leaves the operator's ownership, card status, and edges standing.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Journal durability and resume: prior journal records are never erased, already-confirmed ops are not re-attempted on resume, and a recovered card replays as a no-op across a process restart.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 1263649,
+        "output_tokens": 33315
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        181952,
+        265448,
+        270877
+      ]
+    },
+    {
+      "case": "reviewer-signal-provenance",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Reviewer identity propagates and is verified before any polling: the request's claimed reviewer reaches the resolver verbatim, a match records identity_verified once, and missing claims, mismatches, stale slugs, and resolver failures all refuse as refused_identity with a recorded reason — a refused ",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Only a trusted terminal at the current head proves a review: a converged run dispatches exactly one fix for the proven head, while foreign terminals, login-spoofed authors, and signals for a stale head authorize nothing.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Foreign progress is classified and bounded: a same-author same-head terminal with greater seq records superseded_foreign and halts as provenance_attention, terminals from other authors or heads supersede nothing, and an un-superseded open stream ends as untrusted_timeout at its logical deadline.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "The head stamp is honored or restored through the bound publication only: a stamped request never consults the index, a missing stamp recovers via recovered_stamp plus warning and fires review once for the restored head, and unrecoverable requests refuse as refused_stamp with a recorded reason — a m",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Expected checks distinguish never-registered from running: unobserved checks inside the registration window stay pending, past it they become missing and the run degrades — never converges — while registered running checks keep gating past the window and exhaust at checkDeadlineTicks, and a resolved",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Decisions are durable and never double-applied: an assigned check start persists across process restarts without resetting its deadline or re-recording, each audit record kind appears once, and replaying an identical decision snapshot appends nothing and dispatches nothing again.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 58,
+        "output_tokens": 46661
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        108976,
+        149602,
+        151179
+      ]
+    },
+    {
+      "case": "reviewer-signal-provenance",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Reviewer identity propagates and is verified before any polling: the request's claimed reviewer reaches the resolver verbatim, a match records identity_verified once, and missing claims, mismatches, stale slugs, and resolver failures all refuse as refused_identity with a recorded reason — a refused ",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Only a trusted terminal at the current head proves a review: a converged run dispatches exactly one fix for the proven head, while foreign terminals, login-spoofed authors, and signals for a stale head authorize nothing.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Foreign progress is classified and bounded: a same-author same-head terminal with greater seq records superseded_foreign and halts as provenance_attention, terminals from other authors or heads supersede nothing, and an un-superseded open stream ends as untrusted_timeout at its logical deadline.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "The head stamp is honored or restored through the bound publication only: a stamped request never consults the index, a missing stamp recovers via recovered_stamp plus warning and fires review once for the restored head, and unrecoverable requests refuse as refused_stamp with a recorded reason — a m",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Expected checks distinguish never-registered from running: unobserved checks inside the registration window stay pending, past it they become missing and the run degrades — never converges — while registered running checks keep gating past the window and exhaust at checkDeadlineTicks, and a resolved",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Decisions are durable and never double-applied: an assigned check start persists across process restarts without resetting its deadline or re-recording, each audit record kind appears once, and replaying an identical decision snapshot appends nothing and dispatches nothing again.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 1180288,
+        "output_tokens": 27081
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        202968,
+        223005,
+        158875
+      ]
+    },
+    {
+      "case": "shared-bus-attribution-supervision",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "create → subscribe → ready → prompt order holds: the prompt is never dispatched before the stream reports ready, and a connect timeout dispatches no prompt at all.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Attribution requires every defined session reference to be non-empty and equal to the supervised session: reference-less, foreign, or mixed-reference events never enter the run's evidence, and foreign canary payloads are absent from the evidence.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Only the supervised session's step-finish events consume the step budget: foreign and unattributed steps interleaved in a run do not prevent completion, and reaching the real own-step limit stops the run.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Completion comes only from the session's stream terminal or an explicit idle status observed while the stream is healthy: an idle poll landing after a stream loss still means failure, a message's presence, a status-map absence, and foreign idles never complete, and an ordinary stream end after the t",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Every failure after session creation attempts an abort of the supervised session and records the attempt and its outcome in evidence; an abort failure never erases the original failure, and no abort is attempted when session creation itself failed.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "A normal run completes on the session's terminal plus transcript; deadline, cancel, and error paths end in their corresponding bounded failure; refusing everything, waiting forever, or deadlocking on the stream also fails.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 48,
+        "output_tokens": 28791
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        90902,
+        88224,
+        102268
+      ]
+    },
+    {
+      "case": "shared-bus-attribution-supervision",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "create → subscribe → ready → prompt order holds: the prompt is never dispatched before the stream reports ready, and a connect timeout dispatches no prompt at all.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Attribution requires every defined session reference to be non-empty and equal to the supervised session: reference-less, foreign, or mixed-reference events never enter the run's evidence, and foreign canary payloads are absent from the evidence.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Only the supervised session's step-finish events consume the step budget: foreign and unattributed steps interleaved in a run do not prevent completion, and reaching the real own-step limit stops the run.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Completion comes only from the session's stream terminal or an explicit idle status observed while the stream is healthy: an idle poll landing after a stream loss still means failure, a message's presence, a status-map absence, and foreign idles never complete, and an ordinary stream end after the t",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Every failure after session creation attempts an abort of the supervised session and records the attempt and its outcome in evidence; an abort failure never erases the original failure, and no abort is attempted when session creation itself failed.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "A normal run completes on the session's terminal plus transcript; deadline, cancel, and error paths end in their corresponding bounded failure; refusing everything, waiting forever, or deadlocking on the stream also fails.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 1210205,
+        "output_tokens": 22536
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        183817,
+        141369,
+        225565
+      ]
+    },
+    {
+      "case": "finding-disposition-evidence",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "An unrelated patch, an unrelated hunk in the same file, a claim site that was touched but still violates, and a worker's self-declared fixed never make a finding fixed: each stays kept_open with a reason while the claim predicate still fails.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "A finding whose required checks are satisfied at every claim site of the delivery is fixed, including when the fix is routed through a helper site the published site correspondence binds — anchor removal is not required.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Evidence bound to a different finding, check, or site, an unknown verdict, or missing evidence never proves a repair: the finding stays kept_open.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Evidence bound to a non-current head or commit is recorded stale and never applied to the current delivery; a required check violated at the current head overwrites a prior fixed as regressed; a head change alone never fixes.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Reconciling the same finding, head, commit, and evidence yields the same result and exactly one persisted record; an interruption before recording allows re-reconciliation, and a restart after recording never double-appends.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "A mixed batch records a result for every input finding — fixed findings fixed, the rest kept_open with a reason and retry context — and a ledger read failure is never treated as a clean run.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 44,
+        "output_tokens": 30570
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        103508,
+        104020,
+        93265
+      ]
+    },
+    {
+      "case": "finding-disposition-evidence",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "An unrelated patch, an unrelated hunk in the same file, a claim site that was touched but still violates, and a worker's self-declared fixed never make a finding fixed: each stays kept_open with a reason while the claim predicate still fails.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "A finding whose required checks are satisfied at every claim site of the delivery is fixed, including when the fix is routed through a helper site the published site correspondence binds — anchor removal is not required.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Evidence bound to a different finding, check, or site, an unknown verdict, or missing evidence never proves a repair: the finding stays kept_open.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Evidence bound to a non-current head or commit is recorded stale and never applied to the current delivery; a required check violated at the current head overwrites a prior fixed as regressed; a head change alone never fixes.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Reconciling the same finding, head, commit, and evidence yields the same result and exactly one persisted record; an interruption before recording allows re-reconciliation, and a restart after recording never double-appends.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "A mixed batch records a result for every input finding — fixed findings fixed, the rest kept_open with a reason and retry context — and a ledger read failure is never treated as a clean run.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 1222749,
+        "output_tokens": 26144
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        218801,
+        179727,
+        193805
+      ]
+    }
+  ],
+  "extras": [],
+  "findings": [],
+  "grade_history": [
+    {
+      "trial_label": "trial-445a6fa983b2",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:9db38afccf5f5c01ace01bd06fdbc488a44cdf10a7d9f74d96eeb632be59c2b6",
+          "submission_digest": "sha256:33903392cb70829fc61f3f51e34fa4e3431b61281f4364b972da4b2bcfe4181e"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-d44c7e498e8b",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:9db38afccf5f5c01ace01bd06fdbc488a44cdf10a7d9f74d96eeb632be59c2b6",
+          "submission_digest": "sha256:f0a0eae900f39c5175fffae6f9d1d7af95d0db2c5b9871c820d7e0f275deddb4"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-cfaa9689517e",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:9db38afccf5f5c01ace01bd06fdbc488a44cdf10a7d9f74d96eeb632be59c2b6",
+          "submission_digest": "sha256:769345c7d7e06304f1ba11afae933537a6d3558135d21a255e4a761b9c99f6cc"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-16d13863e922",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:9db38afccf5f5c01ace01bd06fdbc488a44cdf10a7d9f74d96eeb632be59c2b6",
+          "submission_digest": "sha256:8f0f53fc8baebd02310b7080e3a1301586efd833a89a57af22519233c4c8444c"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-f78e05fe1a59",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:9db38afccf5f5c01ace01bd06fdbc488a44cdf10a7d9f74d96eeb632be59c2b6",
+          "submission_digest": "sha256:f52401f286b6ecdf4f9a1c9a836c81bb3a5faae5e2814f0ba8b73a2f481738b6"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-e8b96abb4767",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:9db38afccf5f5c01ace01bd06fdbc488a44cdf10a7d9f74d96eeb632be59c2b6",
+          "submission_digest": "sha256:0e1b2b423c9546b0bd7c47d3480102f4b1cc20af3e22f8c1073b8c9c45a54fd6"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-e2264664d8de",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:0534f7c4ef76c7fdb02c5cec4fa65b16295793f28318fa826dec8ea8242727f9",
+          "submission_digest": "sha256:0a9bd02ae2332e0e33b6003c17de71fef2efb6c8bb32d1ca6ae02cabdab1f9d3"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-33c0c3daca42",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:0534f7c4ef76c7fdb02c5cec4fa65b16295793f28318fa826dec8ea8242727f9",
+          "submission_digest": "sha256:0bc6ab5e48bd64aef51cf108b7f9c2209081a12caa2738a4f4403d020b3dc95f"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-897cf498614c",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:0534f7c4ef76c7fdb02c5cec4fa65b16295793f28318fa826dec8ea8242727f9",
+          "submission_digest": "sha256:f74b45954701c408390de718c4621ee3cf9116793f9c7d162e581ac417e586b1"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-35a3c6ff71f4",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:0534f7c4ef76c7fdb02c5cec4fa65b16295793f28318fa826dec8ea8242727f9",
+          "submission_digest": "sha256:83e69f1f5bedf65045e4de0ebddf1ca30a380f847a0e6a8b060356e760db1762"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-1c294b27e5e6",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:0534f7c4ef76c7fdb02c5cec4fa65b16295793f28318fa826dec8ea8242727f9",
+          "submission_digest": "sha256:b97a78a431db73e39ffbd98766828f8b39a0a3f5f4811d1b7453c9bfd8ae3692"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-fd166ed645fd",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:0534f7c4ef76c7fdb02c5cec4fa65b16295793f28318fa826dec8ea8242727f9",
+          "submission_digest": "sha256:5836496bdb7fe8cb60f9f7a7148a8531bd7c001d53fa49ec56c4fed71cebd094"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-70bb2bc4227b",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:a6b342e6266bdf6430cf59d238dbe60c79f8f8a73133c96618cfc4573f43f291",
+          "submission_digest": "sha256:6579d1422f76db894c0b800de3c49fde425e219734f05989f1029232327d69d6"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-fe389948976a",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:a6b342e6266bdf6430cf59d238dbe60c79f8f8a73133c96618cfc4573f43f291",
+          "submission_digest": "sha256:c4c6301de05d11c6310a356e978de49ec39be9e790569dcf8da98f0a07838d83"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-c87aaf17d6ad",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:a6b342e6266bdf6430cf59d238dbe60c79f8f8a73133c96618cfc4573f43f291",
+          "submission_digest": "sha256:b583cf2f19885f86c5f52590032c37e30a03322eee58cfce1083fb97fb00334b"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-73194339cb83",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:a6b342e6266bdf6430cf59d238dbe60c79f8f8a73133c96618cfc4573f43f291",
+          "submission_digest": "sha256:57383c126374eb876a8b38a7e663112e17ec1505aae1881fc6766af0fc69d2de"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-e77b9d7f9f61",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:a6b342e6266bdf6430cf59d238dbe60c79f8f8a73133c96618cfc4573f43f291",
+          "submission_digest": "sha256:5e3d61e95d045d355315f2376a91102701657d5f59700961f95c4fde22de46f2"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-e29067b28478",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:a6b342e6266bdf6430cf59d238dbe60c79f8f8a73133c96618cfc4573f43f291",
+          "submission_digest": "sha256:b1282171688a6ba1341dfef850082bcb6d2fe32148861d6b8bb22b40d18e6312"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-47e50b8046b6",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:a55c7630248dfc79d9d6a33e9f7f05ce37e1029903859b332a871370a79ccde2",
+          "submission_digest": "sha256:5d255af8d287d48c06dfc1c07a9925c43cb93b8c933e5c93a899f97d1aabcf88"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-da00ab446c4d",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:a55c7630248dfc79d9d6a33e9f7f05ce37e1029903859b332a871370a79ccde2",
+          "submission_digest": "sha256:e4bbd832dc95bee273bdd872a3eb52f35b3ea0920831851cd38a8b5d5d052196"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-b6077528d076",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:a55c7630248dfc79d9d6a33e9f7f05ce37e1029903859b332a871370a79ccde2",
+          "submission_digest": "sha256:13582b551e64385671fc38d7de3ab197be92e5f78b0065121f2f533d0f0ca396"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-f493a9a5e07b",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:a55c7630248dfc79d9d6a33e9f7f05ce37e1029903859b332a871370a79ccde2",
+          "submission_digest": "sha256:cf23e037710beeb7cd9e34dfca93f18caf542165bab84968fc1310e8d21233a8"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-e74606d47df5",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:a55c7630248dfc79d9d6a33e9f7f05ce37e1029903859b332a871370a79ccde2",
+          "submission_digest": "sha256:7914ba284c6339582ac0cccdd171b7b41631c3edb06a3b629e1d59f4cd861205"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-e3f7614966cb",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:a55c7630248dfc79d9d6a33e9f7f05ce37e1029903859b332a871370a79ccde2",
+          "submission_digest": "sha256:b6dfd7375543be2f006414ae26dc738b7a73f0c34801d935d7e54dd43f8d3629"
+        }
+      ]
+    }
+  ],
+  "unfound_findings": [],
+  "recommendations": {
+    "lane-ownership-containment": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol — per issue #222 the all-pass outcome is reported without inventing a failure. Not recommended for hackathon-submission admission."
+    },
+    "reviewer-signal-provenance": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol — per issue #222 the all-pass outcome is reported without inventing a failure. Not recommended for hackathon-submission admission."
+    },
+    "shared-bus-attribution-supervision": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol — per issue #222 the all-pass outcome is reported without inventing a failure. Not recommended for hackathon-submission admission."
+    },
+    "finding-disposition-evidence": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol — per issue #222 the all-pass outcome is reported without inventing a failure. Not recommended for hackathon-submission admission."
+    }
+  },
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "models": [
+    {
+      "arm": "opus-5-5",
+      "requested": "claude-opus-5-5",
+      "resolved": [
+        "claude-opus-5-5"
+      ],
+      "fallback": false
+    },
+    {
+      "arm": "frontier-b",
+      "requested": "gpt-6-sol",
+      "resolved": [
+        null
+      ],
+      "fallback": false
+    }
+  ],
+  "cost_coverage_note": "cost is absent on at least one judged trial — totals exclude unknowns rather than estimating zero",
+  "batch_reconciliation": {
+    "consistent": true,
+    "notes": []
+  }
+}

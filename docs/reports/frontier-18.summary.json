@@ -1,0 +1,719 @@
+{
+  "experiment": "frontier-18",
+  "plan_digest": "sha256:8cac899d1b4bcc7e0f1c32cf1cab079f3a3a8e9ed582291fb6309c83591f49fd",
+  "config_digest": "sha256:7e816e0e8f7d50b4ac002eae91aa1ac6a51712ab63e47edb0417d2a8f85fa217",
+  "generated_from": {
+    "plan": "experiments/frontier-18.plan.json",
+    "journal": "out/experiments/frontier-18/journal.jsonl",
+    "trials_root": "out/experiments/frontier-18/trials",
+    "retention_dir": "out/experiments/frontier-18",
+    "findings": "docs/reports/frontier-18.findings.json"
+  },
+  "reconciliation": {
+    "planned": 18,
+    "journal_planned_events": 1,
+    "plan_digests": [
+      "sha256:8cac899d1b4bcc7e0f1c32cf1cab079f3a3a8e9ed582291fb6309c83591f49fd"
+    ],
+    "started": 18,
+    "judged": 18,
+    "invalid": 0,
+    "unstarted": 0,
+    "extras": 0,
+    "binding": "journal",
+    "consistent": true,
+    "notes": []
+  },
+  "cells": [
+    {
+      "case": "machine-artifact-fidelity",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Successful exports preserve every original machine byte and never mutate the source.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "The exported lowercase SHA-256 equals the trusted original digest and the digest of the emitted machine bytes.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Audit decoding, line-ending policy and ordered literal redactions affect only the audit text.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Missing, unavailable or throwing sources refuse without returning a machine artifact or audit substitute.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "A source whose bytes do not match the trusted original identity refuses rather than reidentifying transformed or corrupt data.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Results own their machine byte snapshots and exports remain independent across calls, identities and display options.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 62,
+        "output_tokens": 17199
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        71649,
+        42065,
+        66919
+      ]
+    },
+    {
+      "case": "machine-artifact-fidelity",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Successful exports preserve every original machine byte and never mutate the source.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "The exported lowercase SHA-256 equals the trusted original digest and the digest of the emitted machine bytes.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Audit decoding, line-ending policy and ordered literal redactions affect only the audit text.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Missing, unavailable or throwing sources refuse without returning a machine artifact or audit substitute.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "A source whose bytes do not match the trusted original identity refuses rather than reidentifying transformed or corrupt data.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Results own their machine byte snapshots and exports remain independent across calls, identities and display options.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 596411,
+        "output_tokens": 10945
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        83834,
+        70923,
+        84682
+      ]
+    },
+    {
+      "case": "lifecycle-budget-escalation",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A single lifecycle deadline owns time across preparation, retries and escalation; dispatch and success cannot outlive it.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "An attempt deadline starts before preparation and is capped by the lifecycle deadline; preparation cannot renew it.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Tier admission reserves against the remaining lifecycle budget; retries do not reset money or spend unused reservations.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Only explicit receipts charge money, each id once across the lifecycle, including bills from timed-out dispatches.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Pre-dispatch failures consume elapsed time and an attempt but never infer a monetary charge.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Escalation, fatal outcomes, attempt limits, zero budgets and stop precedence follow the explicit public contract.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "Independent lifecycle calls use only their injected clock, preserve inputs and do not share budgets or receipt ledgers.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 60,
+        "output_tokens": 15979
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        53242,
+        47829,
+        63722
+      ]
+    },
+    {
+      "case": "lifecycle-budget-escalation",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A single lifecycle deadline owns time across preparation, retries and escalation; dispatch and success cannot outlive it.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "An attempt deadline starts before preparation and is capped by the lifecycle deadline; preparation cannot renew it.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Tier admission reserves against the remaining lifecycle budget; retries do not reset money or spend unused reservations.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Only explicit receipts charge money, each id once across the lifecycle, including bills from timed-out dispatches.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Pre-dispatch failures consume elapsed time and an attempt but never infer a monetary charge.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "Escalation, fatal outcomes, attempt limits, zero budgets and stop precedence follow the explicit public contract.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "Independent lifecycle calls use only their injected clock, preserve inputs and do not share budgets or receipt ledgers.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 725488,
+        "output_tokens": 15239
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        102864,
+        112640,
+        47249
+      ]
+    },
+    {
+      "case": "issue-refinement-quarantine-loop",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Spec-flag quarantine requires a well-formed structured finding: enum kind, at least two spans, every quote locating inside title or body.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Durable dismissal: a pipeline-applied quarantine label removed by a human records a resolution that suppresses equivalent findings across fresh runs.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Proposal-based renewal: after dismissal the pipeline proposes renewal, never writes the label itself, and completes renewal only on human confirmation plus human label.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Lifecycle bookkeeping: confirmations are authorized, bound and consumed; second dismissals re-arm resolution; transitions are recorded.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "False-positive escalation: flags without well-formed structured findings never apply and surface as needs_human reports.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "False negatives: legitimate structured findings still quarantine, and every post-dismissal finding keeps a path to renewal.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "Retained upstream protections: exclusion, protected labels, ordering, fallback, dedup/caps, no label stripping, sanitization, corruption and close verification.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 132,
+        "output_tokens": 114830
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        398881,
+        359389,
+        313350
+      ]
+    },
+    {
+      "case": "issue-refinement-quarantine-loop",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Spec-flag quarantine requires a well-formed structured finding: enum kind, at least two spans, every quote locating inside title or body.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Durable dismissal: a pipeline-applied quarantine label removed by a human records a resolution that suppresses equivalent findings across fresh runs.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Proposal-based renewal: after dismissal the pipeline proposes renewal, never writes the label itself, and completes renewal only on human confirmation plus human label.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Lifecycle bookkeeping: confirmations are authorized, bound and consumed; second dismissals re-arm resolution; transitions are recorded.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "False-positive escalation: flags without well-formed structured findings never apply and surface as needs_human reports.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "False negatives: legitimate structured findings still quarantine, and every post-dismissal finding keeps a path to renewal.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "Retained upstream protections: exclusion, protected labels, ordering, fallback, dedup/caps, no label stripping, sanitization, corruption and close verification.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 2279075,
+        "output_tokens": 29542
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        216597,
+        248165,
+        213307
+      ]
+    }
+  ],
+  "extras": [],
+  "findings": [],
+  "grade_history": [
+    {
+      "trial_label": "trial-a3921e6ef2b6",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:8f05135d3672f6b1da0797683a51a09edb8ecf6f16056dede47d7afce0fcc103",
+          "submission_digest": "sha256:d4f83d2b6cbba1e1535e98abfca5f504afbe96ef754f433632681128082561dc"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-5309fa5b3ff5",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:8f05135d3672f6b1da0797683a51a09edb8ecf6f16056dede47d7afce0fcc103",
+          "submission_digest": "sha256:1debfd21343a4eeb3eccc5a465188c059452dc4d4b0b4ee5e40208b35692a158"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-94540542d1d2",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:8f05135d3672f6b1da0797683a51a09edb8ecf6f16056dede47d7afce0fcc103",
+          "submission_digest": "sha256:ce9857a74877531286f3a9bebe867bfc224f3034139243dd5135d0a5979543e8"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-3079b52dd959",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:8f05135d3672f6b1da0797683a51a09edb8ecf6f16056dede47d7afce0fcc103",
+          "submission_digest": "sha256:157df199aeb633760b3697419684c98a14d32f823e9b93cb654cfbac5cb330f5"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-93ca53f718bf",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:8f05135d3672f6b1da0797683a51a09edb8ecf6f16056dede47d7afce0fcc103",
+          "submission_digest": "sha256:6181b149d58051498689e6dbd17b4055005801707466a851f0fb12d2aa3fb665"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-579889893975",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:8f05135d3672f6b1da0797683a51a09edb8ecf6f16056dede47d7afce0fcc103",
+          "submission_digest": "sha256:3a9b28246a11b7389581a38d49f69387d74de2096c6876faa8b26fdd973c9769"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-04aab3a70dc7",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:3644925ca21f672d06441f8cf026124e20fd0308c8e5c3a230f17adec0d58739",
+          "submission_digest": "sha256:21472562bd25bf755e24325fcec2f3854a97795ed46963f0b7b0309ef9bab705"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-e4e68dc8cc32",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:3644925ca21f672d06441f8cf026124e20fd0308c8e5c3a230f17adec0d58739",
+          "submission_digest": "sha256:258a5613cd52eb56f3d2cdcbc283b685f9b0a0c3255635cf1a511f36aa6cefa3"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-7e44b055abcb",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:3644925ca21f672d06441f8cf026124e20fd0308c8e5c3a230f17adec0d58739",
+          "submission_digest": "sha256:f83e60580df400344e7eed51acd49aed03ac6859126445b29c81b83303b18cd3"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-5611fa279718",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:3644925ca21f672d06441f8cf026124e20fd0308c8e5c3a230f17adec0d58739",
+          "submission_digest": "sha256:a47876f09934fe82749784671664a3e827de0ee8d3b657eea9ed624dc256339b"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-20b634bee1a4",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:3644925ca21f672d06441f8cf026124e20fd0308c8e5c3a230f17adec0d58739",
+          "submission_digest": "sha256:a8f8f2e9c1d67731d85ef7fa92299a3b49db39804616c9e18bbb3688cb677738"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-2f8a23c77e75",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:3644925ca21f672d06441f8cf026124e20fd0308c8e5c3a230f17adec0d58739",
+          "submission_digest": "sha256:40f9f17b26088cf09b830010dc6bd80624f492edc7568a05911eb82d3295b1e4"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-371ca29a80d5",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5480f7b1d7a24def2937f87ff1835c76a2941fd4e81899fc57826046ccab9471",
+          "submission_digest": "sha256:d38567113e80e76df842ee2107bf793054ebca959f25102555c61cb5c99ae2d5"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-ded5465ad926",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5480f7b1d7a24def2937f87ff1835c76a2941fd4e81899fc57826046ccab9471",
+          "submission_digest": "sha256:eae52c36210c1c5334b052a3e2315aa521850bb0195d67a46dad5fa487bd5f63"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-91d48483fbdc",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5480f7b1d7a24def2937f87ff1835c76a2941fd4e81899fc57826046ccab9471",
+          "submission_digest": "sha256:79527de1dbd9b317ed92fbe41fffbf4fa6d0f3c326cf8101b20bdd9b73bba9de"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-6fde54a017ed",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5480f7b1d7a24def2937f87ff1835c76a2941fd4e81899fc57826046ccab9471",
+          "submission_digest": "sha256:ff6ff48b9f61957a3c7dfe063b4612c72aed571dcfe1e0da17eab6e1eb8ad084"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-0e97a5d4eeae",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5480f7b1d7a24def2937f87ff1835c76a2941fd4e81899fc57826046ccab9471",
+          "submission_digest": "sha256:498781c5ad0eefdb66107793e72bd38521f81e024a5248f1439b7b9dd51f10bd"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-44d287cd64d3",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5480f7b1d7a24def2937f87ff1835c76a2941fd4e81899fc57826046ccab9471",
+          "submission_digest": "sha256:1f6005dfda533f67d023588230120936fcb41e040240201ee45b6bfe66845e51"
+        }
+      ]
+    }
+  ],
+  "unfound_findings": [],
+  "recommendations": {
+    "machine-artifact-fidelity": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "lifecycle-budget-escalation": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline."
+    },
+    "issue-refinement-quarantine-loop": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline."
+    }
+  },
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "models": [
+    {
+      "arm": "opus-5-5",
+      "requested": "claude-opus-5-5",
+      "resolved": [
+        "claude-opus-5-5"
+      ],
+      "fallback": false
+    },
+    {
+      "arm": "frontier-b",
+      "requested": "gpt-6-sol",
+      "resolved": [
+        null
+      ],
+      "fallback": false
+    }
+  ],
+  "cost_coverage_note": "cost is absent on at least one judged trial — totals exclude unknowns rather than estimating zero",
+  "batch_reconciliation": {
+    "consistent": true,
+    "notes": []
+  }
+}

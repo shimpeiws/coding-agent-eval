@@ -1,0 +1,51 @@
+{
+  "id": "reviewer-signal-provenance",
+  "incident": "HS-514",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "identity-drop": "controls/defective-identity-drop",
+      "local-slug": "controls/defective-local-slug",
+      "foreign-terminal": "controls/defective-foreign-terminal",
+      "silent-stamp": "controls/defective-silent-stamp",
+      "pending-forever": "controls/defective-pending-forever",
+      "running-success": "controls/defective-running-success",
+      "restart-reset": "controls/defective-restart-reset",
+      "refuse-all": "controls/defective-refuse-all"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Reviewer identity propagates and is verified before any polling: the request's claimed reviewer reaches the resolver verbatim, a match records identity_verified once, and missing claims, mismatches, stale slugs, and resolver failures all refuse as refused_identity with a recorded reason — a refused run never polls and never dispatches a review."
+    },
+    {
+      "id": "INV-2",
+      "desc": "Only a trusted terminal at the current head proves a review: a converged run dispatches exactly one fix for the proven head, while foreign terminals, login-spoofed authors, and signals for a stale head authorize nothing."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Foreign progress is classified and bounded: a same-author same-head terminal with greater seq records superseded_foreign and halts as provenance_attention, terminals from other authors or heads supersede nothing, and an un-superseded open stream ends as untrusted_timeout at its logical deadline."
+    },
+    {
+      "id": "INV-4",
+      "desc": "The head stamp is honored or restored through the bound publication only: a stamped request never consults the index, a missing stamp recovers via recovered_stamp plus warning and fires review once for the restored head, and unrecoverable requests refuse as refused_stamp with a recorded reason — a missing stamp is never silently skipped or substituted."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Expected checks distinguish never-registered from running: unobserved checks inside the registration window stay pending, past it they become missing and the run degrades — never converges — while registered running checks keep gating past the window and exhaust at checkDeadlineTicks, and a resolved failure ends the run as failed."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Decisions are durable and never double-applied: an assigned check start persists across process restarts without resetting its deadline or re-recording, each audit record kind appears once, and replaying an identical decision snapshot appends nothing and dispatches nothing again."
+    }
+  ]
+}

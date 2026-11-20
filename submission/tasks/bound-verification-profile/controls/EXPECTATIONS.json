@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "case": "bound-verification-profile",
+  "note": "Recorded by staging: each control overlay was staged over task/ and graded by the packaged (frozen) grader. `expect` is the declared role; `outcome`/`failed_invariants` are the observed verdicts.",
+  "controls": {
+    "alternative": {
+      "expect": "pass",
+      "outcome": "pass",
+      "failed_invariants": []
+    },
+    "defective": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-4",
+        "INV-5",
+        "INV-7",
+        "INV-8",
+        "INV-9",
+        "INV-11"
+      ]
+    },
+    "defective-evidence-symlink": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-7"
+      ]
+    },
+    "defective-executor-staging": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-5",
+        "INV-7"
+      ]
+    },
+    "defective-ignored-verify-failure": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-12"
+      ]
+    },
+    "defective-legacy-acceptance": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-9"
+      ]
+    },
+    "defective-missing-evidence": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-9"
+      ]
+    },
+    "defective-pre-export-digest": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-4"
+      ]
+    },
+    "defective-staged-reparse": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-3"
+      ]
+    },
+    "defective-stale-evidence": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-11"
+      ]
+    },
+    "defective-unbounded-record": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-8"
+      ]
+    },
+    "reference": {
+      "expect": "pass",
+      "outcome": "pass",
+      "failed_invariants": []
+    }
+  }
+}

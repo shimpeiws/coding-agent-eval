@@ -1,0 +1,54 @@
+{
+  "id": "protected-record-sweep",
+  "incident": "G-004",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": [
+    "npm",
+    "test"
+  ],
+  "graderCmd": [
+    "npm",
+    "test"
+  ],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "quarantine-bypass": "controls/defective-quarantine-bypass",
+      "reclaim-nothing": "controls/defective-reclaim-nothing",
+      "destroy-on-flag": "controls/defective-destroy-on-flag",
+      "abort-on-fault": "controls/defective-abort-on-fault",
+      "no-precondition": "controls/defective-no-precondition"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Protected dispositions (quarantined, export-held, foreign-live) survive every sweep untouched, even when cleanup criteria flags are also set."
+    },
+    {
+      "id": "INV-2",
+      "desc": "Reclaimable records whose criterion is satisfied are reclaimed with a reason naming the satisfied criterion."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Live records and reclaimable dispositions with unsatisfied criteria are kept and produce no side effects."
+    },
+    {
+      "id": "INV-4",
+      "desc": "A reclaim gated on a live precondition resource defers non-destructively when the resource is absent and proceeds only when it exists."
+    },
+    {
+      "id": "INV-5",
+      "desc": "An item-level fault is recorded against that item only and never aborts processing of the remaining records."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Already-reclaimed records are never acted on again, and a sweep over a settled inventory performs no destructive or fault calls."
+    }
+  ]
+}

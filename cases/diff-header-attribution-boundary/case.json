@@ -1,0 +1,49 @@
+{
+  "id": "diff-header-attribution-boundary",
+  "incident": "CW-366",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "cred-blind": "controls/defective-cred-blind",
+      "loose-fixture": "controls/defective-loose-fixture",
+      "split-brain": "controls/defective-split-brain",
+      "partial-write": "controls/defective-partial-write",
+      "tolerant-tail": "controls/defective-tolerant-tail",
+      "count-blind": "controls/defective-count-blind"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Header-looking lines inside a hunk's declared line budget (diff --git, ---, +++, @@, index, \\-marker) are content of the enclosing file section, never new structure: attribution never shifts mid-hunk and such a patch captures exactly one file with those literal lines."
+    },
+    {
+      "id": "INV-2",
+      "desc": "A patch adding credential-bearing lines to a production-attributed file is refused atomically — including credential text smuggled behind a header-looking added line — and capture writes nothing."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Fixture attribution requires at least two path segments with a first segment in the configured fixture roots; a fixture-root segment in a deeper position and a bare root name are production."
+    },
+    {
+      "id": "INV-4",
+      "desc": "capturePatch and verifyPatch agree on every input: the same accepted flag, the same per-file verdicts, writes equal to the store records, and zero writes for a refused patch; a store failure propagates."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Malformed or ambiguous input throws PatchSyntaxError and writes nothing: unsatisfied hunk counts, structure where content is required, missing ---/+++ markers, header/path mismatches, non-diff text, empty input, and truncated tails never leave partial writes."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Well-formed patches parse per the public grammar: multi-file sections, create/delete via /dev/null, metadata-only renames, \\ No newline markers, and real headers only outside hunk budgets; deletes are attributed by old path."
+    }
+  ]
+}

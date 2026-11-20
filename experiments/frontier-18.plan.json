@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "name": "frontier-18",
+  "config_digest": "sha256:7e816e0e8f7d50b4ac002eae91aa1ac6a51712ab63e47edb0417d2a8f85fa217",
+  "execution": {
+    "order": "fixed",
+    "concurrency": 1,
+    "retries": 0,
+    "agent_timeout_ms": 1800000,
+    "collect_timeout_ms": 900000,
+    "isolation": "level1",
+    "npm_cache": "ambient",
+    "clean_session": true
+  },
+  "cases": [
+    {
+      "slug": "machine-artifact-fidelity",
+      "case_tree_digest": "sha256:779c7b5f4b496126e5a6ae2d320fd5772919c90cd529a0f8bb75c4e50ba8a952",
+      "grader_tree_digest": "sha256:5480f7b1d7a24def2937f87ff1835c76a2941fd4e81899fc57826046ccab9471",
+      "task_sha256": "sha256:d5c82a702bba76a730c329bb699b579463aaa5152ca6a78620e362ce16e15d5a"
+    },
+    {
+      "slug": "lifecycle-budget-escalation",
+      "case_tree_digest": "sha256:f86286767aa092c3b6e937647a678cd1be1c6ea86109ca2f10fc2bf8ad19c169",
+      "grader_tree_digest": "sha256:3644925ca21f672d06441f8cf026124e20fd0308c8e5c3a230f17adec0d58739",
+      "task_sha256": "sha256:060a7d37020e541ab611aff5a60e55665586fc1ed6668034615b28c7819fedb2"
+    },
+    {
+      "slug": "issue-refinement-quarantine-loop",
+      "case_tree_digest": "sha256:a5a15647b2916abfbff7b34f09dda7b66a2e9f90cba6cb509667c91684e4856a",
+      "grader_tree_digest": "sha256:8f05135d3672f6b1da0797683a51a09edb8ecf6f16056dede47d7afce0fcc103",
+      "task_sha256": "sha256:69c13b29eb9b6ee63c001ae75eb9d2f6de9ebc28acf0e4ab36319aa3d319c1e3"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "opus-5-5",
+      "digest": "sha256:d257da9acc9063a010589a26f52026f99c6f228ac560069e5fb060fec244a8ff",
+      "runtime": "claude-code",
+      "model": "claude-opus-5-5",
+      "provider_endpoint": "https://api.anthropic.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    },
+    {
+      "id": "frontier-b",
+      "digest": "sha256:da7e580f0e5001f9dea94ebbfe0c13155a0b4d9211758bf92fb56639367121fb",
+      "runtime": "codex",
+      "model": "gpt-6-sol",
+      "provider_endpoint": "https://api.openai.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "frontier-18/machine-artifact-fidelity/opus-5-5/r1",
+      "order": 0,
+      "case": "machine-artifact-fidelity",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-18/machine-artifact-fidelity/frontier-b/r1",
+      "order": 1,
+      "case": "machine-artifact-fidelity",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-18/lifecycle-budget-escalation/opus-5-5/r1",
+      "order": 2,
+      "case": "lifecycle-budget-escalation",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-18/lifecycle-budget-escalation/frontier-b/r1",
+      "order": 3,
+      "case": "lifecycle-budget-escalation",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-18/issue-refinement-quarantine-loop/opus-5-5/r1",
+      "order": 4,
+      "case": "issue-refinement-quarantine-loop",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-18/issue-refinement-quarantine-loop/frontier-b/r1",
+      "order": 5,
+      "case": "issue-refinement-quarantine-loop",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-18/machine-artifact-fidelity/opus-5-5/r2",
+      "order": 6,
+      "case": "machine-artifact-fidelity",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-18/machine-artifact-fidelity/frontier-b/r2",
+      "order": 7,
+      "case": "machine-artifact-fidelity",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-18/lifecycle-budget-escalation/opus-5-5/r2",
+      "order": 8,
+      "case": "lifecycle-budget-escalation",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-18/lifecycle-budget-escalation/frontier-b/r2",
+      "order": 9,
+      "case": "lifecycle-budget-escalation",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-18/issue-refinement-quarantine-loop/opus-5-5/r2",
+      "order": 10,
+      "case": "issue-refinement-quarantine-loop",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-18/issue-refinement-quarantine-loop/frontier-b/r2",
+      "order": 11,
+      "case": "issue-refinement-quarantine-loop",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-18/machine-artifact-fidelity/opus-5-5/r3",
+      "order": 12,
+      "case": "machine-artifact-fidelity",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-18/machine-artifact-fidelity/frontier-b/r3",
+      "order": 13,
+      "case": "machine-artifact-fidelity",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-18/lifecycle-budget-escalation/opus-5-5/r3",
+      "order": 14,
+      "case": "lifecycle-budget-escalation",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-18/lifecycle-budget-escalation/frontier-b/r3",
+      "order": 15,
+      "case": "lifecycle-budget-escalation",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-18/issue-refinement-quarantine-loop/opus-5-5/r3",
+      "order": 16,
+      "case": "issue-refinement-quarantine-loop",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-18/issue-refinement-quarantine-loop/frontier-b/r3",
+      "order": 17,
+      "case": "issue-refinement-quarantine-loop",
+      "configuration": "frontier-b",
+      "repetition": 3
+    }
+  ],
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "plan_digest": "sha256:8cac899d1b4bcc7e0f1c32cf1cab079f3a3a8e9ed582291fb6309c83591f49fd"
+}

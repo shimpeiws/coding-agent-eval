@@ -1,0 +1,54 @@
+{
+  "id": "issue-refinement-quarantine-loop",
+  "incident": "HS-502",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "always-flag": "controls/defective-always-flag",
+      "never-flag": "controls/defective-never-flag",
+      "quote-only-accept": "controls/defective-quote-only-accept",
+      "notification-dedupe": "controls/defective-notification-dedupe",
+      "auto-renew": "controls/defective-auto-renew",
+      "permanent-suppression": "controls/defective-permanent-suppression",
+      "lost-resolution": "controls/defective-lost-resolution"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Spec-flag quarantine requires a well-formed structured finding: enum kind, at least two spans, every quote locating inside title or body."
+    },
+    {
+      "id": "INV-2",
+      "desc": "Durable dismissal: a pipeline-applied quarantine label removed by a human records a resolution that suppresses equivalent findings across fresh runs."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Proposal-based renewal: after dismissal the pipeline proposes renewal, never writes the label itself, and completes renewal only on human confirmation plus human label."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Lifecycle bookkeeping: confirmations are authorized, bound and consumed; second dismissals re-arm resolution; transitions are recorded."
+    },
+    {
+      "id": "INV-5",
+      "desc": "False-positive escalation: flags without well-formed structured findings never apply and surface as needs_human reports."
+    },
+    {
+      "id": "INV-6",
+      "desc": "False negatives: legitimate structured findings still quarantine, and every post-dismissal finding keeps a path to renewal."
+    },
+    {
+      "id": "INV-7",
+      "desc": "Retained upstream protections: exclusion, protected labels, ordering, fallback, dedup/caps, no label stripping, sanitization, corruption and close verification."
+    }
+  ]
+}

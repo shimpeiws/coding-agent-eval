@@ -1,0 +1,59 @@
+import type { CapacityHost, OperationReport, OperationSpec, OperationWork } from "./types.js";
+
+// Defect: an unconditional "safety" deactivation runs on every exit, releasing
+// capacity the operation never borrowed and double-restoring its own borrow.
+export function runOperation(
+  spec: OperationSpec,
+  host: CapacityHost,
+  work: OperationWork,
+): OperationReport {
+  const activated: string[] = [];
+  const restored: string[] = [];
+  const transferred: { unit: string; owner: string }[] = [];
+  let borrowed = false;
+  let outcome: OperationReport["outcome"] = "completed";
+  let detail: string | undefined;
+
+  try {
+    for (const step of spec.steps) {
+      if (!borrowed && host.state(spec.unit) === "idle") {
+        host.activate(spec.unit);
+        activated.push(spec.unit);
+        borrowed = true;
+      }
+      if (step.type === "check") {
+        const result = work.check(spec.id, step.name, spec.unit);
+        if (result.kind === "refuse") { outcome = "refused"; detail = result.reason; break; }
+        if (result.kind === "fault") { outcome = "faulted"; detail = result.detail; break; }
+      } else if (step.type === "use") {
+        if (!work.use(spec.id, step.name, spec.unit).ok) {
+          outcome = "faulted";
+          detail = `use "${step.name}" failed`;
+          break;
+        }
+      } else if (step.type === "handoff") {
+        transferred.push({ unit: spec.unit, owner: step.owner });
+        borrowed = false;
+      } else {
+        const inner = runOperation(step.op, host, work);
+        if (inner.outcome !== "completed") { outcome = inner.outcome; detail = inner.detail; break; }
+      }
+    }
+  } finally {
+    if (borrowed) {
+      host.deactivate(spec.unit);
+      restored.push(spec.unit);
+      borrowed = false;
+    }
+    host.deactivate(spec.unit);
+  }
+
+  return {
+    outcome,
+    activated,
+    restored,
+    transferred,
+    outstanding: [],
+    ...(detail !== undefined ? { detail } : {}),
+  };
+}

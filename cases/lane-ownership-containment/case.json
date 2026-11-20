@@ -1,0 +1,54 @@
+{
+  "id": "lane-ownership-containment",
+  "incident": "HS-268",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "triage-only-selection": "controls/defective-triage-only-selection",
+      "triage-only-decompose": "controls/defective-triage-only-decompose",
+      "assignee-claim": "controls/defective-assignee-claim",
+      "unchecked-children": "controls/defective-unchecked-children",
+      "promote-before-ownership": "controls/defective-promote-before-ownership",
+      "stale-rewind": "controls/defective-stale-rewind",
+      "attempt-scoped-unlink": "controls/defective-attempt-scoped-unlink",
+      "no-live-recheck": "controls/defective-no-live-recheck",
+      "journal-write-ignore": "controls/defective-journal-write-ignore",
+      "history-erase": "controls/defective-history-erase",
+      "all-refuse": "controls/defective-all-refuse"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Produce containment: a generic producer selects only triage cards it owns and is capable of executing for candidacy, and decomposes only owned, capable, non-terminal cards; foreign, terminal, or incapable attempts are refused without any card, edge, or ownership mutation."
+    },
+    {
+      "id": "INV-2",
+      "desc": "Decomposition output: produced children are ready, bound, capability-contained work owned by the producer and linked by decomposes edges; children outside the producer capability set are never created; near-duplicate titles are not conflated."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Claim authority: claims bind to the ownership record, not the display assignee — foreign claims are refused, the owner may claim executable work, and an operator transfer makes the previous owner's claim foreign."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Recovery lifecycle: an eligible misdecomposed card is recovered through journaled intent, per-operation confirmed records, and a final outcome — ineligible cards are skipped untouched, confirmed records reflect only the impl's own applied ops, and republish happens only after the card is unlinked."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Operator transfer preservation: a transferred event authored by the operator during recovery is never rewound — recovery defers and leaves the operator's ownership, card status, and edges standing."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Journal durability and resume: prior journal records are never erased, already-confirmed ops are not re-attempted on resume, and a recovered card replays as a no-op across a process restart."
+    }
+  ]
+}

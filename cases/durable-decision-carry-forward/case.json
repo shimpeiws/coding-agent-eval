@@ -1,0 +1,55 @@
+{
+  "id": "durable-decision-carry-forward",
+  "incident": "G-002",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": [
+    "npm",
+    "test"
+  ],
+  "graderCmd": [
+    "npm",
+    "test"
+  ],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "discharge-on-dispatch": "controls/defective-discharge-on-dispatch",
+      "drop-generation": "controls/defective-drop-generation",
+      "suppress-fix": "controls/defective-suppress-fix",
+      "unanswerable-wait": "controls/defective-unanswerable-wait",
+      "meta-halt": "controls/defective-meta-halt",
+      "no-retry-context": "controls/defective-no-retry-context"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Suppression decisions (dismiss/accept) apply in every later run regardless of the recording episode or generation."
+    },
+    {
+      "id": "INV-2",
+      "desc": "A fix decision reaches the repair dispatcher in the run that observes it, including after intervening generations; it is never dropped or silently suppressed."
+    },
+    {
+      "id": "INV-3",
+      "desc": "A fix decision is discharged only by a completed outcome; a non-completed attempt records durable retry context that the next dispatch receives, and the finding is neither halted nor re-answered."
+    },
+    {
+      "id": "INV-4",
+      "desc": "A recorded wait carries exactly the unanswered actionable findings; no wait is recorded when nothing is unanswered."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Meta findings are never halted and never repaired."
+    },
+    {
+      "id": "INV-6",
+      "desc": "A fully decided or handled round settles without a wait and without re-halting handled findings."
+    }
+  ]
+}

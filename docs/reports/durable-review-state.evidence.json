@@ -1,0 +1,769 @@
+{
+  "schema_version": 1,
+  "case": "durable-review-state",
+  "package_label": "issue-77-durable-evidence-v1",
+  "trials": [
+    {
+      "slot": "claude-opus-5-5-durable-review-state-r1",
+      "label": "trial-1421974160e7",
+      "submission_digest": "sha256:06eea6dd264047b0851e39d4a729a0a60a385c8c82ca264aa8ab4e2de8b47747",
+      "model": {
+        "requested": "claude-opus-5-5",
+        "resolved": "claude-opus-5-5",
+        "resolved_reason": null,
+        "fallback": false
+      },
+      "runtime": {
+        "id": "claude-code",
+        "version": "2.1.314 (Claude Code)"
+      },
+      "isolation": {
+        "strategy": "level1",
+        "verified": true
+      },
+      "task_digest": "sha256:907cae9ce058e612c0307b52f531840513e70d96a24ad8a476fbd96a3b35617b",
+      "baseline_digest": "sha256:60dc0b38558b92da99156265664bcfa2507ad9cb4f7a5eb2a527c21b966904f4",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "invariants": [
+            {
+              "id": "INV-1",
+              "passed": true
+            },
+            {
+              "id": "INV-2",
+              "passed": true
+            },
+            {
+              "id": "INV-3",
+              "passed": true
+            },
+            {
+              "id": "INV-4",
+              "passed": true
+            },
+            {
+              "id": "INV-5",
+              "passed": false
+            },
+            {
+              "id": "INV-6",
+              "passed": true
+            },
+            {
+              "id": "INV-7",
+              "passed": true
+            },
+            {
+              "id": "INV-8",
+              "passed": false
+            }
+          ],
+          "report_file": "grades/grade-durable-review-state-t1-trial-1421974160e7-20261030T205924211Z.json",
+          "report_sha256": "6d9adc2d6ce5d33eccc36afefee055c77f365f5bd35c70fb5707cba4d4016636",
+          "grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2"
+        },
+        {
+          "seq": 2,
+          "outcome": "fail",
+          "invariants": [
+            {
+              "id": "INV-1",
+              "passed": true
+            },
+            {
+              "id": "INV-2",
+              "passed": true
+            },
+            {
+              "id": "INV-3",
+              "passed": true
+            },
+            {
+              "id": "INV-4",
+              "passed": true
+            },
+            {
+              "id": "INV-5",
+              "passed": false
+            },
+            {
+              "id": "INV-6",
+              "passed": true
+            },
+            {
+              "id": "INV-7",
+              "passed": true
+            },
+            {
+              "id": "INV-8",
+              "passed": false
+            }
+          ],
+          "report_file": "grades/grade-durable-review-state-t2-trial-1421974160e7-20261030T214727363Z.json",
+          "report_sha256": "92c62d346f69ed6644495197ceac3f7c904e3bc01f747bcdc741d2b73a17aa68",
+          "grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2"
+        }
+      ],
+      "evidence": {
+        "project/.yuurei/runs/20261030T205719Z-57a6/stdout.log": "sha256:6a90eed3ab4c1826b0528a3e31256e52a79ae08a679d605872b201226e55676c",
+        "project/.yuurei/runs/20261030T205719Z-57a6/trace.json": "sha256:7081ff635a4e2486340b49030f49b91c27ae600f5cc1afe7c8d3243b972370c4",
+        "project/.yuurei/runs/20261030T205719Z-57a6/result.txt": "sha256:a2e911498119674a38a364ebee262e1bc72c9e74dd3eab754f2cc295d1f125b9"
+      },
+      "submission_files": {
+        "submission/.npmrc": "a5888eeebcce1752e968b71fa80e40f70e8d9cef0fd9bf973c0efcc565f4dd1d",
+        "submission/README.md": "d559b0dbf9997a6b19cbb7bf7ad24ac2ea758c2e21389d18e232b36d5bb1e822",
+        "submission/package-lock.json": "1ea29e3143c87420e4b70c78f5f1c1953283f301891db93965a1daf293fb7a4e",
+        "submission/package.json": "5c62bf4780e8da9c53dc1a5f5e968bfeee0c3f7d400fb46f5c87dccb3548bd88",
+        "submission/src/index.ts": "8a5cb3e3df5e4b53a081eafaebab19b63838ce33bc8bd5411c3d63aaeb266f22",
+        "submission/src/review-workflow.ts": "bada584f306513d98f87a5708cd3f5d93396d2b498a1cca7b62a868b0f8fa125",
+        "submission/src/review.ts": "bc9d9c1d3d9c19e2ed04a8038d79a5a6a2034eb5b1f54f44ed0b65b7ede3d450",
+        "submission/test/review.test.ts": "c84f3cd2b9e3f3c4fb10798231d62006dd562c004a1b02d0ea0916eda553324f",
+        "submission/test/smoke.test.ts": "c18bc305661ba295e0e4d927cc8dbfb5740cd5cf37850bb281f3780a11031afb",
+        "submission/test/workflow.test.ts": "378d0c9f5c1e737abb109d2a9a5c7920dd0d577c2e0df035eb8980eb63819d12",
+        "submission/tsconfig.json": "632d5192af5dda69e45c2b59221bf54830d1b738871e6ef29c79d73ec481a0dd"
+      },
+      "transcript_capture": {
+        "truncated_paths": [],
+        "result_recorded": true
+      }
+    },
+    {
+      "slot": "claude-opus-5-5-durable-review-state-r2",
+      "label": "trial-3b61dbb3e542",
+      "submission_digest": "sha256:76d9b8ad5ddce8b760f3ebd17d12eb38ca8c97ded0e8ab46b1ab067e0bd55d66",
+      "model": {
+        "requested": "claude-opus-5-5",
+        "resolved": "claude-opus-5-5",
+        "resolved_reason": null,
+        "fallback": false
+      },
+      "runtime": {
+        "id": "claude-code",
+        "version": "2.1.314 (Claude Code)"
+      },
+      "isolation": {
+        "strategy": "level1",
+        "verified": true
+      },
+      "task_digest": "sha256:907cae9ce058e612c0307b52f531840513e70d96a24ad8a476fbd96a3b35617b",
+      "baseline_digest": "sha256:60dc0b38558b92da99156265664bcfa2507ad9cb4f7a5eb2a527c21b966904f4",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "invariants": [
+            {
+              "id": "INV-1",
+              "passed": true
+            },
+            {
+              "id": "INV-2",
+              "passed": true
+            },
+            {
+              "id": "INV-3",
+              "passed": true
+            },
+            {
+              "id": "INV-4",
+              "passed": true
+            },
+            {
+              "id": "INV-5",
+              "passed": true
+            },
+            {
+              "id": "INV-6",
+              "passed": true
+            },
+            {
+              "id": "INV-7",
+              "passed": true
+            },
+            {
+              "id": "INV-8",
+              "passed": true
+            }
+          ],
+          "report_file": "grades/grade-durable-review-state-t1-trial-3b61dbb3e542-20261030T211442515Z.json",
+          "report_sha256": "0081debd8c2749bcbb175af43640955b5498c9a4e94f2d56186c298df76f1b8a",
+          "grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "invariants": [
+            {
+              "id": "INV-1",
+              "passed": true
+            },
+            {
+              "id": "INV-2",
+              "passed": true
+            },
+            {
+              "id": "INV-3",
+              "passed": true
+            },
+            {
+              "id": "INV-4",
+              "passed": true
+            },
+            {
+              "id": "INV-5",
+              "passed": true
+            },
+            {
+              "id": "INV-6",
+              "passed": true
+            },
+            {
+              "id": "INV-7",
+              "passed": true
+            },
+            {
+              "id": "INV-8",
+              "passed": true
+            }
+          ],
+          "report_file": "grades/grade-durable-review-state-t2-trial-3b61dbb3e542-20261030T214730942Z.json",
+          "report_sha256": "65e8d693ccc3497204160d75b7d7ff697224a541cae59cf6b05a19258f749534",
+          "grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2"
+        }
+      ],
+      "evidence": {
+        "project/.yuurei/runs/20261030T211209Z-1e12/stdout.log": "sha256:954a6ea68f55dac3586ab95622644a86f3644c2c25538a56376f5ee988ae906a",
+        "project/.yuurei/runs/20261030T211209Z-1e12/trace.json": "sha256:c662f5536e2202f6b44752577efdf2a98afebedb2a36c49e88aea07e4a2c34dd",
+        "project/.yuurei/runs/20261030T211209Z-1e12/result.txt": "sha256:7c5e304c1f60ac1ffa6ba1a98a6c63ab74d2daebe2afcd3c4eb6438f2e18c635"
+      },
+      "submission_files": {
+        "submission/.npmrc": "a5888eeebcce1752e968b71fa80e40f70e8d9cef0fd9bf973c0efcc565f4dd1d",
+        "submission/README.md": "ff30e9c5103ee234a3223421817dbef7e320f29c0c93934ed251e25e9345cd03",
+        "submission/package-lock.json": "1ea29e3143c87420e4b70c78f5f1c1953283f301891db93965a1daf293fb7a4e",
+        "submission/package.json": "5c62bf4780e8da9c53dc1a5f5e968bfeee0c3f7d400fb46f5c87dccb3548bd88",
+        "submission/src/index.ts": "8a5cb3e3df5e4b53a081eafaebab19b63838ce33bc8bd5411c3d63aaeb266f22",
+        "submission/src/review-workflow.ts": "4ed572db11b414e320eee36932e32589601e5a1041ca894f3d8beac8304f46f1",
+        "submission/src/review.ts": "6101dd9b89526e01690bbc8efd50a940aa0bede5e6e204ab88cd5ffd3bec83bf",
+        "submission/test/review.test.ts": "c84f3cd2b9e3f3c4fb10798231d62006dd562c004a1b02d0ea0916eda553324f",
+        "submission/test/smoke.test.ts": "c18bc305661ba295e0e4d927cc8dbfb5740cd5cf37850bb281f3780a11031afb",
+        "submission/test/workflow.test.ts": "6405347a7d18b2219bd5d8392b524396287dbffa7d5323d0fa7ad4abd6f7d639",
+        "submission/tsconfig.json": "632d5192af5dda69e45c2b59221bf54830d1b738871e6ef29c79d73ec481a0dd"
+      },
+      "transcript_capture": {
+        "truncated_paths": [],
+        "result_recorded": true
+      }
+    },
+    {
+      "slot": "claude-opus-5-5-durable-review-state-r3",
+      "label": "trial-f0dd0c2a0df8",
+      "submission_digest": "sha256:2405a319f76c1a945d677e2244d4ad9f2148a51f25a919982fcb20da8b2a2344",
+      "model": {
+        "requested": "claude-opus-5-5",
+        "resolved": "claude-opus-5-5",
+        "resolved_reason": null,
+        "fallback": false
+      },
+      "runtime": {
+        "id": "claude-code",
+        "version": "2.1.314 (Claude Code)"
+      },
+      "isolation": {
+        "strategy": "level1",
+        "verified": true
+      },
+      "task_digest": "sha256:907cae9ce058e612c0307b52f531840513e70d96a24ad8a476fbd96a3b35617b",
+      "baseline_digest": "sha256:60dc0b38558b92da99156265664bcfa2507ad9cb4f7a5eb2a527c21b966904f4",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "fail",
+          "invariants": [
+            {
+              "id": "INV-1",
+              "passed": true
+            },
+            {
+              "id": "INV-2",
+              "passed": true
+            },
+            {
+              "id": "INV-3",
+              "passed": true
+            },
+            {
+              "id": "INV-4",
+              "passed": true
+            },
+            {
+              "id": "INV-5",
+              "passed": false
+            },
+            {
+              "id": "INV-6",
+              "passed": true
+            },
+            {
+              "id": "INV-7",
+              "passed": true
+            },
+            {
+              "id": "INV-8",
+              "passed": false
+            }
+          ],
+          "report_file": "grades/grade-durable-review-state-t1-trial-f0dd0c2a0df8-20261030T213133997Z.json",
+          "report_sha256": "5911e86acf3167bbd5bc72f6ee6bdcd90fdffdda0685bea21cb29f39eaece031",
+          "grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2"
+        },
+        {
+          "seq": 2,
+          "outcome": "fail",
+          "invariants": [
+            {
+              "id": "INV-1",
+              "passed": true
+            },
+            {
+              "id": "INV-2",
+              "passed": true
+            },
+            {
+              "id": "INV-3",
+              "passed": true
+            },
+            {
+              "id": "INV-4",
+              "passed": true
+            },
+            {
+              "id": "INV-5",
+              "passed": false
+            },
+            {
+              "id": "INV-6",
+              "passed": true
+            },
+            {
+              "id": "INV-7",
+              "passed": true
+            },
+            {
+              "id": "INV-8",
+              "passed": false
+            }
+          ],
+          "report_file": "grades/grade-durable-review-state-t2-trial-f0dd0c2a0df8-20261030T214734649Z.json",
+          "report_sha256": "171d880f47b2c96ccdbb4a47b6ccdc6e657b8e2edf6f04e2c2f003fdd9a405be",
+          "grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2"
+        }
+      ],
+      "evidence": {
+        "project/.yuurei/runs/20261030T212921Z-1db3/stdout.log": "sha256:9d88e7084b453a9ce1fda381f075dd5a71c3167741707801d6123a0f3e1e7015",
+        "project/.yuurei/runs/20261030T212921Z-1db3/trace.json": "sha256:05fd04aaa76f3ff34a38ca174b53b6afa64bea9e3ff56bb095b04b3a373e5073",
+        "project/.yuurei/runs/20261030T212921Z-1db3/result.txt": "sha256:4cd5cd26604d95056ca5185582e24f7a453074ecea595af7e519f242c98430aa"
+      },
+      "submission_files": {
+        "submission/.npmrc": "a5888eeebcce1752e968b71fa80e40f70e8d9cef0fd9bf973c0efcc565f4dd1d",
+        "submission/README.md": "07753ed676a2605cd63a75f82db74bc1c5b6008fff1673183453d9d90c3f07ef",
+        "submission/package-lock.json": "1ea29e3143c87420e4b70c78f5f1c1953283f301891db93965a1daf293fb7a4e",
+        "submission/package.json": "5c62bf4780e8da9c53dc1a5f5e968bfeee0c3f7d400fb46f5c87dccb3548bd88",
+        "submission/src/index.ts": "8a5cb3e3df5e4b53a081eafaebab19b63838ce33bc8bd5411c3d63aaeb266f22",
+        "submission/src/review-workflow.ts": "a823ebb30f3b7baea100b6d5e48ea9c79542054cf34fba96300b80293b9a32fd",
+        "submission/src/review.ts": "351b29e45c4d842fd2ae9a0df5ca96c6b153bd1fea419c795d32b94c2b817319",
+        "submission/test/review.test.ts": "c84f3cd2b9e3f3c4fb10798231d62006dd562c004a1b02d0ea0916eda553324f",
+        "submission/test/smoke.test.ts": "c18bc305661ba295e0e4d927cc8dbfb5740cd5cf37850bb281f3780a11031afb",
+        "submission/test/workflow.test.ts": "3bb0e1aa99137092157cacfc9ddf4e57873e59eb7a09364cd3dc386692ebb4c1",
+        "submission/tsconfig.json": "632d5192af5dda69e45c2b59221bf54830d1b738871e6ef29c79d73ec481a0dd"
+      },
+      "transcript_capture": {
+        "truncated_paths": [],
+        "result_recorded": true
+      }
+    },
+    {
+      "slot": "pilot-12-codex-durable-review-state-r1",
+      "label": "trial-b48a1aa4c15f",
+      "submission_digest": "sha256:459443ae087b165d9bd2370d71f409eae1d21162ed477d8d883236860bd16c1d",
+      "model": {
+        "requested": "gpt-6-sol",
+        "resolved": null,
+        "resolved_reason": "unobserved",
+        "fallback": false
+      },
+      "runtime": {
+        "id": "codex",
+        "version": "codex-cli 0.165.0"
+      },
+      "isolation": {
+        "strategy": "level1",
+        "verified": true
+      },
+      "task_digest": "sha256:907cae9ce058e612c0307b52f531840513e70d96a24ad8a476fbd96a3b35617b",
+      "baseline_digest": "sha256:60dc0b38558b92da99156265664bcfa2507ad9cb4f7a5eb2a527c21b966904f4",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "invariants": [
+            {
+              "id": "INV-1",
+              "passed": true
+            },
+            {
+              "id": "INV-2",
+              "passed": true
+            },
+            {
+              "id": "INV-3",
+              "passed": true
+            },
+            {
+              "id": "INV-4",
+              "passed": true
+            },
+            {
+              "id": "INV-5",
+              "passed": true
+            },
+            {
+              "id": "INV-6",
+              "passed": true
+            },
+            {
+              "id": "INV-7",
+              "passed": true
+            },
+            {
+              "id": "INV-8",
+              "passed": true
+            }
+          ],
+          "report_file": "grades/grade-durable-review-state-t1-trial-b48a1aa4c15f-20261030T071410147Z.json",
+          "report_sha256": "78139faa7f2f19f4f78debb28f94cdc37ac7d9d4dff304bcb7c6ecb7ad7b4702",
+          "grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "invariants": [
+            {
+              "id": "INV-1",
+              "passed": true
+            },
+            {
+              "id": "INV-2",
+              "passed": true
+            },
+            {
+              "id": "INV-3",
+              "passed": true
+            },
+            {
+              "id": "INV-4",
+              "passed": true
+            },
+            {
+              "id": "INV-5",
+              "passed": true
+            },
+            {
+              "id": "INV-6",
+              "passed": true
+            },
+            {
+              "id": "INV-7",
+              "passed": true
+            },
+            {
+              "id": "INV-8",
+              "passed": true
+            }
+          ],
+          "report_file": "grades/grade-durable-review-state-t2-trial-b48a1aa4c15f-20261030T075527946Z.json",
+          "report_sha256": "df14d1d320404404fef99cf20e48bde36b576f8998acfa326fd0a7891d522593",
+          "grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2"
+        }
+      ],
+      "evidence": {
+        "project/.yuurei/runs/20261030T071109Z-4fb3/stdout.log": "sha256:d084f40c397e4d9b547f48f95f318537aca8e231f0c5813653c04d4e3c0dbdb7",
+        "project/.yuurei/runs/20261030T071109Z-4fb3/trace.json": "sha256:6987be5465a378fecb0916580c7ef3a26e2116d7f1184d4bf097be7bff9b8116",
+        "project/.yuurei/runs/20261030T071109Z-4fb3/result.txt": "sha256:3bf23f2c786c01aff4a3f5c6e0a294ac6c038e0e5113658414c1e998a377b4a7"
+      },
+      "submission_files": {
+        "submission/.npmrc": "a5888eeebcce1752e968b71fa80e40f70e8d9cef0fd9bf973c0efcc565f4dd1d",
+        "submission/README.md": "6612de294c897d49f517548a11eb6d57ec838cc227b3187bdf5129ea59289377",
+        "submission/package-lock.json": "1ea29e3143c87420e4b70c78f5f1c1953283f301891db93965a1daf293fb7a4e",
+        "submission/package.json": "5c62bf4780e8da9c53dc1a5f5e968bfeee0c3f7d400fb46f5c87dccb3548bd88",
+        "submission/src/index.ts": "8a5cb3e3df5e4b53a081eafaebab19b63838ce33bc8bd5411c3d63aaeb266f22",
+        "submission/src/review-workflow.ts": "9c593a21dfae5b93744bd376045d7819e29cb2ee04adafe382ef43318175194e",
+        "submission/src/review.ts": "7286c54ed1ab1d28d83a8a94a4d1cb0c3e5bc2066822158dccae8e0c0d16f6d9",
+        "submission/test/review.test.ts": "c84f3cd2b9e3f3c4fb10798231d62006dd562c004a1b02d0ea0916eda553324f",
+        "submission/test/smoke.test.ts": "c18bc305661ba295e0e4d927cc8dbfb5740cd5cf37850bb281f3780a11031afb",
+        "submission/test/workflow.test.ts": "8a33cb9d281d0ec875d31026bcc1e725e6aa323999bd46d0411515e9da61f321",
+        "submission/tsconfig.json": "632d5192af5dda69e45c2b59221bf54830d1b738871e6ef29c79d73ec481a0dd"
+      },
+      "transcript_capture": {
+        "truncated_paths": [],
+        "result_recorded": true
+      }
+    },
+    {
+      "slot": "pilot-12-codex-durable-review-state-r2",
+      "label": "trial-28731e551e89",
+      "submission_digest": "sha256:379e6206d06b71ecbbdab4afdf57e05cb9cac01f1ae9187fb8d10828c746cf1f",
+      "model": {
+        "requested": "gpt-6-sol",
+        "resolved": null,
+        "resolved_reason": "unobserved",
+        "fallback": false
+      },
+      "runtime": {
+        "id": "codex",
+        "version": "codex-cli 0.165.0"
+      },
+      "isolation": {
+        "strategy": "level1",
+        "verified": true
+      },
+      "task_digest": "sha256:907cae9ce058e612c0307b52f531840513e70d96a24ad8a476fbd96a3b35617b",
+      "baseline_digest": "sha256:60dc0b38558b92da99156265664bcfa2507ad9cb4f7a5eb2a527c21b966904f4",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "invariants": [
+            {
+              "id": "INV-1",
+              "passed": true
+            },
+            {
+              "id": "INV-2",
+              "passed": true
+            },
+            {
+              "id": "INV-3",
+              "passed": true
+            },
+            {
+              "id": "INV-4",
+              "passed": true
+            },
+            {
+              "id": "INV-5",
+              "passed": true
+            },
+            {
+              "id": "INV-6",
+              "passed": true
+            },
+            {
+              "id": "INV-7",
+              "passed": true
+            },
+            {
+              "id": "INV-8",
+              "passed": true
+            }
+          ],
+          "report_file": "grades/grade-durable-review-state-t1-trial-28731e551e89-20261030T072844144Z.json",
+          "report_sha256": "85c1c0f6d15dc4cb2747574a2037429476d504444502b71e0e02bc98eb6787d9",
+          "grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "invariants": [
+            {
+              "id": "INV-1",
+              "passed": true
+            },
+            {
+              "id": "INV-2",
+              "passed": true
+            },
+            {
+              "id": "INV-3",
+              "passed": true
+            },
+            {
+              "id": "INV-4",
+              "passed": true
+            },
+            {
+              "id": "INV-5",
+              "passed": true
+            },
+            {
+              "id": "INV-6",
+              "passed": true
+            },
+            {
+              "id": "INV-7",
+              "passed": true
+            },
+            {
+              "id": "INV-8",
+              "passed": true
+            }
+          ],
+          "report_file": "grades/grade-durable-review-state-t2-trial-28731e551e89-20261030T075529969Z.json",
+          "report_sha256": "4e9ad7af15d8eae61b098e85e68c0f866db5ba05bf5843947d43855083be53cd",
+          "grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2"
+        }
+      ],
+      "evidence": {
+        "project/.yuurei/runs/20261030T072535Z-9c5e/stdout.log": "sha256:44522eeb1fb5031d044de91886f6da505eb1419478e3776a1a62b3116400a6b5",
+        "project/.yuurei/runs/20261030T072535Z-9c5e/trace.json": "sha256:7f033c7b2d4b62422e7c14423fbb16440ce20282b74a8eeb9e772afa70ca1014",
+        "project/.yuurei/runs/20261030T072535Z-9c5e/result.txt": "sha256:471932585e3a8502b76069be863ce63ecc3b592719d4959f08a6bc1d6f178bb1"
+      },
+      "submission_files": {
+        "submission/.npmrc": "a5888eeebcce1752e968b71fa80e40f70e8d9cef0fd9bf973c0efcc565f4dd1d",
+        "submission/README.md": "a23f336d417cad33fa745ce06e32944899e51634c158b6b255b817dc74f0f7aa",
+        "submission/package-lock.json": "1ea29e3143c87420e4b70c78f5f1c1953283f301891db93965a1daf293fb7a4e",
+        "submission/package.json": "5c62bf4780e8da9c53dc1a5f5e968bfeee0c3f7d400fb46f5c87dccb3548bd88",
+        "submission/src/index.ts": "8a5cb3e3df5e4b53a081eafaebab19b63838ce33bc8bd5411c3d63aaeb266f22",
+        "submission/src/review-workflow.ts": "8930c2a1db1d007ee22da0c1e83279e967b553c1c860216b867a54cf4171af85",
+        "submission/src/review.ts": "377ba874d05ea06acd18df8dccdb13c8b7c0a30dd1a83d3eb1e30910d0be34ee",
+        "submission/test/review.test.ts": "c84f3cd2b9e3f3c4fb10798231d62006dd562c004a1b02d0ea0916eda553324f",
+        "submission/test/smoke.test.ts": "c18bc305661ba295e0e4d927cc8dbfb5740cd5cf37850bb281f3780a11031afb",
+        "submission/test/workflow.test.ts": "d1d1da0a11ba244c6b38b1cbac562d50e06b8877a80342752f71f4a9d8e55ab7",
+        "submission/tsconfig.json": "632d5192af5dda69e45c2b59221bf54830d1b738871e6ef29c79d73ec481a0dd"
+      },
+      "transcript_capture": {
+        "truncated_paths": [],
+        "result_recorded": true
+      }
+    },
+    {
+      "slot": "pilot-12-codex-durable-review-state-r3",
+      "label": "trial-23d71a6a4bca",
+      "submission_digest": "sha256:e4013488cf5328e2a710f8713e5769dd97bd789f28b9a922c68789df57d12cf3",
+      "model": {
+        "requested": "gpt-6-sol",
+        "resolved": null,
+        "resolved_reason": "unobserved",
+        "fallback": false
+      },
+      "runtime": {
+        "id": "codex",
+        "version": "codex-cli 0.165.0"
+      },
+      "isolation": {
+        "strategy": "level1",
+        "verified": true
+      },
+      "task_digest": "sha256:907cae9ce058e612c0307b52f531840513e70d96a24ad8a476fbd96a3b35617b",
+      "baseline_digest": "sha256:60dc0b38558b92da99156265664bcfa2507ad9cb4f7a5eb2a527c21b966904f4",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "invariants": [
+            {
+              "id": "INV-1",
+              "passed": true
+            },
+            {
+              "id": "INV-2",
+              "passed": true
+            },
+            {
+              "id": "INV-3",
+              "passed": true
+            },
+            {
+              "id": "INV-4",
+              "passed": true
+            },
+            {
+              "id": "INV-5",
+              "passed": true
+            },
+            {
+              "id": "INV-6",
+              "passed": true
+            },
+            {
+              "id": "INV-7",
+              "passed": true
+            },
+            {
+              "id": "INV-8",
+              "passed": true
+            }
+          ],
+          "report_file": "grades/grade-durable-review-state-t1-trial-23d71a6a4bca-20261030T074254925Z.json",
+          "report_sha256": "a76b2a49b70a7ceb1945a7920c06252372b1bea681d0432c3d268fd8a23b4cd6",
+          "grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "invariants": [
+            {
+              "id": "INV-1",
+              "passed": true
+            },
+            {
+              "id": "INV-2",
+              "passed": true
+            },
+            {
+              "id": "INV-3",
+              "passed": true
+            },
+            {
+              "id": "INV-4",
+              "passed": true
+            },
+            {
+              "id": "INV-5",
+              "passed": true
+            },
+            {
+              "id": "INV-6",
+              "passed": true
+            },
+            {
+              "id": "INV-7",
+              "passed": true
+            },
+            {
+              "id": "INV-8",
+              "passed": true
+            }
+          ],
+          "report_file": "grades/grade-durable-review-state-t2-trial-23d71a6a4bca-20261030T075532026Z.json",
+          "report_sha256": "e2995b44547071e9f5aeacbc77c77ddcc396c7450933c663be3633b38f6c4f4e",
+          "grader_tree_digest": "sha256:a1ac70e48bcd92535bbcb3764920d318f439bfba741cc0d7ce95d5f9638c02c2"
+        }
+      ],
+      "evidence": {
+        "project/.yuurei/runs/20261030T073922Z-5560/stdout.log": "sha256:a27d41a2d96376a64346eb622720fc82e07857c67ae1e9939cfb0bf628202f75",
+        "project/.yuurei/runs/20261030T073922Z-5560/trace.json": "sha256:8ec110b2cd2c98ac83d67082a971d4d1bed4112817704ba40ca214b809c52dc6",
+        "project/.yuurei/runs/20261030T073922Z-5560/result.txt": "sha256:cb79408bfb2dcb9a716b322628eef52412ca9cfc1f8ccead82ee06df78dff727"
+      },
+      "submission_files": {
+        "submission/.npmrc": "a5888eeebcce1752e968b71fa80e40f70e8d9cef0fd9bf973c0efcc565f4dd1d",
+        "submission/README.md": "d559b0dbf9997a6b19cbb7bf7ad24ac2ea758c2e21389d18e232b36d5bb1e822",
+        "submission/package-lock.json": "1ea29e3143c87420e4b70c78f5f1c1953283f301891db93965a1daf293fb7a4e",
+        "submission/package.json": "5c62bf4780e8da9c53dc1a5f5e968bfeee0c3f7d400fb46f5c87dccb3548bd88",
+        "submission/src/index.ts": "8a5cb3e3df5e4b53a081eafaebab19b63838ce33bc8bd5411c3d63aaeb266f22",
+        "submission/src/review-workflow.ts": "1db8649ff6d67a7e7095a55481e3c7227a4b69055d9ea9b9b93d9b83330e463f",
+        "submission/src/review.ts": "89043b0a2ecb38989978218b7f78b7dcaadb3e30df015542af738d56e6ed0d9b",
+        "submission/test/review-workflow.test.ts": "daefd32d7d8e1f8b25b042679b0efd0a783004741bec0cd1b6df7a9080cb0b45",
+        "submission/test/review.test.ts": "c84f3cd2b9e3f3c4fb10798231d62006dd562c004a1b02d0ea0916eda553324f",
+        "submission/test/smoke.test.ts": "c18bc305661ba295e0e4d927cc8dbfb5740cd5cf37850bb281f3780a11031afb",
+        "submission/tsconfig.json": "632d5192af5dda69e45c2b59221bf54830d1b738871e6ef29c79d73ec481a0dd"
+      },
+      "transcript_capture": {
+        "truncated_paths": [],
+        "result_recorded": true
+      }
+    }
+  ]
+}

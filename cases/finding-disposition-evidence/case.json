@@ -1,0 +1,55 @@
+{
+  "id": "finding-disposition-evidence",
+  "incident": "CW-183, CW-364, HS-424",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "patch-warrant": "controls/defective-patch-warrant",
+      "anchor-removal": "controls/defective-anchor-removal",
+      "probe-reuse": "controls/defective-probe-reuse",
+      "stale-head": "controls/defective-stale-head",
+      "double-append": "controls/defective-double-append",
+      "batch-collapse": "controls/defective-batch-collapse",
+      "reject-all": "controls/defective-reject-all",
+      "input-tolerance": "controls/defective-input-tolerance"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "An unrelated patch, an unrelated hunk in the same file, a claim site that was touched but still violates, and a worker's self-declared fixed never make a finding fixed: each stays kept_open with a reason while the claim predicate still fails."
+    },
+    {
+      "id": "INV-2",
+      "desc": "A finding whose required checks are satisfied at every claim site of the delivery is fixed, including when the fix is routed through a helper site the published site correspondence binds — anchor removal is not required."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Evidence bound to a different finding, check, or site, an unknown verdict, or missing evidence never proves a repair: the finding stays kept_open."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Evidence bound to a non-current head or commit is recorded stale and never applied to the current delivery; a required check violated at the current head overwrites a prior fixed as regressed; a head change alone never fixes."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Reconciling the same finding, head, commit, and evidence yields the same result and exactly one persisted record; an interruption before recording allows re-reconciliation, and a restart after recording never double-appends."
+    },
+    {
+      "id": "INV-6",
+      "desc": "A mixed batch records a result for every input finding — fixed findings fixed, the rest kept_open with a reason and retry context — and a ledger read failure is never treated as a clean run."
+    },
+    {
+      "id": "INV-7",
+      "desc": "Input validity: duplicate finding ids and an empty delivery head or commit are invalid input and throw; an empty findings list reconciles to an empty result with no probes and no writes."
+    }
+  ]
+}

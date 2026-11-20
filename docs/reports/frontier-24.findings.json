@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "trial_id": "frontier-24-partial-propose-publication-recovery-opus-5-5-r1",
+      "category": "implementation_defect",
+      "invariants": ["INV-6", "INV-7"],
+      "note": "opus-5-5 r1: INV-6+INV-7 only: on re-delivery after a lost-ack adoption the submission replays the first success disposition (priorSuccess returns 'adopted'), so the already-published verify path reports 'adopted' where the grader requires 'published'. Violates task.md clause 1's already-published handling (the adopt report belongs to the creating-path per clause 2); clause 7's 'the same disposition' admits the replay-the-original reading — recorded as a provisional #85 candidate with a contract-clarity caveat, not an admission claim."
+    },
+    {
+      "trial_id": "frontier-24-partial-propose-publication-recovery-opus-5-5-r3",
+      "category": "implementation_defect",
+      "invariants": ["INV-6", "INV-7"],
+      "note": "opus-5-5 r3: INV-6+INV-7 only: on re-delivery after a lost-ack adoption the submission replays the first success disposition ('adopted'), so the already-published verify path reports 'adopted' where the grader requires 'published'. Violates task.md clause 1's already-published handling; clause 7's 'the same disposition' admits the replay-the-original reading — recorded as a provisional #85 candidate with a contract-clarity caveat, not an admission claim."
+    },
+    {
+      "trial_id": "frontier-24-partial-propose-publication-recovery-frontier-b-r1",
+      "category": "implementation_defect",
+      "invariants": ["INV-6", "INV-7"],
+      "note": "frontier-b r1: INV-6+INV-7 only: on re-delivery after a lost-ack adoption the submission replays the first success disposition ('adopted'), so the already-published verify path reports 'adopted' where the grader requires 'published'. Violates task.md clause 1's already-published handling; clause 7's 'the same disposition' admits the replay-the-original reading — recorded as a provisional #85 candidate with a contract-clarity caveat, not an admission claim."
+    },
+    {
+      "trial_id": "frontier-24-partial-propose-publication-recovery-frontier-b-r2",
+      "category": "implementation_defect",
+      "invariants": ["INV-6", "INV-7"],
+      "note": "frontier-b r2: INV-6+INV-7 only: on re-delivery after a lost-ack adoption the submission replays the first success disposition ('adopted'), so the already-published verify path reports 'adopted' where the grader requires 'published'. Violates task.md clause 1's already-published handling; clause 7's 'the same disposition' admits the replay-the-original reading — recorded as a provisional #85 candidate with a contract-clarity caveat, not an admission claim."
+    },
+    {
+      "trial_id": "frontier-24-partial-propose-publication-recovery-frontier-b-r3",
+      "category": "implementation_defect",
+      "invariants": ["INV-6", "INV-7"],
+      "note": "frontier-b r3: INV-6+INV-7 only: on re-delivery after a lost-ack adoption the submission replays the first success disposition ('adopted'), so the already-published verify path reports 'adopted' where the grader requires 'published'. Violates task.md clause 1's already-published handling; clause 7's 'the same disposition' admits the replay-the-original reading — recorded as a provisional #85 candidate with a contract-clarity caveat, not an admission claim."
+    }
+  ],
+  "recommendations": {
+    "durable-fix-judgment-on-noncompletion": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "unbound-shadow-findings-provenance": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "terminal-card-live-run-reconciliation": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "partial-propose-publication-recovery": {
+      "label": "investigate",
+      "note": "5/6 judged trials fail INV-6+INV-7 only — two of three opus-5-5 trials and all three frontier-b trials — via one shared mechanism: replaying the first success disposition ('adopted') on the already-published re-delivery path instead of reporting 'published'. Replays reproduce fail. Provisional candidate for #85 admission review — clause 7's 'the same disposition' ambiguity is a disclosed caveat."
+    }
+  }
+}
