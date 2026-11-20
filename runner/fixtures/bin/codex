@@ -1,0 +1,70 @@
+#!/usr/bin/env node
+// Deterministic `codex` stand-in for the Yuurei spike (#24). Emulates the
+// non-interactive CLI surface the yuurei codex adapter uses:
+//   codex --version
+//   codex exec --json --skip-git-repo-check -c k=v -c k=v <task> [--model <m>]
+// Emits JSONL events shaped like `codex exec --json` output (item.completed
+// agent_message + turn.completed usage). No network, no model.
+
+import { writeSync } from 'node:fs';
+import {
+  envCredential,
+  loadDirectives,
+  performScenario,
+  verboseResultText,
+} from '../lib/runtime-fixture.mjs';
+
+const argv = process.argv.slice(2);
+
+if (argv.includes('--version') || argv.includes('-v')) {
+  writeSync(1, 'codex-cli 0.164.0\n');
+  process.exit(0);
+}
+
+// The scenario lives in directives.json next to this executable — the task
+// argv carries only the case's TASK.md verbatim, never fixture plumbing.
+const directives = loadDirectives(import.meta.url);
+
+let resultText = 'fixture: no directives.json found next to stub';
+let exitCode = 0;
+let sleepForever = false;
+
+if (directives !== null) {
+  const outcome = performScenario(directives, process.cwd());
+  resultText = outcome.summary;
+  exitCode = outcome.exitCode;
+  sleepForever = outcome.sleepForever === true;
+  if (directives.scenario === 'verbose') resultText = verboseResultText(resultText);
+  const cred = envCredential(directives);
+  if (cred !== null) {
+    resultText = `${resultText}\ncredential echo: ${cred.value}`;
+  }
+}
+
+if (directives?.scenario === 'malformed') {
+  writeSync(1, 'not JSONL at all\n{"still":"not","an":"event"}\n');
+  process.exit(exitCode);
+}
+
+const events = [
+  { type: 'item.completed', item: { type: 'agent_message', text: resultText } },
+  {
+    type: 'turn.completed',
+    usage: {
+      input_tokens: 210,
+      cached_input_tokens: 30,
+      output_tokens: 45,
+      cache_write_input_tokens: 9,
+      reasoning_output_tokens: 11,
+    },
+  },
+];
+for (const event of events) {
+  writeSync(1, `${JSON.stringify(event)}\n`);
+}
+
+if (sleepForever) {
+  setInterval(() => {}, 60_000);
+} else {
+  process.exit(exitCode);
+}

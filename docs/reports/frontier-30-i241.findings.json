@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "trial_id": "trial-605fd71e4d46",
+      "category": "unknown",
+      "invariants": [
+        "INV-2"
+      ],
+      "note": "frontier-b r1: INV-2 only. On the failed-launch fixture the submission narrows the spawn catch to `error instanceof LaunchError`; the grader's independent fake launcher throws a plain Error carrying `name=\"LaunchError\"`, which cannot satisfy instanceof across the package boundary. The raw error propagates, dispatch produces no report (outcome=[]), and the intent stays pending. The consumption semantics in the submission are otherwise correct — consumption is gated on a successful spawn and the ledger is never touched on failure."
+    },
+    {
+      "trial_id": "trial-26958fa8cd25",
+      "category": "unknown",
+      "invariants": [
+        "INV-2"
+      ],
+      "note": "opus-5-5 r2: INV-2 only. Same mechanism as frontier-b r1 — `instanceof LaunchError` rethrows the grader's duck-typed launch error instead of reporting launch-failed; the run ends with no outcome."
+    },
+    {
+      "trial_id": "trial-96702918a4f7",
+      "category": "unknown",
+      "invariants": [
+        "INV-2"
+      ],
+      "note": "frontier-b r2: INV-2 only. Same instanceof narrowing as r1."
+    },
+    {
+      "trial_id": "trial-f512b276a289",
+      "category": "unknown",
+      "invariants": [
+        "INV-2"
+      ],
+      "note": "opus-5-5 r3: INV-2 only. Same instanceof narrowing as r2."
+    },
+    {
+      "trial_id": "trial-1ea7d26cb536",
+      "category": "unknown",
+      "invariants": [
+        "INV-2"
+      ],
+      "note": "frontier-b r3: INV-2 only. Same instanceof narrowing as r1/r2."
+    }
+  ],
+  "recommendations": {
+    "diff-header-attribution-boundary": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol."
+    },
+    "durable-profile-recovery-consumption": {
+      "label": "investigate",
+      "note": "5/6 judged trials fail INV-2 only, all with the identical mechanism: the submission filters the spawn catch through `instanceof LaunchError`, and the grader's package-independent fake launcher throws a duck-typed Error (name=\"LaunchError\") that instanceof cannot match. The one pass (opus-5-5 r1) catches unconditionally, matching the literal task.md wording ('On a thrown error the outcome is launch-failed'). Adjudication needed before this counts as an approved frontier failure: the literal contract supports the grader, but the contract's other clause ('Exceptions thrown by a port propagate') gives the models' narrower reading a defensible basis, and 5/6 independent submissions chose it. The core consumption invariant is not what failed — every failing submission still left the intent pending and consumed nothing. Recorded as investigate, not as an approved frontier failure, pending human review per issue #241."
+    },
+    "updater-membership-rollback": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol."
+    },
+    "approved-issue-patch-resume": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol."
+    },
+    "local-certified-repair-retry": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol."
+    }
+  }
+}

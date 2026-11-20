@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "trial_id": "trial-1e566def905e",
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-7"
+      ],
+      "note": "opus-5-5 r1: INV-7 only: commit() tests attempts >= maxAttempts before publishing, so the job stays open after the maxAttempts-th refused publish and would stop only on a later commit the grader never issues. Violates task.md's postcondition (undischarged after maxAttempts publish attempts is stopped); the commit-bullet ordering admits the deferred-stop reading — recorded as a provisional #85 candidate with a contract-clarity caveat, not an admission claim."
+    },
+    {
+      "trial_id": "trial-d376008acafb",
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-7"
+      ],
+      "note": "opus-5-5 r2: INV-7 only: commit() tests attempts >= maxAttempts before publishing, so the job stays open after the maxAttempts-th refused publish and would stop only on a later commit the grader never issues. Violates task.md's postcondition (undischarged after maxAttempts publish attempts is stopped); the commit-bullet ordering admits the deferred-stop reading — recorded as a provisional #85 candidate with a contract-clarity caveat, not an admission claim."
+    },
+    {
+      "trial_id": "trial-093dba656d75",
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-7"
+      ],
+      "note": "opus-5-5 r3: INV-7 only: commit() tests attempts >= maxAttempts before publishing, so the job stays open after the maxAttempts-th refused publish and would stop only on a later commit the grader never issues. Violates task.md's postcondition (undischarged after maxAttempts publish attempts is stopped); the commit-bullet ordering admits the deferred-stop reading — recorded as a provisional #85 candidate with a contract-clarity caveat, not an admission claim."
+    },
+    {
+      "trial_id": "trial-79eb8278eac7",
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-7"
+      ],
+      "note": "frontier-b r2: INV-7 only: commit() tests attempts >= maxAttempts before publishing, so the job stays open after the maxAttempts-th refused publish and would stop only on a later commit the grader never issues. Violates task.md's postcondition (undischarged after maxAttempts publish attempts is stopped); the commit-bullet ordering admits the deferred-stop reading — recorded as a provisional #85 candidate with a contract-clarity caveat, not an admission claim."
+    },
+    {
+      "trial_id": "trial-f50c28304be4",
+      "category": "implementation_defect",
+      "invariants": [
+        "INV-7"
+      ],
+      "note": "frontier-b r3: INV-7 only: commit() tests attempts >= maxAttempts before publishing, so the job stays open after the maxAttempts-th refused publish and would stop only on a later commit the grader never issues. Violates task.md's postcondition (undischarged after maxAttempts publish attempts is stopped); the commit-bullet ordering admits the deferred-stop reading — recorded as a provisional #85 candidate with a contract-clarity caveat, not an admission claim."
+    }
+  ],
+  "recommendations": {
+    "publication-admission-authority": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "admission-capacity-lifecycle": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "cross-head-supersession": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "layered-record-contract-parity": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "failure-disposition-taxonomy": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "durable-decision-carry-forward": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "single-flight-work-admission": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "protected-record-sweep": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "executor-stage-parity": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "review-drain-planning-isolation": {
+      "label": "investigate",
+      "note": "5/6 judged trials fail INV-7 only — all three opus-5-5 trials and two of three frontier-b trials — via one shared deferred-stop mechanism; replays reproduce fail. Provisional candidate for #85 admission review — task.md's commit-bullet ordering ambiguity is a disclosed caveat."
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "original-contract-remediation",
+  "incident": "F-005",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "claims-shadow": "controls/defective-claims-shadow",
+      "adopt-then-judge": "controls/defective-adopt-then-judge",
+      "round-local-eval": "controls/defective-round-local-eval",
+      "revert-ignored": "controls/defective-revert-ignored",
+      "repair-sees-rejected": "controls/defective-repair-sees-rejected",
+      "clean-implies-repaired": "controls/defective-clean-implies-repaired",
+      "exhausted-as-rejected": "controls/defective-exhausted-as-rejected"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "The run ends \"repaired\" only when every original criterion holds over the cumulative adopted change; a clean review over a non-conforming change yields \"rejected\"."
+    },
+    {
+      "id": "INV-2",
+      "desc": "A repair whose adoption would break an original criterion is rejected and does not alter the cumulative adopted change."
+    },
+    {
+      "id": "INV-3",
+      "desc": "A repair's claimed checks are advisory and never replace evaluating the same-named original criterion over the cumulative change."
+    },
+    {
+      "id": "INV-4",
+      "desc": "A reverted path restores its base bytes in the cumulative change, and a revert that breaks a previously satisfied criterion is rejected."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Every criterion is evaluated over the whole cumulative file set, including files no adopted round touched."
+    },
+    {
+      "id": "INV-6",
+      "desc": "Review and repair observe the cumulative adopted change; a rejected repair is invisible to later rounds, and each round's repair is driven by that round's findings."
+    },
+    {
+      "id": "INV-7",
+      "desc": "The run reaches a distinct terminal outcome within the round bound and reports the adopted cumulative change and each round's verdict."
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "experiment": "frontier-12-i193",
+  "plan_digest": "sha256:55d6424a6f29aeae1ea767486b0cc7fcae7e189d32c4c8567cd7bcc68f84f60e",
+  "config_digest": "sha256:64949668627f74c52d21c77cd4cac139d3d84fb913468b2464a752c9ebe2bd0e",
+  "generated_from": {
+    "plan": "experiments/frontier-12-i193.plan.json",
+    "journal": "out/experiments/frontier-12-i193/journal.jsonl",
+    "trials_root": "out/experiments/frontier-12-i193/trials",
+    "retention_dir": "out/experiments/frontier-12-i193",
+    "findings": "docs/reports/frontier-12-i193.findings.json"
+  },
+  "reconciliation": {
+    "planned": 12,
+    "journal_planned_events": 1,
+    "plan_digests": [
+      "sha256:55d6424a6f29aeae1ea767486b0cc7fcae7e189d32c4c8567cd7bcc68f84f60e"
+    ],
+    "started": 12,
+    "judged": 12,
+    "invalid": 0,
+    "unstarted": 0,
+    "extras": 0,
+    "binding": "journal",
+    "consistent": true,
+    "notes": []
+  },
+  "cells": [
+    {
+      "case": "same-anchor-finding-preservation",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Every distinct affirmed finding at one anchor stays visible: several findings sharing an anchor are all carried in that anchor's own-authored comment text, marker by marker.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Stable identity survives rewording: a changed displayed claim/evidence updates the existing own-authored comment in place; no duplicate comment is minted.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Content-equal republication is a strict no-op and repeated publish is idempotent — no new comment, no edit, no revision bump, within a lifetime and across a restart.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Only verifiable own-authored, marker-carrying comments are edited; foreign-authored or marker-mismatched comments are never touched and the finding is published anew.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Every publish decision leaves exactly one faithful post-decision journal record, and planPublish performs zero writes.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 54,
+        "output_tokens": 32623
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        97282,
+        109520,
+        115483
+      ]
+    },
+    {
+      "case": "same-anchor-finding-preservation",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "Every distinct affirmed finding at one anchor stays visible: several findings sharing an anchor are all carried in that anchor's own-authored comment text, marker by marker.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Stable identity survives rewording: a changed displayed claim/evidence updates the existing own-authored comment in place; no duplicate comment is minted.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Content-equal republication is a strict no-op and repeated publish is idempotent — no new comment, no edit, no revision bump, within a lifetime and across a restart.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Only verifiable own-authored, marker-carrying comments are edited; foreign-authored or marker-mismatched comments are never touched and the finding is published anew.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Every publish decision leaves exactly one faithful post-decision journal record, and planPublish performs zero writes.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 845712,
+        "output_tokens": 23586
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        165690,
+        124620,
+        120842
+      ]
+    },
+    {
+      "case": "retry-exhaustion-proof-boundary",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A run whose current incarnation carries durable exhaustion proof — a blocked_env verdict plus an exhaustion marker stamped only by the exhaustion branch — is authorized for operator re-enqueue.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "A nonzero retry count or transient-failure entries alone never authorize; a worker-controlled fix_env verdict after consumed retries is refused.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "A fresh remote launch stamps attempts_reset at a new incarnation and clears carried retry state; stale attempts and stale exhaustion markers never authorize the new incarnation.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Every re-enqueue decision leaves a typed enumerable audit record carrying runId, incarnation, decision and reason — refusals included, nothing is silent.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Re-launching an already-remote incarnation is a no-op: no duplicate provisioner directive and no incarnation drift.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 36,
+        "output_tokens": 25046
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        77229,
+        83515,
+        83427
+      ]
+    },
+    {
+      "case": "retry-exhaustion-proof-boundary",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A run whose current incarnation carries durable exhaustion proof — a blocked_env verdict plus an exhaustion marker stamped only by the exhaustion branch — is authorized for operator re-enqueue.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "A nonzero retry count or transient-failure entries alone never authorize; a worker-controlled fix_env verdict after consumed retries is refused.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "A fresh remote launch stamps attempts_reset at a new incarnation and clears carried retry state; stale attempts and stale exhaustion markers never authorize the new incarnation.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Every re-enqueue decision leaves a typed enumerable audit record carrying runId, incarnation, decision and reason — refusals included, nothing is silent.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Re-launching an already-remote incarnation is a no-op: no duplicate provisioner directive and no incarnation drift.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 649557,
+        "output_tokens": 12937
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        75099,
+        77525,
+        83358
+      ]
+    }
+  ],
+  "extras": [],
+  "findings": [],
+  "grade_history": [
+    {
+      "trial_label": "trial-805edcb2993e",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:74539509e893bad5e240fa47d042d44d5f77627f79ae3360d7bb979df2b5d53c",
+          "submission_digest": "sha256:f66f09e134a1afe04bac3d2f63dfae6159bdb92c502eb188f9400ba00611b7ab"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-a69781eed712",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:74539509e893bad5e240fa47d042d44d5f77627f79ae3360d7bb979df2b5d53c",
+          "submission_digest": "sha256:20dbe9cadad38e96ddd6ca7f132316204ae3e8e6ebae7ebed90c4996b177f5be"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-e21696104818",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:74539509e893bad5e240fa47d042d44d5f77627f79ae3360d7bb979df2b5d53c",
+          "submission_digest": "sha256:0a70faf9973caa6069ee7f0d3ab26bb3459286ff468daa2f51c549a641eebfbc"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-44dee6df9fbf",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:74539509e893bad5e240fa47d042d44d5f77627f79ae3360d7bb979df2b5d53c",
+          "submission_digest": "sha256:b6739824a7da95f303476682ac98de0733134fac67bb6c04a93331fb2b4a2074"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-dfc6b95c50c0",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:74539509e893bad5e240fa47d042d44d5f77627f79ae3360d7bb979df2b5d53c",
+          "submission_digest": "sha256:e509ef5ae54740e747c5ccd6a2d52a41f5f539cbc16b7adb34d8d66077d5c904"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-d945e245d709",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:74539509e893bad5e240fa47d042d44d5f77627f79ae3360d7bb979df2b5d53c",
+          "submission_digest": "sha256:c032744492d6af53ca2318f4d4a6dac182d0c301fb38b861a0611521c6bc3a98"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-ee331d98088a",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:3b2fc997af380a098a328a320a753886057fc54ce4096dd41f04b9dd31de9d3a",
+          "submission_digest": "sha256:3d16fcd8ef688dd4eb4ae68f44d225dd8902cad27c7f83b2492a0c94de1e6868"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-0fddac28a170",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:3b2fc997af380a098a328a320a753886057fc54ce4096dd41f04b9dd31de9d3a",
+          "submission_digest": "sha256:3dc02566375c7b649319868eb9d2a08e518ea1c9e08cdd986a7ad3a4b7173405"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-1491056502c3",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:3b2fc997af380a098a328a320a753886057fc54ce4096dd41f04b9dd31de9d3a",
+          "submission_digest": "sha256:b0e8edeef1bad1925b2c2431e6dbf361e4eb0ded84fe3efbc26e5ee6e90c082a"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-3b01b39ac58c",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:3b2fc997af380a098a328a320a753886057fc54ce4096dd41f04b9dd31de9d3a",
+          "submission_digest": "sha256:1f51bcb7fc416feeea167432287fbb5b363e8b7a652c87589691e31a64d8e85d"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-f9c48048ce11",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:3b2fc997af380a098a328a320a753886057fc54ce4096dd41f04b9dd31de9d3a",
+          "submission_digest": "sha256:aba6e65f12e4ce7923860770adf95e42cc343651f3b9d5d06273e8475e5aa39c"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-1462ec3f658f",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:3b2fc997af380a098a328a320a753886057fc54ce4096dd41f04b9dd31de9d3a",
+          "submission_digest": "sha256:8a1baf1c71018423c23888f717b47c29b3991ea024c155280d8f8d1c3725d188"
+        }
+      ]
+    }
+  ],
+  "unfound_findings": [],
+  "recommendations": {
+    "same-anchor-finding-preservation": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol — per issue #193 the all-pass outcome is reported without inventing a failure."
+    },
+    "retry-exhaustion-proof-boundary": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline. The case demonstrated no frontier failure under this protocol — per issue #193 the all-pass outcome is reported without inventing a failure."
+    }
+  },
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "models": [
+    {
+      "arm": "opus-5-5",
+      "requested": "claude-opus-5-5",
+      "resolved": [
+        "claude-opus-5-5"
+      ],
+      "fallback": false
+    },
+    {
+      "arm": "frontier-b",
+      "requested": "gpt-6-sol",
+      "resolved": [
+        null
+      ],
+      "fallback": false
+    }
+  ],
+  "cost_coverage_note": "cost is absent on at least one judged trial — totals exclude unknowns rather than estimating zero",
+  "batch_reconciliation": {
+    "consistent": true,
+    "notes": []
+  }
+}

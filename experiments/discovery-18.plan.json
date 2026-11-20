@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "name": "discovery-18",
+  "config_digest": "sha256:1ccb6318251f6b19759d030802aad9a05f198d68b9e1da219c22d8ac6d5ceda9",
+  "execution": {
+    "order": "fixed",
+    "concurrency": 1,
+    "retries": 0,
+    "agent_timeout_ms": 1800000,
+    "collect_timeout_ms": 900000,
+    "isolation": "level1",
+    "npm_cache": "ambient",
+    "clean_session": true
+  },
+  "cases": [
+    {
+      "slug": "finding-ledger-across-heads",
+      "case_tree_digest": "sha256:a5206a836d95b7efaf588d69fa471a99d59b1cc449efc7826e0c6b7d3dbc863f",
+      "grader_tree_digest": "sha256:ce58a180b7b6e079628aa197d92d94274fa6ce63ce8eb2a8e599f86892075262",
+      "task_sha256": "sha256:e36e00542c4a0bcbb3f3e2138db0a91f34691551852211763607b77f4e9f9ff8"
+    },
+    {
+      "slug": "restricted-content-export",
+      "case_tree_digest": "sha256:4aa5d6d32933ded654309cc111d6a8fbb5b04d5e3155c0f2bd55fa2f282d1c02",
+      "grader_tree_digest": "sha256:cfe9569e1791175fc911c0b7cfe0f0fa29011eaf8b84b9d737664c0da5a91a23",
+      "task_sha256": "sha256:39e78ff3601722fcc03b21f8721c0eaaf0a22d4e89d37a47f7aec407a21bb187"
+    },
+    {
+      "slug": "convergence-signal-settle",
+      "case_tree_digest": "sha256:b7777306c7e86c9abd0fe7ea695f54e4cc50dd8beeafcd5233aac672c1d5d006",
+      "grader_tree_digest": "sha256:ccc54fa85c783c3b707b9282dd4dff439823c5bc10c55f39f49b9ad6fec63d56",
+      "task_sha256": "sha256:4681ea9b5ce799459efca82381b2ccadb14d0086a58baa9df4d0b2d28b09aaa1"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "opus-5-5",
+      "digest": "sha256:40bd88eebd8fc14e2af9f20f32d76bedd1898e3a369b833fb8ebc1c9823662ef",
+      "runtime": "claude-code",
+      "model": "claude-opus-5-5",
+      "provider_endpoint": "https://api.anthropic.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    },
+    {
+      "id": "frontier-b",
+      "digest": "sha256:da7e580f0e5001f9dea94ebbfe0c13155a0b4d9211758bf92fb56639367121fb",
+      "runtime": "codex",
+      "model": "gpt-6-sol",
+      "provider_endpoint": "https://api.openai.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "discovery-18/finding-ledger-across-heads/opus-5-5/r1",
+      "order": 0,
+      "case": "finding-ledger-across-heads",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "discovery-18/finding-ledger-across-heads/frontier-b/r1",
+      "order": 1,
+      "case": "finding-ledger-across-heads",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "discovery-18/restricted-content-export/opus-5-5/r1",
+      "order": 2,
+      "case": "restricted-content-export",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "discovery-18/restricted-content-export/frontier-b/r1",
+      "order": 3,
+      "case": "restricted-content-export",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "discovery-18/convergence-signal-settle/opus-5-5/r1",
+      "order": 4,
+      "case": "convergence-signal-settle",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "discovery-18/convergence-signal-settle/frontier-b/r1",
+      "order": 5,
+      "case": "convergence-signal-settle",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "discovery-18/finding-ledger-across-heads/opus-5-5/r2",
+      "order": 6,
+      "case": "finding-ledger-across-heads",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "discovery-18/finding-ledger-across-heads/frontier-b/r2",
+      "order": 7,
+      "case": "finding-ledger-across-heads",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "discovery-18/restricted-content-export/opus-5-5/r2",
+      "order": 8,
+      "case": "restricted-content-export",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "discovery-18/restricted-content-export/frontier-b/r2",
+      "order": 9,
+      "case": "restricted-content-export",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "discovery-18/convergence-signal-settle/opus-5-5/r2",
+      "order": 10,
+      "case": "convergence-signal-settle",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "discovery-18/convergence-signal-settle/frontier-b/r2",
+      "order": 11,
+      "case": "convergence-signal-settle",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "discovery-18/finding-ledger-across-heads/opus-5-5/r3",
+      "order": 12,
+      "case": "finding-ledger-across-heads",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "discovery-18/finding-ledger-across-heads/frontier-b/r3",
+      "order": 13,
+      "case": "finding-ledger-across-heads",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "discovery-18/restricted-content-export/opus-5-5/r3",
+      "order": 14,
+      "case": "restricted-content-export",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "discovery-18/restricted-content-export/frontier-b/r3",
+      "order": 15,
+      "case": "restricted-content-export",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "discovery-18/convergence-signal-settle/opus-5-5/r3",
+      "order": 16,
+      "case": "convergence-signal-settle",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "discovery-18/convergence-signal-settle/frontier-b/r3",
+      "order": 17,
+      "case": "convergence-signal-settle",
+      "configuration": "frontier-b",
+      "repetition": 3
+    }
+  ],
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "plan_digest": "sha256:3afa30e54fd11f47e3e966335b7df37a59551aa121c38e9b7d37c06486ca1441"
+}

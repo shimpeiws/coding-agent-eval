@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "entries": [],
+  "recommendations": {
+    "shared-bus-attribution-supervision": {
+      "label": "baseline",
+      "note": "6/6 judged trials passed under both frontier configurations against the clarified post-#248 contract, including the cancelDeadlineTie deadline-first rule that all six retained frontier-24-i222 submissions violated under the expanded grader. The clarified contract is solvable; the case produced no measured frontier failure under this protocol and is recommended retained as a solved baseline, not for hackathon-submission admission. Per issue #253 the all-pass outcome is reported without inventing a failure."
+    }
+  }
+}

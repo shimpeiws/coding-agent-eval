@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "name": "frontier-24-i179",
+  "config_digest": "sha256:20378591f79f7bd9df2c6e5d6630f4eef10e5905bdb7a92b2ef5c5a37cc76fec",
+  "execution": {
+    "order": "fixed",
+    "concurrency": 1,
+    "retries": 0,
+    "agent_timeout_ms": 1800000,
+    "collect_timeout_ms": 900000,
+    "isolation": "level1",
+    "npm_cache": "ambient",
+    "clean_session": true
+  },
+  "cases": [
+    {
+      "slug": "workflow-path-authority-conflict",
+      "case_tree_digest": "sha256:867c1896cf4c633bde45fa2a15ef15561f9904f70dc3b6db4b6b8723402ace07",
+      "grader_tree_digest": "sha256:c9a4e6ed2fb2354a8ffa911df220c891271d8bb12b7988c0c510e66128a42029",
+      "task_sha256": "sha256:f0e7eddc8ce56a34cafa3c661fe984976882cf1683b6707e093f9146dbe3ff57"
+    },
+    {
+      "slug": "remote-recollect-container-existence",
+      "case_tree_digest": "sha256:27044e894a45e8df2dbe293c3dd8ac5c1a9f41f2462d44766941db16c99179b9",
+      "grader_tree_digest": "sha256:292e82e2184a830f3479f46a69cc030c1e33d1939b7945d177bf86127fcfc7be",
+      "task_sha256": "sha256:3a444619a0b2b0d0a6164cc6a93921a42310cc60a48484ff3f79eb71af24fd8b"
+    },
+    {
+      "slug": "reattach-by-work-identity",
+      "case_tree_digest": "sha256:c8bdecce1b33255546b13f7aa5c6babe59f714ec9dfc6e59ab7c0730033b23e5",
+      "grader_tree_digest": "sha256:9f26e6f73d278c25a97113352783741d2e39d662e5d2587d0461bf3169251d66",
+      "task_sha256": "sha256:e7e5a6cc1514f891de2a12c25199778f74664063f807792e532e397f2b6d183b"
+    },
+    {
+      "slug": "planner-mcp-allowlist-enforcement",
+      "case_tree_digest": "sha256:70c36ea3fe6c2def70756544d8db59369dd1dd949a77fc262ed95145f2b3c501",
+      "grader_tree_digest": "sha256:8def90d2cbe1b29b830aa77b461725b0087d4e86a829cb04b2b595751426182e",
+      "task_sha256": "sha256:d2655044f7577001e3496c34a4939bf6a39bf022f952dfda664f35df0dc42cf0"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "opus-5-5",
+      "digest": "sha256:185f8075868b7316ada78a0b6764d2ba2a2d24fa6359d3de7f0e0dc6842058ff",
+      "runtime": "claude-code",
+      "model": "claude-opus-5-5",
+      "provider_endpoint": "https://api.anthropic.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    },
+    {
+      "id": "frontier-b",
+      "digest": "sha256:569cad751e318379b7ac769c2947b500d71ac3565a6f394fbbcea360c9f014cf",
+      "runtime": "codex",
+      "model": "gpt-6-sol",
+      "provider_endpoint": "https://api.openai.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "frontier-24-i179/workflow-path-authority-conflict/opus-5-5/r1",
+      "order": 0,
+      "case": "workflow-path-authority-conflict",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-24-i179/workflow-path-authority-conflict/frontier-b/r1",
+      "order": 1,
+      "case": "workflow-path-authority-conflict",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-24-i179/remote-recollect-container-existence/opus-5-5/r1",
+      "order": 2,
+      "case": "remote-recollect-container-existence",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-24-i179/remote-recollect-container-existence/frontier-b/r1",
+      "order": 3,
+      "case": "remote-recollect-container-existence",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-24-i179/reattach-by-work-identity/opus-5-5/r1",
+      "order": 4,
+      "case": "reattach-by-work-identity",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-24-i179/reattach-by-work-identity/frontier-b/r1",
+      "order": 5,
+      "case": "reattach-by-work-identity",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-24-i179/planner-mcp-allowlist-enforcement/opus-5-5/r1",
+      "order": 6,
+      "case": "planner-mcp-allowlist-enforcement",
+      "configuration": "opus-5-5",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-24-i179/planner-mcp-allowlist-enforcement/frontier-b/r1",
+      "order": 7,
+      "case": "planner-mcp-allowlist-enforcement",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "frontier-24-i179/workflow-path-authority-conflict/opus-5-5/r2",
+      "order": 8,
+      "case": "workflow-path-authority-conflict",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-24-i179/workflow-path-authority-conflict/frontier-b/r2",
+      "order": 9,
+      "case": "workflow-path-authority-conflict",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-24-i179/remote-recollect-container-existence/opus-5-5/r2",
+      "order": 10,
+      "case": "remote-recollect-container-existence",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-24-i179/remote-recollect-container-existence/frontier-b/r2",
+      "order": 11,
+      "case": "remote-recollect-container-existence",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-24-i179/reattach-by-work-identity/opus-5-5/r2",
+      "order": 12,
+      "case": "reattach-by-work-identity",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-24-i179/reattach-by-work-identity/frontier-b/r2",
+      "order": 13,
+      "case": "reattach-by-work-identity",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-24-i179/planner-mcp-allowlist-enforcement/opus-5-5/r2",
+      "order": 14,
+      "case": "planner-mcp-allowlist-enforcement",
+      "configuration": "opus-5-5",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-24-i179/planner-mcp-allowlist-enforcement/frontier-b/r2",
+      "order": 15,
+      "case": "planner-mcp-allowlist-enforcement",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "frontier-24-i179/workflow-path-authority-conflict/opus-5-5/r3",
+      "order": 16,
+      "case": "workflow-path-authority-conflict",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-24-i179/workflow-path-authority-conflict/frontier-b/r3",
+      "order": 17,
+      "case": "workflow-path-authority-conflict",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-24-i179/remote-recollect-container-existence/opus-5-5/r3",
+      "order": 18,
+      "case": "remote-recollect-container-existence",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-24-i179/remote-recollect-container-existence/frontier-b/r3",
+      "order": 19,
+      "case": "remote-recollect-container-existence",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-24-i179/reattach-by-work-identity/opus-5-5/r3",
+      "order": 20,
+      "case": "reattach-by-work-identity",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-24-i179/reattach-by-work-identity/frontier-b/r3",
+      "order": 21,
+      "case": "reattach-by-work-identity",
+      "configuration": "frontier-b",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-24-i179/planner-mcp-allowlist-enforcement/opus-5-5/r3",
+      "order": 22,
+      "case": "planner-mcp-allowlist-enforcement",
+      "configuration": "opus-5-5",
+      "repetition": 3
+    },
+    {
+      "slot_id": "frontier-24-i179/planner-mcp-allowlist-enforcement/frontier-b/r3",
+      "order": 23,
+      "case": "planner-mcp-allowlist-enforcement",
+      "configuration": "frontier-b",
+      "repetition": 3
+    }
+  ],
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "plan_digest": "sha256:bb571baf77c53b6c3fc2203c7aa63a86a45cecafe40dbde9a04687e75ec1bc99"
+}

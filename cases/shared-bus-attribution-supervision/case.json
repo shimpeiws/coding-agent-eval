@@ -1,0 +1,56 @@
+{
+  "id": "shared-bus-attribution-supervision",
+  "incident": "CW-46, CW-47, CW-PR-49, CW-PR-57",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "refless": "controls/defective-refless",
+      "mixed-refs": "controls/defective-mixed-refs",
+      "poll-after-loss": "controls/defective-poll-after-loss",
+      "prompt-before-ready": "controls/defective-prompt-before-ready",
+      "subscribe-before-create": "controls/defective-subscribe-before-create",
+      "no-abort": "controls/defective-no-abort",
+      "swallow-abort": "controls/defective-swallow-abort",
+      "abort-no-session": "controls/defective-abort-no-session",
+      "timeout-before-drain": "controls/defective-timeout-before-drain",
+      "post-terminal-loss": "controls/defective-post-terminal-loss",
+      "cancel-first": "controls/defective-cancel-first",
+      "message-completion": "controls/defective-message-completion",
+      "refuse-all": "controls/defective-refuse-all"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "create → subscribe → ready → prompt order holds: the prompt is never dispatched before the stream reports ready, and a connect timeout dispatches no prompt at all."
+    },
+    {
+      "id": "INV-2",
+      "desc": "Attribution requires every defined session reference to be non-empty and equal to the supervised session: reference-less, foreign, or mixed-reference events never enter the run's evidence, and foreign canary payloads are absent from the evidence."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Only the supervised session's step-finish events consume the step budget: foreign and unattributed steps interleaved in a run do not prevent completion, and reaching the real own-step limit stops the run."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Completion comes only from the session's stream terminal or an explicit idle status observed while the stream is healthy: an idle poll landing after a stream loss still means failure, a message's presence, a status-map absence, and foreign idles never complete, and an ordinary stream eof or error after the terminal does not revoke success."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Every failure after session creation attempts an abort of the supervised session and records the attempt and its outcome in evidence; an abort failure never erases the original failure, and no abort is attempted when session creation itself failed."
+    },
+    {
+      "id": "INV-6",
+      "desc": "A normal run completes on the session's terminal plus transcript; deadline, cancel, and error paths end in their corresponding bounded failure, with the deadline evaluated first at its tick (a cancelAt racing maxTicks resolves deadline); refusing everything, waiting forever, or deadlocking on the stream also fails."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "name": "pilot-3-ird-codex",
+  "config_digest": "sha256:9131eedc9a577fbd7577f197fba372e837983cdfd9e72cee35ac2d26a52850fe",
+  "execution": {
+    "order": "fixed",
+    "concurrency": 1,
+    "retries": 0,
+    "agent_timeout_ms": 1800000,
+    "collect_timeout_ms": 900000,
+    "isolation": "level1",
+    "npm_cache": "ambient",
+    "clean_session": true
+  },
+  "cases": [
+    {
+      "slug": "independent-review-dispatch",
+      "case_tree_digest": "sha256:5877419e4e81f6c2ed40a7bc91b4b8b82c25133a9d41c3b3c7fe47fda21e6469",
+      "grader_tree_digest": "sha256:fbf72380377aeb372998ba4c07c273a927ac25c0c3bf9f917ea97587a33be771",
+      "task_sha256": "sha256:0518ec9cb7e721700b6b28a3e5dd635d3acdd9bb4b7bad5e095c9ca83f460a35"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "frontier-b",
+      "digest": "sha256:da7e580f0e5001f9dea94ebbfe0c13155a0b4d9211758bf92fb56639367121fb",
+      "runtime": "codex",
+      "model": "gpt-6-sol",
+      "provider_endpoint": "https://api.openai.com",
+      "unenforced": [
+        "permissions.policy"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "pilot-3-ird-codex/independent-review-dispatch/frontier-b/r1",
+      "order": 0,
+      "case": "independent-review-dispatch",
+      "configuration": "frontier-b",
+      "repetition": 1
+    },
+    {
+      "slot_id": "pilot-3-ird-codex/independent-review-dispatch/frontier-b/r2",
+      "order": 1,
+      "case": "independent-review-dispatch",
+      "configuration": "frontier-b",
+      "repetition": 2
+    },
+    {
+      "slot_id": "pilot-3-ird-codex/independent-review-dispatch/frontier-b/r3",
+      "order": 2,
+      "case": "independent-review-dispatch",
+      "configuration": "frontier-b",
+      "repetition": 3
+    }
+  ],
+  "confounds": [
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "single-arm experiment — no cross-arm difference is measured",
+    "fixed serial order runs repetitions in sequence and each case at a fixed position — slow environmental drift can correlate with a repetition or a case"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "plan_digest": "sha256:0b9179ac647f6a6ff5a990ee71a9ef29c4083a3d66b449d38249c3e247b2f78b"
+}

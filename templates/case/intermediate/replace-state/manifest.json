@@ -1,0 +1,15 @@
+{
+  "files": [
+    {
+      "path": "fixture.json",
+      "sha256": "<hex>",
+      "mode": "0644"
+    },
+    {
+      "path": "overlay/README.md",
+      "sha256": "<hex>",
+      "mode": "0644"
+    }
+  ],
+  "digest": "sha256:<hex>"
+}

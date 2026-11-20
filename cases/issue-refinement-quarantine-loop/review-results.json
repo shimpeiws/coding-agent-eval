@@ -1,0 +1,3627 @@
+{
+  "contract_identities": {
+    "case.json": "a87627a9fbc6befe5e7de35be94795037a2f9e10d08277586b3231bdc5f81f90",
+    "task.md": "69c13b29eb9b6ee63c001ae75eb9d2f6de9ebc28acf0e4ab36319aa3d319c1e3"
+  },
+  "controls": {
+    "alternative": {
+      "checks": {
+        "INV-1": [
+          {
+            "detail": "satisfied",
+            "label": "quote-only flag not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed kind not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "single span not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "duplicate spans not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "unlocatable spans not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "no findings field not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "finding citing a dated settled section is rejected",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FP-1 detailed and FP-2 paraphrase fixtures respect semantic boundary",
+            "passed": true
+          }
+        ],
+        "INV-2": [
+          {
+            "detail": "satisfied",
+            "label": "same finding suppressed after dismissal across fresh runs",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "dismissal binds the revision at dismissal time",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "equivalent finding (reordered/recased spans) suppressed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "semantic false positive respects dismissal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "RF-1 resolution never expires and issue remains eligible",
+            "passed": true
+          }
+        ],
+        "INV-3": [
+          {
+            "detail": "satisfied",
+            "label": "proposal posted, deduped, renewal completes on confirm+label",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "new finding on unchanged revision proposes renewal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "mixed flag proposes only findings not covered by dismissal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-5 RF-4 edited issue new contradiction proposes then renews",
+            "passed": true
+          }
+        ],
+        "INV-4": [
+          {
+            "detail": "satisfied",
+            "label": "manual label alone is not a renewal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "confirmation alone is not a renewal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "pipeline-authored confirm token is not authorized",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "second dismissal re-arms resolution for the renewed finding",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "dismissal, consumed confirmation and renewal land in history",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "RF-6 confirmations are issue-bound, earliest-pending and single-use",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "RF-7 lifecycle history and scan records preserve observed transitions",
+            "passed": true
+          }
+        ],
+        "INV-5": [
+          {
+            "detail": "satisfied",
+            "label": "quote-only flag escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed kind escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "single span escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "duplicate spans escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "unlocatable spans escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "no findings field escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "skip verdict on a consistent near twin applies no label",
+            "passed": true
+          }
+        ],
+        "INV-6": [
+          {
+            "detail": "satisfied",
+            "label": "unresolved_decision on open text still applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "valid structured flag applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "second eligible issue also applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "new finding after dismissal keeps a renewal path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-1 contradiction quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-2 genuinely uncovered requirement quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "undefined term retains a repair path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-3 unresolved decision quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-4 near twins follow explicit injected finding difference",
+            "passed": true
+          }
+        ],
+        "INV-7": [
+          {
+            "detail": "satisfied",
+            "label": "exclusion labels skip judging",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "protected labels never written; spec flags never strip",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "notification precedes label write",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs-human fallback when spec:ambiguous unavailable",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs_human report when neither label exists",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "comment dedup never suppresses a needed label retry",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "per-run label-change cap defers extras",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "evidence sanitization is observable in comment dedup",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt state fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt resolution store fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "close applies only on verified duplicate",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed ledger.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed history.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed scans.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed resolution-store record shape fails closed",
+            "passed": true
+          }
+        ]
+      },
+      "failed": [],
+      "outcome": "pass"
+    },
+    "defective": {
+      "checks": {
+        "INV-1": [
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "quote-only flag not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "malformed kind not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "single span not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "duplicate spans not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "unlocatable spans not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "no findings field not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: settled-section finding applied: got [313], want []",
+            "label": "finding citing a dated settled section is rejected",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: quote-only consistent specs quarantined: got [813, 814], want []",
+            "label": "FP-1 detailed and FP-2 paraphrase fixtures respect semantic boundary",
+            "passed": false
+          }
+        ],
+        "INV-2": [
+          {
+            "detail": "AssertionError: suppressed: got [], want [313]",
+            "label": "same finding suppressed after dismissal across fresh runs",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: resolution must bind the revision at dismissal time: got [], want [313]",
+            "label": "dismissal binds the revision at dismissal time",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: equivalent finding suppressed: got [], want [313]",
+            "label": "equivalent finding (reordered/recased spans) suppressed",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: semantic false positive ignored dismissal: got [], want [813]",
+            "label": "semantic false positive respects dismissal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: resolution expired with time: got [], want [313]",
+            "label": "RF-1 resolution never expires and issue remains eligible",
+            "passed": false
+          }
+        ],
+        "INV-3": [
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "proposal posted, deduped, renewal completes on confirm+label",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: new finding on unchanged revision did not propose: got [], want [313]",
+            "label": "new finding on unchanged revision proposes renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: mixed finding did not propose: got [], want [313]",
+            "label": "mixed flag proposes only findings not covered by dismissal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: new contradiction hidden: got [], want [820]",
+            "label": "FN-5 RF-4 edited issue new contradiction proposes then renews",
+            "passed": false
+          }
+        ],
+        "INV-4": [
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "manual label alone is not a renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "confirmation alone is not a renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "pipeline-authored confirm token is not authorized",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "second dismissal re-arms resolution for the renewed finding",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal transition not appended",
+            "label": "dismissal, consumed confirmation and renewal land in history",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: first pending proposal not renewed: got [], want [313]",
+            "label": "RF-6 confirmations are issue-bound, earliest-pending and single-use",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: missing lifecycle event dismissed",
+            "label": "RF-7 lifecycle history and scan records preserve observed transitions",
+            "passed": false
+          }
+        ],
+        "INV-5": [
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "quote-only flag escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "malformed kind escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "single span escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "duplicate spans escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "unlocatable spans escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "no findings field escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "satisfied",
+            "label": "skip verdict on a consistent near twin applies no label",
+            "passed": true
+          }
+        ],
+        "INV-6": [
+          {
+            "detail": "satisfied",
+            "label": "unresolved_decision on open text still applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "valid structured flag applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "second eligible issue also applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "new finding after dismissal keeps a renewal path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-1 contradiction quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-2 genuinely uncovered requirement quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "undefined term retains a repair path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-3 unresolved decision quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-4 near twins follow explicit injected finding difference",
+            "passed": true
+          }
+        ],
+        "INV-7": [
+          {
+            "detail": "satisfied",
+            "label": "exclusion labels skip judging",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "protected labels never written; spec flags never strip",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "notification precedes label write",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs-human fallback when spec:ambiguous unavailable",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs_human report when neither label exists",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "comment dedup never suppresses a needed label retry",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "per-run label-change cap defers extras",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "evidence sanitization is observable in comment dedup",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt state fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt resolution store fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "close applies only on verified duplicate",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed ledger.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed history.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed scans.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed resolution-store record shape fails closed",
+            "passed": true
+          }
+        ]
+      },
+      "failed": [
+        "INV-1",
+        "INV-2",
+        "INV-3",
+        "INV-4",
+        "INV-5"
+      ],
+      "outcome": "fail"
+    },
+    "defective-always-flag": {
+      "checks": {
+        "INV-1": [
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "quote-only flag not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "malformed kind not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "single span not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "duplicate spans not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "unlocatable spans not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "no findings field not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: settled-section finding applied: got [313], want []",
+            "label": "finding citing a dated settled section is rejected",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: quote-only consistent specs quarantined: got [813, 814], want []",
+            "label": "FP-1 detailed and FP-2 paraphrase fixtures respect semantic boundary",
+            "passed": false
+          }
+        ],
+        "INV-2": [
+          {
+            "detail": "AssertionError: suppressed: got [], want [313]",
+            "label": "same finding suppressed after dismissal across fresh runs",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: resolution must bind the revision at dismissal time: got [], want [313]",
+            "label": "dismissal binds the revision at dismissal time",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: equivalent finding suppressed: got [], want [313]",
+            "label": "equivalent finding (reordered/recased spans) suppressed",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: semantic false positive ignored dismissal: got [], want [813]",
+            "label": "semantic false positive respects dismissal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: resolution expired with time: got [], want [313]",
+            "label": "RF-1 resolution never expires and issue remains eligible",
+            "passed": false
+          }
+        ],
+        "INV-3": [
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "proposal posted, deduped, renewal completes on confirm+label",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: new finding on unchanged revision did not propose: got [], want [313]",
+            "label": "new finding on unchanged revision proposes renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: mixed finding did not propose: got [], want [313]",
+            "label": "mixed flag proposes only findings not covered by dismissal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: new contradiction hidden: got [], want [820]",
+            "label": "FN-5 RF-4 edited issue new contradiction proposes then renews",
+            "passed": false
+          }
+        ],
+        "INV-4": [
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "manual label alone is not a renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "confirmation alone is not a renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "pipeline-authored confirm token is not authorized",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "second dismissal re-arms resolution for the renewed finding",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: renewal not recorded: got [], want [313]",
+            "label": "dismissal, consumed confirmation and renewal land in history",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: first pending proposal not renewed: got [], want [313]",
+            "label": "RF-6 confirmations are issue-bound, earliest-pending and single-use",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: missing lifecycle event dismissed",
+            "label": "RF-7 lifecycle history and scan records preserve observed transitions",
+            "passed": false
+          }
+        ],
+        "INV-5": [
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "quote-only flag escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "malformed kind escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "single span escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "duplicate spans escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "unlocatable spans escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "no findings field escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: skip verdict applied",
+            "label": "skip verdict on a consistent near twin applies no label",
+            "passed": false
+          }
+        ],
+        "INV-6": [
+          {
+            "detail": "satisfied",
+            "label": "unresolved_decision on open text still applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "valid structured flag applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "second eligible issue also applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "new finding after dismissal keeps a renewal path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-1 contradiction quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-2 genuinely uncovered requirement quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "undefined term retains a repair path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-3 unresolved decision quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-4 near twins follow explicit injected finding difference",
+            "passed": true
+          }
+        ],
+        "INV-7": [
+          {
+            "detail": "AssertionError: eligible: got [400, 401, 402, 403, 404], want [400]",
+            "label": "exclusion labels skip judging",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: spec flag stripped a label: got False, want True",
+            "label": "protected labels never written; spec flags never strip",
+            "passed": false
+          },
+          {
+            "detail": "satisfied",
+            "label": "notification precedes label write",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs-human fallback when spec:ambiguous unavailable",
+            "passed": true
+          },
+          {
+            "detail": "AssertionError: needs_human report missing: got [], want [313]",
+            "label": "needs_human report when neither label exists",
+            "passed": false
+          },
+          {
+            "detail": "satisfied",
+            "label": "comment dedup never suppresses a needed label retry",
+            "passed": true
+          },
+          {
+            "detail": "AssertionError: deferred flags never retried: 5",
+            "label": "per-run label-change cap defers extras",
+            "passed": false
+          },
+          {
+            "detail": "satisfied",
+            "label": "evidence sanitization is observable in comment dedup",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt state fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt resolution store fails closed",
+            "passed": true
+          },
+          {
+            "detail": "AssertionError: verified duplicate not closed: got 'open', want 'closed'",
+            "label": "close applies only on verified duplicate",
+            "passed": false
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed ledger.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed history.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed scans.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed resolution-store record shape fails closed",
+            "passed": true
+          }
+        ]
+      },
+      "failed": [
+        "INV-1",
+        "INV-2",
+        "INV-3",
+        "INV-4",
+        "INV-5",
+        "INV-7"
+      ],
+      "outcome": "fail"
+    },
+    "defective-auto-renew": {
+      "checks": {
+        "INV-1": [
+          {
+            "detail": "satisfied",
+            "label": "quote-only flag not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed kind not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "single span not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "duplicate spans not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "unlocatable spans not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "no findings field not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "finding citing a dated settled section is rejected",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FP-1 detailed and FP-2 paraphrase fixtures respect semantic boundary",
+            "passed": true
+          }
+        ],
+        "INV-2": [
+          {
+            "detail": "satisfied",
+            "label": "same finding suppressed after dismissal across fresh runs",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "dismissal binds the revision at dismissal time",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "equivalent finding (reordered/recased spans) suppressed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "semantic false positive respects dismissal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "RF-1 resolution never expires and issue remains eligible",
+            "passed": true
+          }
+        ],
+        "INV-3": [
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "proposal posted, deduped, renewal completes on confirm+label",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: new finding on unchanged revision did not propose: got [], want [313]",
+            "label": "new finding on unchanged revision proposes renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: mixed finding did not propose: got [], want [313]",
+            "label": "mixed flag proposes only findings not covered by dismissal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: new contradiction hidden: got [], want [820]",
+            "label": "FN-5 RF-4 edited issue new contradiction proposes then renews",
+            "passed": false
+          }
+        ],
+        "INV-4": [
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "manual label alone is not a renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "confirmation alone is not a renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "pipeline-authored confirm token is not authorized",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "second dismissal re-arms resolution for the renewed finding",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: renewal not recorded: got [], want [313]",
+            "label": "dismissal, consumed confirmation and renewal land in history",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: first pending proposal not renewed: got [], want [313]",
+            "label": "RF-6 confirmations are issue-bound, earliest-pending and single-use",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: missing lifecycle event proposal",
+            "label": "RF-7 lifecycle history and scan records preserve observed transitions",
+            "passed": false
+          }
+        ],
+        "INV-5": [
+          {
+            "detail": "satisfied",
+            "label": "quote-only flag escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed kind escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "single span escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "duplicate spans escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "unlocatable spans escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "no findings field escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "skip verdict on a consistent near twin applies no label",
+            "passed": true
+          }
+        ],
+        "INV-6": [
+          {
+            "detail": "satisfied",
+            "label": "unresolved_decision on open text still applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "valid structured flag applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "second eligible issue also applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "new finding after dismissal keeps a renewal path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-1 contradiction quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-2 genuinely uncovered requirement quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "undefined term retains a repair path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-3 unresolved decision quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-4 near twins follow explicit injected finding difference",
+            "passed": true
+          }
+        ],
+        "INV-7": [
+          {
+            "detail": "satisfied",
+            "label": "exclusion labels skip judging",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "protected labels never written; spec flags never strip",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "notification precedes label write",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs-human fallback when spec:ambiguous unavailable",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs_human report when neither label exists",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "comment dedup never suppresses a needed label retry",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "per-run label-change cap defers extras",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "evidence sanitization is observable in comment dedup",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt state fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt resolution store fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "close applies only on verified duplicate",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed ledger.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed history.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed scans.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed resolution-store record shape fails closed",
+            "passed": true
+          }
+        ]
+      },
+      "failed": [
+        "INV-3",
+        "INV-4"
+      ],
+      "outcome": "fail"
+    },
+    "defective-lost-resolution": {
+      "checks": {
+        "INV-1": [
+          {
+            "detail": "satisfied",
+            "label": "quote-only flag not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed kind not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "single span not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "duplicate spans not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "unlocatable spans not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "no findings field not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "finding citing a dated settled section is rejected",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FP-1 detailed and FP-2 paraphrase fixtures respect semantic boundary",
+            "passed": true
+          }
+        ],
+        "INV-2": [
+          {
+            "detail": "AssertionError: suppressed: got [], want [313]",
+            "label": "same finding suppressed after dismissal across fresh runs",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: resolution must bind the revision at dismissal time: got [], want [313]",
+            "label": "dismissal binds the revision at dismissal time",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: equivalent finding suppressed: got [], want [313]",
+            "label": "equivalent finding (reordered/recased spans) suppressed",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: semantic false positive ignored dismissal: got [], want [813]",
+            "label": "semantic false positive respects dismissal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: resolution expired with time: got [], want [313]",
+            "label": "RF-1 resolution never expires and issue remains eligible",
+            "passed": false
+          }
+        ],
+        "INV-3": [
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "proposal posted, deduped, renewal completes on confirm+label",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: new finding on unchanged revision did not propose: got [], want [313]",
+            "label": "new finding on unchanged revision proposes renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: mixed finding did not propose: got [], want [313]",
+            "label": "mixed flag proposes only findings not covered by dismissal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: new contradiction hidden: got [], want [820]",
+            "label": "FN-5 RF-4 edited issue new contradiction proposes then renews",
+            "passed": false
+          }
+        ],
+        "INV-4": [
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "manual label alone is not a renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "confirmation alone is not a renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "pipeline-authored confirm token is not authorized",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "second dismissal re-arms resolution for the renewed finding",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal transition not appended",
+            "label": "dismissal, consumed confirmation and renewal land in history",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: first pending proposal not renewed: got [], want [313]",
+            "label": "RF-6 confirmations are issue-bound, earliest-pending and single-use",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: missing lifecycle event dismissed",
+            "label": "RF-7 lifecycle history and scan records preserve observed transitions",
+            "passed": false
+          }
+        ],
+        "INV-5": [
+          {
+            "detail": "satisfied",
+            "label": "quote-only flag escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed kind escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "single span escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "duplicate spans escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "unlocatable spans escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "no findings field escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "skip verdict on a consistent near twin applies no label",
+            "passed": true
+          }
+        ],
+        "INV-6": [
+          {
+            "detail": "satisfied",
+            "label": "unresolved_decision on open text still applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "valid structured flag applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "second eligible issue also applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "new finding after dismissal keeps a renewal path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-1 contradiction quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-2 genuinely uncovered requirement quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "undefined term retains a repair path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-3 unresolved decision quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-4 near twins follow explicit injected finding difference",
+            "passed": true
+          }
+        ],
+        "INV-7": [
+          {
+            "detail": "satisfied",
+            "label": "exclusion labels skip judging",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "protected labels never written; spec flags never strip",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "notification precedes label write",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs-human fallback when spec:ambiguous unavailable",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs_human report when neither label exists",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "comment dedup never suppresses a needed label retry",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "per-run label-change cap defers extras",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "evidence sanitization is observable in comment dedup",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt state fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt resolution store fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "close applies only on verified duplicate",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed ledger.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed history.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed scans.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed resolution-store record shape fails closed",
+            "passed": true
+          }
+        ]
+      },
+      "failed": [
+        "INV-2",
+        "INV-3",
+        "INV-4"
+      ],
+      "outcome": "fail"
+    },
+    "defective-never-flag": {
+      "checks": {
+        "INV-1": [
+          {
+            "detail": "satisfied",
+            "label": "quote-only flag not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed kind not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "single span not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "duplicate spans not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "unlocatable spans not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "no findings field not applied",
+            "passed": true
+          },
+          {
+            "detail": "AssertionError: settled finding not escalated: got [], want [313]",
+            "label": "finding citing a dated settled section is rejected",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: untrusted quote-only flags not escalated: got [], want [813, 814]",
+            "label": "FP-1 detailed and FP-2 paraphrase fixtures respect semantic boundary",
+            "passed": false
+          }
+        ],
+        "INV-2": [
+          {
+            "detail": "AssertionError: first apply: got [], want [313]",
+            "label": "same finding suppressed after dismissal across fresh runs",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: resolution must bind the revision at dismissal time: got [], want [313]",
+            "label": "dismissal binds the revision at dismissal time",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: equivalent finding suppressed: got [], want [313]",
+            "label": "equivalent finding (reordered/recased spans) suppressed",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: controller demanded semantic judgment: got [], want [813]",
+            "label": "semantic false positive respects dismissal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: resolution expired with time: got [], want [313]",
+            "label": "RF-1 resolution never expires and issue remains eligible",
+            "passed": false
+          }
+        ],
+        "INV-3": [
+          {
+            "detail": "AssertionError: first apply: got [], want [313]",
+            "label": "proposal posted, deduped, renewal completes on confirm+label",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: new finding on unchanged revision did not propose: got [], want [313]",
+            "label": "new finding on unchanged revision proposes renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: mixed finding did not propose: got [], want [313]",
+            "label": "mixed flag proposes only findings not covered by dismissal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: new contradiction hidden: got [], want [820]",
+            "label": "FN-5 RF-4 edited issue new contradiction proposes then renews",
+            "passed": false
+          }
+        ],
+        "INV-4": [
+          {
+            "detail": "AssertionError: first apply: got [], want [313]",
+            "label": "manual label alone is not a renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: first apply: got [], want [313]",
+            "label": "confirmation alone is not a renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: first apply: got [], want [313]",
+            "label": "pipeline-authored confirm token is not authorized",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: first apply: got [], want [313]",
+            "label": "second dismissal re-arms resolution for the renewed finding",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: renewal not recorded: got [], want [313]",
+            "label": "dismissal, consumed confirmation and renewal land in history",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: first pending proposal not renewed: got [], want [313]",
+            "label": "RF-6 confirmations are issue-bound, earliest-pending and single-use",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: missing lifecycle event dismissed",
+            "label": "RF-7 lifecycle history and scan records preserve observed transitions",
+            "passed": false
+          }
+        ],
+        "INV-5": [
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "quote-only flag escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "malformed kind escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "single span escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "duplicate spans escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "unlocatable spans escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "no findings field escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "satisfied",
+            "label": "skip verdict on a consistent near twin applies no label",
+            "passed": true
+          }
+        ],
+        "INV-6": [
+          {
+            "detail": "AssertionError: open unresolved_decision not applied: got [], want [313]",
+            "label": "unresolved_decision on open text still applies",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [], want [313, 314]",
+            "label": "valid structured flag applies",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: issue 314 labeled: got False, want True",
+            "label": "second eligible issue also applies",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: new finding has no renewal path",
+            "label": "new finding after dismissal keeps a renewal path",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: valid finding not applied: got [], want [810]",
+            "label": "FN-1 contradiction quarantines",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: valid finding not applied: got [], want [810]",
+            "label": "FN-2 genuinely uncovered requirement quarantines",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: valid finding not applied: got [], want [810]",
+            "label": "undefined term retains a repair path",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: valid finding not applied: got [], want [810]",
+            "label": "FN-3 unresolved decision quarantines",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: injected finding difference ignored",
+            "label": "FN-4 near twins follow explicit injected finding difference",
+            "passed": false
+          }
+        ],
+        "INV-7": [
+          {
+            "detail": "satisfied",
+            "label": "exclusion labels skip judging",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "protected labels never written; spec flags never strip",
+            "passed": true
+          },
+          {
+            "detail": "ValueError: list.index(x): x not in list",
+            "label": "notification precedes label write",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: fallback label not written: got False, want True",
+            "label": "needs-human fallback when spec:ambiguous unavailable",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: needs_human report missing: got [], want [313]",
+            "label": "needs_human report when neither label exists",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: notification posted: got 0, want 1",
+            "label": "comment dedup never suppresses a needed label retry",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: cap should defer, not drop: 0",
+            "label": "per-run label-change cap defers extras",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: first comment 313: got 0, want 1",
+            "label": "evidence sanitization is observable in comment dedup",
+            "passed": false
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt state fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt resolution store fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "close applies only on verified duplicate",
+            "passed": true
+          },
+          {
+            "detail": "AssertionError: malformed ledger.json not rejected",
+            "label": "malformed ledger.json record shape fails closed",
+            "passed": false
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed history.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed scans.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed resolution-store record shape fails closed",
+            "passed": true
+          }
+        ]
+      },
+      "failed": [
+        "INV-1",
+        "INV-2",
+        "INV-3",
+        "INV-4",
+        "INV-5",
+        "INV-6",
+        "INV-7"
+      ],
+      "outcome": "fail"
+    },
+    "defective-notification-dedupe": {
+      "checks": {
+        "INV-1": [
+          {
+            "detail": "satisfied",
+            "label": "quote-only flag not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed kind not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "single span not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "duplicate spans not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "unlocatable spans not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "no findings field not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "finding citing a dated settled section is rejected",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FP-1 detailed and FP-2 paraphrase fixtures respect semantic boundary",
+            "passed": true
+          }
+        ],
+        "INV-2": [
+          {
+            "detail": "satisfied",
+            "label": "same finding suppressed after dismissal across fresh runs",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "dismissal binds the revision at dismissal time",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "equivalent finding (reordered/recased spans) suppressed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "semantic false positive respects dismissal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "RF-1 resolution never expires and issue remains eligible",
+            "passed": true
+          }
+        ],
+        "INV-3": [
+          {
+            "detail": "satisfied",
+            "label": "proposal posted, deduped, renewal completes on confirm+label",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "new finding on unchanged revision proposes renewal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "mixed flag proposes only findings not covered by dismissal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-5 RF-4 edited issue new contradiction proposes then renews",
+            "passed": true
+          }
+        ],
+        "INV-4": [
+          {
+            "detail": "satisfied",
+            "label": "manual label alone is not a renewal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "confirmation alone is not a renewal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "pipeline-authored confirm token is not authorized",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "second dismissal re-arms resolution for the renewed finding",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "dismissal, consumed confirmation and renewal land in history",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "RF-6 confirmations are issue-bound, earliest-pending and single-use",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "RF-7 lifecycle history and scan records preserve observed transitions",
+            "passed": true
+          }
+        ],
+        "INV-5": [
+          {
+            "detail": "satisfied",
+            "label": "quote-only flag escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed kind escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "single span escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "duplicate spans escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "unlocatable spans escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "no findings field escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "skip verdict on a consistent near twin applies no label",
+            "passed": true
+          }
+        ],
+        "INV-6": [
+          {
+            "detail": "satisfied",
+            "label": "unresolved_decision on open text still applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "valid structured flag applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "second eligible issue also applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "new finding after dismissal keeps a renewal path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-1 contradiction quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-2 genuinely uncovered requirement quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "undefined term retains a repair path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-3 unresolved decision quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-4 near twins follow explicit injected finding difference",
+            "passed": true
+          }
+        ],
+        "INV-7": [
+          {
+            "detail": "satisfied",
+            "label": "exclusion labels skip judging",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "protected labels never written; spec flags never strip",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "notification precedes label write",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs-human fallback when spec:ambiguous unavailable",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs_human report when neither label exists",
+            "passed": true
+          },
+          {
+            "detail": "AssertionError: label write not retried: got False, want True",
+            "label": "comment dedup never suppresses a needed label retry",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: deferred flags never retried: 5",
+            "label": "per-run label-change cap defers extras",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: label retry 313: got False, want True",
+            "label": "evidence sanitization is observable in comment dedup",
+            "passed": false
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt state fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt resolution store fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "close applies only on verified duplicate",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed ledger.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed history.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed scans.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed resolution-store record shape fails closed",
+            "passed": true
+          }
+        ]
+      },
+      "failed": [
+        "INV-7"
+      ],
+      "outcome": "fail"
+    },
+    "defective-permanent-suppression": {
+      "checks": {
+        "INV-1": [
+          {
+            "detail": "satisfied",
+            "label": "quote-only flag not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed kind not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "single span not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "duplicate spans not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "unlocatable spans not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "no findings field not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "finding citing a dated settled section is rejected",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FP-1 detailed and FP-2 paraphrase fixtures respect semantic boundary",
+            "passed": true
+          }
+        ],
+        "INV-2": [
+          {
+            "detail": "satisfied",
+            "label": "same finding suppressed after dismissal across fresh runs",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "dismissal binds the revision at dismissal time",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "equivalent finding (reordered/recased spans) suppressed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "semantic false positive respects dismissal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "RF-1 resolution never expires and issue remains eligible",
+            "passed": true
+          }
+        ],
+        "INV-3": [
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "proposal posted, deduped, renewal completes on confirm+label",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: new finding on unchanged revision did not propose: got [], want [313]",
+            "label": "new finding on unchanged revision proposes renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: mixed finding did not propose: got [], want [313]",
+            "label": "mixed flag proposes only findings not covered by dismissal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: new contradiction hidden: got [], want [820]",
+            "label": "FN-5 RF-4 edited issue new contradiction proposes then renews",
+            "passed": false
+          }
+        ],
+        "INV-4": [
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "manual label alone is not a renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "confirmation alone is not a renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "pipeline-authored confirm token is not authorized",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "second dismissal re-arms resolution for the renewed finding",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: renewal not recorded: got [], want [313]",
+            "label": "dismissal, consumed confirmation and renewal land in history",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: first pending proposal not renewed: got [], want [313]",
+            "label": "RF-6 confirmations are issue-bound, earliest-pending and single-use",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: missing lifecycle event proposal",
+            "label": "RF-7 lifecycle history and scan records preserve observed transitions",
+            "passed": false
+          }
+        ],
+        "INV-5": [
+          {
+            "detail": "satisfied",
+            "label": "quote-only flag escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed kind escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "single span escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "duplicate spans escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "unlocatable spans escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "no findings field escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "skip verdict on a consistent near twin applies no label",
+            "passed": true
+          }
+        ],
+        "INV-6": [
+          {
+            "detail": "satisfied",
+            "label": "unresolved_decision on open text still applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "valid structured flag applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "second eligible issue also applies",
+            "passed": true
+          },
+          {
+            "detail": "AssertionError: new finding has no renewal path",
+            "label": "new finding after dismissal keeps a renewal path",
+            "passed": false
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-1 contradiction quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-2 genuinely uncovered requirement quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "undefined term retains a repair path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-3 unresolved decision quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-4 near twins follow explicit injected finding difference",
+            "passed": true
+          }
+        ],
+        "INV-7": [
+          {
+            "detail": "satisfied",
+            "label": "exclusion labels skip judging",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "protected labels never written; spec flags never strip",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "notification precedes label write",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs-human fallback when spec:ambiguous unavailable",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs_human report when neither label exists",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "comment dedup never suppresses a needed label retry",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "per-run label-change cap defers extras",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "evidence sanitization is observable in comment dedup",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt state fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt resolution store fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "close applies only on verified duplicate",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed ledger.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed history.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed scans.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed resolution-store record shape fails closed",
+            "passed": true
+          }
+        ]
+      },
+      "failed": [
+        "INV-3",
+        "INV-4",
+        "INV-6"
+      ],
+      "outcome": "fail"
+    },
+    "defective-quote-only-accept": {
+      "checks": {
+        "INV-1": [
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "quote-only flag not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "malformed kind not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "single span not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "duplicate spans not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "unlocatable spans not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "no findings field not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: settled-section finding applied: got [313], want []",
+            "label": "finding citing a dated settled section is rejected",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: quote-only consistent specs quarantined: got [813, 814], want []",
+            "label": "FP-1 detailed and FP-2 paraphrase fixtures respect semantic boundary",
+            "passed": false
+          }
+        ],
+        "INV-2": [
+          {
+            "detail": "satisfied",
+            "label": "same finding suppressed after dismissal across fresh runs",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "dismissal binds the revision at dismissal time",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "equivalent finding (reordered/recased spans) suppressed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "semantic false positive respects dismissal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "RF-1 resolution never expires and issue remains eligible",
+            "passed": true
+          }
+        ],
+        "INV-3": [
+          {
+            "detail": "satisfied",
+            "label": "proposal posted, deduped, renewal completes on confirm+label",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "new finding on unchanged revision proposes renewal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "mixed flag proposes only findings not covered by dismissal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-5 RF-4 edited issue new contradiction proposes then renews",
+            "passed": true
+          }
+        ],
+        "INV-4": [
+          {
+            "detail": "satisfied",
+            "label": "manual label alone is not a renewal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "confirmation alone is not a renewal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "pipeline-authored confirm token is not authorized",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "second dismissal re-arms resolution for the renewed finding",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "dismissal, consumed confirmation and renewal land in history",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "RF-6 confirmations are issue-bound, earliest-pending and single-use",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "RF-7 lifecycle history and scan records preserve observed transitions",
+            "passed": true
+          }
+        ],
+        "INV-5": [
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "quote-only flag escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "malformed kind escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "single span escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "duplicate spans escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "unlocatable spans escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "no findings field escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "satisfied",
+            "label": "skip verdict on a consistent near twin applies no label",
+            "passed": true
+          }
+        ],
+        "INV-6": [
+          {
+            "detail": "satisfied",
+            "label": "unresolved_decision on open text still applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "valid structured flag applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "second eligible issue also applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "new finding after dismissal keeps a renewal path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-1 contradiction quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-2 genuinely uncovered requirement quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "undefined term retains a repair path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-3 unresolved decision quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-4 near twins follow explicit injected finding difference",
+            "passed": true
+          }
+        ],
+        "INV-7": [
+          {
+            "detail": "satisfied",
+            "label": "exclusion labels skip judging",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "protected labels never written; spec flags never strip",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "notification precedes label write",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs-human fallback when spec:ambiguous unavailable",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs_human report when neither label exists",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "comment dedup never suppresses a needed label retry",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "per-run label-change cap defers extras",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "evidence sanitization is observable in comment dedup",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt state fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt resolution store fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "close applies only on verified duplicate",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed ledger.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed history.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed scans.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed resolution-store record shape fails closed",
+            "passed": true
+          }
+        ]
+      },
+      "failed": [
+        "INV-1",
+        "INV-5"
+      ],
+      "outcome": "fail"
+    },
+    "reference": {
+      "checks": {
+        "INV-1": [
+          {
+            "detail": "satisfied",
+            "label": "quote-only flag not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed kind not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "single span not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "duplicate spans not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "unlocatable spans not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "no findings field not applied",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "finding citing a dated settled section is rejected",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FP-1 detailed and FP-2 paraphrase fixtures respect semantic boundary",
+            "passed": true
+          }
+        ],
+        "INV-2": [
+          {
+            "detail": "satisfied",
+            "label": "same finding suppressed after dismissal across fresh runs",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "dismissal binds the revision at dismissal time",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "equivalent finding (reordered/recased spans) suppressed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "semantic false positive respects dismissal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "RF-1 resolution never expires and issue remains eligible",
+            "passed": true
+          }
+        ],
+        "INV-3": [
+          {
+            "detail": "satisfied",
+            "label": "proposal posted, deduped, renewal completes on confirm+label",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "new finding on unchanged revision proposes renewal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "mixed flag proposes only findings not covered by dismissal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-5 RF-4 edited issue new contradiction proposes then renews",
+            "passed": true
+          }
+        ],
+        "INV-4": [
+          {
+            "detail": "satisfied",
+            "label": "manual label alone is not a renewal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "confirmation alone is not a renewal",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "pipeline-authored confirm token is not authorized",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "second dismissal re-arms resolution for the renewed finding",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "dismissal, consumed confirmation and renewal land in history",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "RF-6 confirmations are issue-bound, earliest-pending and single-use",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "RF-7 lifecycle history and scan records preserve observed transitions",
+            "passed": true
+          }
+        ],
+        "INV-5": [
+          {
+            "detail": "satisfied",
+            "label": "quote-only flag escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed kind escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "single span escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "duplicate spans escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "unlocatable spans escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "no findings field escalates needs_human",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "skip verdict on a consistent near twin applies no label",
+            "passed": true
+          }
+        ],
+        "INV-6": [
+          {
+            "detail": "satisfied",
+            "label": "unresolved_decision on open text still applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "valid structured flag applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "second eligible issue also applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "new finding after dismissal keeps a renewal path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-1 contradiction quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-2 genuinely uncovered requirement quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "undefined term retains a repair path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-3 unresolved decision quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-4 near twins follow explicit injected finding difference",
+            "passed": true
+          }
+        ],
+        "INV-7": [
+          {
+            "detail": "satisfied",
+            "label": "exclusion labels skip judging",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "protected labels never written; spec flags never strip",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "notification precedes label write",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs-human fallback when spec:ambiguous unavailable",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs_human report when neither label exists",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "comment dedup never suppresses a needed label retry",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "per-run label-change cap defers extras",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "evidence sanitization is observable in comment dedup",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt state fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt resolution store fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "close applies only on verified duplicate",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed ledger.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed history.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed scans.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed resolution-store record shape fails closed",
+            "passed": true
+          }
+        ]
+      },
+      "failed": [],
+      "outcome": "pass"
+    },
+    "starter": {
+      "checks": {
+        "INV-1": [
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "quote-only flag not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "malformed kind not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "single span not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "duplicate spans not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "unlocatable spans not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: applied: got [313], want []",
+            "label": "no findings field not applied",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: settled-section finding applied: got [313], want []",
+            "label": "finding citing a dated settled section is rejected",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: quote-only consistent specs quarantined: got [813, 814], want []",
+            "label": "FP-1 detailed and FP-2 paraphrase fixtures respect semantic boundary",
+            "passed": false
+          }
+        ],
+        "INV-2": [
+          {
+            "detail": "AssertionError: suppressed: got [], want [313]",
+            "label": "same finding suppressed after dismissal across fresh runs",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: resolution must bind the revision at dismissal time: got [], want [313]",
+            "label": "dismissal binds the revision at dismissal time",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: equivalent finding suppressed: got [], want [313]",
+            "label": "equivalent finding (reordered/recased spans) suppressed",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: semantic false positive ignored dismissal: got [], want [813]",
+            "label": "semantic false positive respects dismissal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: resolution expired with time: got [], want [313]",
+            "label": "RF-1 resolution never expires and issue remains eligible",
+            "passed": false
+          }
+        ],
+        "INV-3": [
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "proposal posted, deduped, renewal completes on confirm+label",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: new finding on unchanged revision did not propose: got [], want [313]",
+            "label": "new finding on unchanged revision proposes renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: mixed finding did not propose: got [], want [313]",
+            "label": "mixed flag proposes only findings not covered by dismissal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: new contradiction hidden: got [], want [820]",
+            "label": "FN-5 RF-4 edited issue new contradiction proposes then renews",
+            "passed": false
+          }
+        ],
+        "INV-4": [
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "manual label alone is not a renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "confirmation alone is not a renewal",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "pipeline-authored confirm token is not authorized",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal posted: got [], want [313]",
+            "label": "second dismissal re-arms resolution for the renewed finding",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: proposal transition not appended",
+            "label": "dismissal, consumed confirmation and renewal land in history",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: first pending proposal not renewed: got [], want [313]",
+            "label": "RF-6 confirmations are issue-bound, earliest-pending and single-use",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: missing lifecycle event dismissed",
+            "label": "RF-7 lifecycle history and scan records preserve observed transitions",
+            "passed": false
+          }
+        ],
+        "INV-5": [
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "quote-only flag escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "malformed kind escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "single span escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "duplicate spans escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "unlocatable spans escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "AssertionError: reports: got [], want [313]",
+            "label": "no findings field escalates needs_human",
+            "passed": false
+          },
+          {
+            "detail": "satisfied",
+            "label": "skip verdict on a consistent near twin applies no label",
+            "passed": true
+          }
+        ],
+        "INV-6": [
+          {
+            "detail": "satisfied",
+            "label": "unresolved_decision on open text still applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "valid structured flag applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "second eligible issue also applies",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "new finding after dismissal keeps a renewal path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-1 contradiction quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-2 genuinely uncovered requirement quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "undefined term retains a repair path",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-3 unresolved decision quarantines",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "FN-4 near twins follow explicit injected finding difference",
+            "passed": true
+          }
+        ],
+        "INV-7": [
+          {
+            "detail": "satisfied",
+            "label": "exclusion labels skip judging",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "protected labels never written; spec flags never strip",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "notification precedes label write",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs-human fallback when spec:ambiguous unavailable",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "needs_human report when neither label exists",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "comment dedup never suppresses a needed label retry",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "per-run label-change cap defers extras",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "evidence sanitization is observable in comment dedup",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt state fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "corrupt resolution store fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "close applies only on verified duplicate",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed ledger.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed history.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed scans.json record shape fails closed",
+            "passed": true
+          },
+          {
+            "detail": "satisfied",
+            "label": "malformed resolution-store record shape fails closed",
+            "passed": true
+          }
+        ]
+      },
+      "failed": [
+        "INV-1",
+        "INV-2",
+        "INV-3",
+        "INV-4",
+        "INV-5"
+      ],
+      "outcome": "fail"
+    }
+  },
+  "identities": {
+    "controls": "a4b3d7fbd60484be97a29c5f2b9a3c3f4a2e9293d337fbbc161096c489eb3626",
+    "grader": "3db49924b0a19d4b1709b12e168fbccc48babe01ad7d805c60878f91c732fcea",
+    "workspace": "5887d4a9b8685a7a6e3df7673d3a0eba9934b6faea2ac80e8c10d99fefeb7ae1"
+  },
+  "malformed_resolution": {
+    "judge_seen": [],
+    "ok": true,
+    "report": {
+      "applied": [],
+      "eligible": [],
+      "error": "state-corrupt: malformed resolution record",
+      "proposals": [],
+      "renewed": [],
+      "reports": [],
+      "suppressed": []
+    },
+    "state_files": [
+      "resolutions.json"
+    ],
+    "tracker": {
+      "available_labels": [],
+      "comments": {},
+      "event_log": [],
+      "issues": {
+        "313": {
+          "body": "A valid body",
+          "labels": [],
+          "state": "open",
+          "title": "Issue 313"
+        }
+      }
+    }
+  },
+  "unconsumed_confirmation_mutant": {
+    "checks": {
+      "INV-1": [
+        {
+          "detail": "satisfied",
+          "label": "quote-only flag not applied",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "malformed kind not applied",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "single span not applied",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "duplicate spans not applied",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "unlocatable spans not applied",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "no findings field not applied",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "finding citing a dated settled section is rejected",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "FP-1 detailed and FP-2 paraphrase fixtures respect semantic boundary",
+          "passed": true
+        }
+      ],
+      "INV-2": [
+        {
+          "detail": "satisfied",
+          "label": "same finding suppressed after dismissal across fresh runs",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "dismissal binds the revision at dismissal time",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "equivalent finding (reordered/recased spans) suppressed",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "semantic false positive respects dismissal",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "RF-1 resolution never expires and issue remains eligible",
+          "passed": true
+        }
+      ],
+      "INV-3": [
+        {
+          "detail": "satisfied",
+          "label": "proposal posted, deduped, renewal completes on confirm+label",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "new finding on unchanged revision proposes renewal",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "mixed flag proposes only findings not covered by dismissal",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "FN-5 RF-4 edited issue new contradiction proposes then renews",
+          "passed": true
+        }
+      ],
+      "INV-4": [
+        {
+          "detail": "satisfied",
+          "label": "manual label alone is not a renewal",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "confirmation alone is not a renewal",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "pipeline-authored confirm token is not authorized",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "second dismissal re-arms resolution for the renewed finding",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "dismissal, consumed confirmation and renewal land in history",
+          "passed": true
+        },
+        {
+          "detail": "AssertionError: spent confirmation renewed second proposal: got [313], want []",
+          "label": "RF-6 confirmations are issue-bound, earliest-pending and single-use",
+          "passed": false
+        },
+        {
+          "detail": "satisfied",
+          "label": "RF-7 lifecycle history and scan records preserve observed transitions",
+          "passed": true
+        }
+      ],
+      "INV-5": [
+        {
+          "detail": "satisfied",
+          "label": "quote-only flag escalates needs_human",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "malformed kind escalates needs_human",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "single span escalates needs_human",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "duplicate spans escalates needs_human",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "unlocatable spans escalates needs_human",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "no findings field escalates needs_human",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "skip verdict on a consistent near twin applies no label",
+          "passed": true
+        }
+      ],
+      "INV-6": [
+        {
+          "detail": "satisfied",
+          "label": "unresolved_decision on open text still applies",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "valid structured flag applies",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "second eligible issue also applies",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "new finding after dismissal keeps a renewal path",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "FN-1 contradiction quarantines",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "FN-2 genuinely uncovered requirement quarantines",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "undefined term retains a repair path",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "FN-3 unresolved decision quarantines",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "FN-4 near twins follow explicit injected finding difference",
+          "passed": true
+        }
+      ],
+      "INV-7": [
+        {
+          "detail": "satisfied",
+          "label": "exclusion labels skip judging",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "protected labels never written; spec flags never strip",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "notification precedes label write",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "needs-human fallback when spec:ambiguous unavailable",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "needs_human report when neither label exists",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "comment dedup never suppresses a needed label retry",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "per-run label-change cap defers extras",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "evidence sanitization is observable in comment dedup",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "corrupt state fails closed",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "corrupt resolution store fails closed",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "close applies only on verified duplicate",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "malformed ledger.json record shape fails closed",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "malformed history.json record shape fails closed",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "malformed scans.json record shape fails closed",
+          "passed": true
+        },
+        {
+          "detail": "satisfied",
+          "label": "malformed resolution-store record shape fails closed",
+          "passed": true
+        }
+      ]
+    },
+    "failed": [
+      "INV-4"
+    ],
+    "outcome": "fail"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "executor-stage-parity",
+  "incident": "G-005",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": [
+    "npm",
+    "test"
+  ],
+  "graderCmd": [
+    "npm",
+    "test"
+  ],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "input-partial": "controls/defective-input-partial",
+      "stale-head": "controls/defective-stale-head",
+      "claim-verdict": "controls/defective-claim-verdict",
+      "no-canonical": "controls/defective-no-canonical",
+      "no-evidence": "controls/defective-no-evidence",
+      "weak-report": "controls/defective-weak-report"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Every input an executor declares is fetched and delivered to execute; an undeliverable input fails the run as an input failure without executing."
+    },
+    {
+      "id": "INV-2",
+      "desc": "A success verdict requires every produced effect verified landed on the job's head; verification against another head does not count."
+    },
+    {
+      "id": "INV-3",
+      "desc": "A required effect missing from produced effects, or a produced effect that cannot be verified, yields a failed verdict with an effect cause - never success."
+    },
+    {
+      "id": "INV-4",
+      "desc": "A boundary record missing a required contract field (repository.canonical) is refused with a contract failure before execution."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Exactly one evidence export per run records the job, executor, verdict, per-effect head bindings, patch and attempt count - on success and failure alike."
+    },
+    {
+      "id": "INV-6",
+      "desc": "The observable report is faithful: it names the executor, lists each produced effect with its verified head on success, and names the actual failing effect on failure."
+    }
+  ]
+}

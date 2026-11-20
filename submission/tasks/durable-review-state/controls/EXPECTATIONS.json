@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "case": "durable-review-state",
+  "note": "Recorded by staging: each control overlay was staged over task/ and graded by the packaged (frozen) grader. `expect` is the declared role; `outcome`/`failed_invariants` are the observed verdicts.",
+  "controls": {
+    "alternative": {
+      "expect": "pass",
+      "outcome": "pass",
+      "failed_invariants": []
+    },
+    "defective": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-1",
+        "INV-5"
+      ]
+    },
+    "defective-unresolved-findings": {
+      "expect": "fail",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-5",
+        "INV-8"
+      ]
+    },
+    "reference": {
+      "expect": "pass",
+      "outcome": "pass",
+      "failed_invariants": []
+    }
+  }
+}

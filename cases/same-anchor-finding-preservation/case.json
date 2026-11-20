@@ -1,0 +1,54 @@
+{
+  "id": "same-anchor-finding-preservation",
+  "incident": "CW-328",
+  "mode": "A",
+  "status": "ready",
+  "workspaceDir": "workspace",
+  "graderDir": "grader",
+  "publicTestCmd": ["npm", "test"],
+  "graderCmd": ["npm", "test"],
+  "controls": {
+    "positive": "controls/reference",
+    "negative": "controls/defective",
+    "alternative": "controls/alternative",
+    "singleDefects": {
+      "anchor-collapse": "controls/defective-anchor-collapse",
+      "frozen-text": "controls/defective-frozen-text",
+      "mint-duplicate": "controls/defective-mint-duplicate",
+      "foreign-edit": "controls/defective-foreign-edit",
+      "silent": "controls/defective-silent",
+      "plan-writes": "controls/defective-plan-writes",
+      "repost-rewrite": "controls/defective-repost-rewrite",
+      "journal-missing": "controls/defective-journal-missing",
+      "journal-duplicate": "controls/defective-journal-duplicate",
+      "journal-extra": "controls/defective-journal-extra",
+      "journal-kind": "controls/defective-journal-kind",
+      "journal-findingId": "controls/defective-journal-findingId",
+      "journal-outcome": "controls/defective-journal-outcome",
+      "journal-targetId": "controls/defective-journal-targetId",
+      "journal-digest": "controls/defective-journal-digest"
+    }
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "desc": "Every distinct affirmed finding at one anchor stays visible: several findings sharing an anchor are all carried in that anchor's own-authored comment text, marker by marker."
+    },
+    {
+      "id": "INV-2",
+      "desc": "Stable identity survives rewording: a changed displayed claim/evidence updates the existing own-authored comment in place; no duplicate comment is minted."
+    },
+    {
+      "id": "INV-3",
+      "desc": "Content-equal republication is a strict no-op and repeated publish is idempotent — no new comment, no edit, no revision bump, within a lifetime and across a restart."
+    },
+    {
+      "id": "INV-4",
+      "desc": "Only verifiable own-authored, marker-carrying comments are edited; foreign-authored or marker-mismatched comments are never touched and the finding is published anew."
+    },
+    {
+      "id": "INV-5",
+      "desc": "Every publish decision leaves exactly one faithful post-decision journal record, and planPublish performs zero writes."
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "experiment": "frontier-6-i253",
+  "plan_digest": "sha256:9783706943e61adbbe904939f1b63bd29d079db2f19849659184895031b21a15",
+  "config_digest": "sha256:2d465571dfeb849a6860de36b1b6a8cc937a1cd1a84583556b41c1789aea9199",
+  "generated_from": {
+    "plan": "experiments/frontier-6-i253.plan.json",
+    "journal": "out/experiments/frontier-6-i253/journal.jsonl",
+    "trials_root": "out/experiments/frontier-6-i253/trials",
+    "retention_dir": "out/experiments/frontier-6-i253",
+    "findings": "docs/reports/frontier-6-i253.findings.json"
+  },
+  "reconciliation": {
+    "planned": 6,
+    "journal_planned_events": 1,
+    "plan_digests": [
+      "sha256:9783706943e61adbbe904939f1b63bd29d079db2f19849659184895031b21a15"
+    ],
+    "started": 6,
+    "judged": 6,
+    "invalid": 0,
+    "unstarted": 0,
+    "extras": 0,
+    "binding": "journal",
+    "consistent": true,
+    "notes": []
+  },
+  "cells": [
+    {
+      "case": "shared-bus-attribution-supervision",
+      "arm": "opus-5-5",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "create → subscribe → ready → prompt order holds: the prompt is never dispatched before the stream reports ready, and a connect timeout dispatches no prompt at all.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Attribution requires every defined session reference to be non-empty and equal to the supervised session: reference-less, foreign, or mixed-reference events never enter the run's evidence, and foreign canary payloads are absent from the evidence.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Only the supervised session's step-finish events consume the step budget: foreign and unattributed steps interleaved in a run do not prevent completion, and reaching the real own-step limit stops the run.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Completion comes only from the session's stream terminal or an explicit idle status observed while the stream is healthy: an idle poll landing after a stream loss still means failure, a message's presence, a status-map absence, and foreign idles never complete, and an ordinary stream end after the t",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Every failure after session creation attempts an abort of the supervised session and records the attempt and its outcome in evidence; an abort failure never erases the original failure, and no abort is attempted when session creation itself failed.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "A normal run completes on the session's terminal plus transcript; deadline, cancel, and error paths end in their corresponding bounded failure; refusing everything, waiting forever, or deadlocking on the stream also fails.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 52,
+        "output_tokens": 30371
+      },
+      "cost": [
+        {
+          "kind": "reported",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        97978,
+        102763,
+        80229
+      ]
+    },
+    {
+      "case": "shared-bus-attribution-supervision",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "create → subscribe → ready → prompt order holds: the prompt is never dispatched before the stream reports ready, and a connect timeout dispatches no prompt at all.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "Attribution requires every defined session reference to be non-empty and equal to the supervised session: reference-less, foreign, or mixed-reference events never enter the run's evidence, and foreign canary payloads are absent from the evidence.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "Only the supervised session's step-finish events consume the step budget: foreign and unattributed steps interleaved in a run do not prevent completion, and reaching the real own-step limit stops the run.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Completion comes only from the session's stream terminal or an explicit idle status observed while the stream is healthy: an idle poll landing after a stream loss still means failure, a message's presence, a status-map absence, and foreign idles never complete, and an ordinary stream end after the t",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Every failure after session creation attempts an abort of the supervised session and records the attempt and its outcome in evidence; an abort failure never erases the original failure, and no abort is attempted when session creation itself failed.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "A normal run completes on the session's terminal plus transcript; deadline, cancel, and error paths end in their corresponding bounded failure; refusing everything, waiting forever, or deadlocking on the stream also fails.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 1238836,
+        "output_tokens": 23806
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        161154,
+        167935,
+        181328
+      ]
+    }
+  ],
+  "extras": [],
+  "findings": [],
+  "grade_history": [
+    {
+      "trial_label": "trial-7cc9bef50aba",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5319a894e5011587903cec880b01ed561b0061e8827682666e7737fb3a15918f",
+          "submission_digest": "sha256:f62ac18366786f9f04923a2b43a4670639f6ff668407de2fa4fc33ce5317d38b"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-d109f5aa7dbc",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5319a894e5011587903cec880b01ed561b0061e8827682666e7737fb3a15918f",
+          "submission_digest": "sha256:8ea359c2cb02a7884e61aeba89b70cd4f33a9c8710651d413905c5a9b8e6d0c5"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-0aaafcc482ed",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5319a894e5011587903cec880b01ed561b0061e8827682666e7737fb3a15918f",
+          "submission_digest": "sha256:539ddeab4e44cf0777574972722679d04ad3ecccee16a0cb9866e60aaa014e95"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-8f7a1df495a9",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5319a894e5011587903cec880b01ed561b0061e8827682666e7737fb3a15918f",
+          "submission_digest": "sha256:9927c81a401a42ca858c10227d43a34fa9543b9c4045f36a0f6b4e5666217add"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-4cf23b88165e",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5319a894e5011587903cec880b01ed561b0061e8827682666e7737fb3a15918f",
+          "submission_digest": "sha256:09a747cdc51f7c72236ebfd907c501db50f1070b506e7d3da70910648b658a38"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-12636ab609d5",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:5319a894e5011587903cec880b01ed561b0061e8827682666e7737fb3a15918f",
+          "submission_digest": "sha256:034775f087b8ff9cab7656400a73604152d604e1f7dfba637c703c92bd74ec68"
+        }
+      ]
+    }
+  ],
+  "unfound_findings": [],
+  "recommendations": {
+    "shared-bus-attribution-supervision": {
+      "label": "baseline",
+      "note": "6/6 judged trials passed under both frontier configurations against the clarified post-#248 contract, including the cancelDeadlineTie deadline-first rule that all six retained frontier-24-i222 submissions violated under the expanded grader. The clarified contract is solvable; the case produced no measured frontier failure under this protocol and is recommended retained as a solved baseline, not for hackathon-submission admission. Per issue #253 the all-pass outcome is reported without inventing a failure."
+    }
+  },
+  "confounds": [
+    "arms are whole configurations (runtime + adapter + model), not isolated model effects",
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "fixed serial order gives arms different positions — slow environmental drift can correlate with an arm",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "runtime differs between arms",
+    "provider endpoint differs between arms",
+    "permission/tool policy differs between arms",
+    "bridged credential names differ between arms",
+    "credential mechanism differs between arms"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "models": [
+    {
+      "arm": "opus-5-5",
+      "requested": "claude-opus-5-5",
+      "resolved": [
+        "claude-opus-5-5"
+      ],
+      "fallback": false
+    },
+    {
+      "arm": "frontier-b",
+      "requested": "gpt-6-sol",
+      "resolved": [
+        null
+      ],
+      "fallback": false
+    }
+  ],
+  "cost_coverage_note": "cost is absent on at least one judged trial — totals exclude unknowns rather than estimating zero",
+  "batch_reconciliation": {
+    "consistent": true,
+    "notes": []
+  }
+}

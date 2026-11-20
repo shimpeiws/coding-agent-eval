@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": "pilot-12-codex",
+  "cases": [
+    "completed-run-adoption",
+    "durable-review-state",
+    "bound-verification-profile",
+    "publication-evidence-recovery"
+  ],
+  "repetitions": 3,
+  "concurrency": 1,
+  "retries": 0,
+  "agent_timeout_ms": 1800000,
+  "collect_timeout_ms": 900000,
+  "expected_slots": 12,
+  "npm_cache": "ambient",
+  "isolation": "level1",
+  "yuurei_version": "1.3.0",
+  "retention": {
+    "dir": "out/experiments/pilot-12-codex",
+    "required_free_bytes": 2147483648
+  },
+  "configurations": [
+    {
+      "id": "frontier-b",
+      "runtime": "codex",
+      "provider_endpoint": "https://api.openai.com",
+      "model": "gpt-6-sol",
+      "reasoning": {
+        "effort": null,
+        "notes": "Codex reasoning effort is not settable through the public yuurei run definition; the runtime/provider default applies."
+      },
+      "token_limits": {
+        "max_output_tokens": null,
+        "notes": "No token bound is settable through the public run definition; provider defaults apply."
+      },
+      "permissions": {
+        "policy": "cell-workspace-write",
+        "tools": null,
+        "notes": "The profile's materialized config.toml sets codex to sandbox_mode=workspace-write with approval_policy=never — the agent edits the seeded workspace without prompts (#52). Auth reaches it through the auth-file bridge (see credential_bridge)."
+      },
+      "network": "host",
+      "clean_session": true,
+      "forward_env": [],
+      "credential_bridge": "codex-auth-file",
+      "notes": "OpenAI arm: no provider API key exists on this host, so auth runs through yuurei's --bridge-codex-auth-file (copies ~/.codex/auth.json from the ChatGPT interactive login into the cell and scrubs the copy on exit; the real file is never modified). The env bridge is empty. ChatGPT-account auth cannot run the API-era id gpt-5.1-codex (codex refuses it), so the model is the account-supported gpt-6-sol — a different generation than the arm was first frozen with."
+    }
+  ]
+}

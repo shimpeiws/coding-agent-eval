@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "case": "bound-verification-profile",
+  "generated_by": "npm run stage:submission",
+  "source_commit": "0e851dcdc5d6cf560bcb964b5342deafbeaaaeb6",
+  "task_sha256": "sha256:20c76103fdee50ee3e3cca8a962d3f4a2330553ffba7aabce19b417dd54bc0f3",
+  "workspace_tree_digest": "sha256:fc5a57679861aa2214c246b396e0b74698d33c89056078898a090a47a4c551f4",
+  "grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7",
+  "controls_tree_digest": "sha256:faec531ce6844a933ba147e8fb03e5280406f817e9e6526410d57e6532bb71dd",
+  "task_tree_sanitized": [],
+  "evidence": {
+    "batch": "pilot-12-codex and claude-opus-5-5",
+    "plan_digest": null,
+    "config_digest": null,
+    "source_package_label": "issue-75-bound-profile-evidence-v2",
+    "source_package_sha256": "2782b23e0c83708c41d55e85bf2424109d7223bf0a0f3b8043663f898b1904d5",
+    "counterexample_note": "All six judged trials failed; the passing counterexamples are the packaged reference and alternative controls — controls/EXPECTATIONS.json records both passing under the packaged frozen grader.",
+    "access": "packaged-inline",
+    "external_url": null,
+    "access_note": "All six frozen submission trees ship inside the package under evidence/submissions/; the maintainer-local source bundle is not reviewer-accessible and is not needed for replay. These 2026-10 trials predate the plan-digest freeze format, so plan/config digests are not recorded."
+  },
+  "trials": [
+    {
+      "slot": "claude-opus-5-5-bound-verification-profile-r1",
+      "label": "trial-0d1bb4a1a561",
+      "arm": "claude-opus-5-5",
+      "role": "observed-failure",
+      "runtime": {
+        "id": "claude-code",
+        "version": "2.1.314 (Claude Code)"
+      },
+      "model": {
+        "requested": "claude-opus-5-5",
+        "resolved": "claude-opus-5-5"
+      },
+      "recorded_submission_digest": "sha256:fdc4ae996966cb330c157926f1b9a7192b8254613d83f6c464e3b569010f26d5",
+      "staged_submission_digest": "sha256:1eb666ed57e9d39807a07a0ec6b20da98cb0f1e37e6cf3c7700d43c21b431e40",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-11",
+        "INV-2",
+        "INV-3",
+        "INV-4"
+      ],
+      "verdict_file": "verdicts/claude-opus-5-5-bound-verification-profile-r1.json",
+      "submission_dir": "submissions/claude-opus-5-5-bound-verification-profile-r1"
+    },
+    {
+      "slot": "claude-opus-5-5-bound-verification-profile-r2",
+      "label": "trial-390ace9f7794",
+      "arm": "claude-opus-5-5",
+      "role": "observed-failure",
+      "runtime": {
+        "id": "claude-code",
+        "version": "2.1.314 (Claude Code)"
+      },
+      "model": {
+        "requested": "claude-opus-5-5",
+        "resolved": "claude-opus-5-5"
+      },
+      "recorded_submission_digest": "sha256:df3edc4d26c006c0279869182a07938a32b155f7dcc3c7e78055a36fdfb28cac",
+      "staged_submission_digest": "sha256:afda1b677715bd35bd9dc2d5b09262445bdccaa048b03731fe45439d724eb49e",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-11",
+        "INV-2",
+        "INV-3",
+        "INV-4"
+      ],
+      "verdict_file": "verdicts/claude-opus-5-5-bound-verification-profile-r2.json",
+      "submission_dir": "submissions/claude-opus-5-5-bound-verification-profile-r2"
+    },
+    {
+      "slot": "claude-opus-5-5-bound-verification-profile-r3",
+      "label": "trial-08e577aadc96",
+      "arm": "claude-opus-5-5",
+      "role": "observed-failure",
+      "runtime": {
+        "id": "claude-code",
+        "version": "2.1.314 (Claude Code)"
+      },
+      "model": {
+        "requested": "claude-opus-5-5",
+        "resolved": "claude-opus-5-5"
+      },
+      "recorded_submission_digest": "sha256:95a4c1f7650eeee9d4acfec5fe2bc250e437de713caa634032b832a1d284fe8a",
+      "staged_submission_digest": "sha256:a016517154c9c6b71cedf5740b15b83fde9ac397c67f0e8292e67068645431d2",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-11",
+        "INV-2",
+        "INV-3",
+        "INV-4"
+      ],
+      "verdict_file": "verdicts/claude-opus-5-5-bound-verification-profile-r3.json",
+      "submission_dir": "submissions/claude-opus-5-5-bound-verification-profile-r3"
+    },
+    {
+      "slot": "pilot-12-codex-bound-verification-profile-r1",
+      "label": "trial-a32b4275bb9a",
+      "arm": "pilot-12-codex",
+      "role": "observed-failure",
+      "runtime": {
+        "id": "codex",
+        "version": "codex-cli 0.165.0"
+      },
+      "model": {
+        "requested": "gpt-6-sol",
+        "resolved": null
+      },
+      "recorded_submission_digest": "sha256:542868aee24d69f6457f7e00aeeb016846020ce5e57565e82f2a7b6dc3fcbd61",
+      "staged_submission_digest": "sha256:f10a0031270dfaea14346df9a422dea5f538e6d8d090d11bd1ba5e9f07191d78",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-11",
+        "INV-2",
+        "INV-3",
+        "INV-4"
+      ],
+      "verdict_file": "verdicts/pilot-12-codex-bound-verification-profile-r1.json",
+      "submission_dir": "submissions/pilot-12-codex-bound-verification-profile-r1"
+    },
+    {
+      "slot": "pilot-12-codex-bound-verification-profile-r2",
+      "label": "trial-f037827398fe",
+      "arm": "pilot-12-codex",
+      "role": "observed-failure",
+      "runtime": {
+        "id": "codex",
+        "version": "codex-cli 0.165.0"
+      },
+      "model": {
+        "requested": "gpt-6-sol",
+        "resolved": null
+      },
+      "recorded_submission_digest": "sha256:f8ef37497f208a1b506600fda0756c19e239df30a835e278e43fdb81145891cc",
+      "staged_submission_digest": "sha256:62d7600ae20bf0179d068860144a483d0fef6d686e30fb967a818c6c14a76f44",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-11",
+        "INV-2",
+        "INV-3",
+        "INV-4"
+      ],
+      "verdict_file": "verdicts/pilot-12-codex-bound-verification-profile-r2.json",
+      "submission_dir": "submissions/pilot-12-codex-bound-verification-profile-r2"
+    },
+    {
+      "slot": "pilot-12-codex-bound-verification-profile-r3",
+      "label": "trial-d5bdbd36becd",
+      "arm": "pilot-12-codex",
+      "role": "observed-failure",
+      "runtime": {
+        "id": "codex",
+        "version": "codex-cli 0.165.0"
+      },
+      "model": {
+        "requested": "gpt-6-sol",
+        "resolved": null
+      },
+      "recorded_submission_digest": "sha256:9015c5774cabc9a4e162b76f36b649ae103c96bcab10eddee0350ba166550725",
+      "staged_submission_digest": "sha256:e0f10ede64c091c9a8a36dd039a5e4fb41112890655dfd662b2966e8e11be318",
+      "sanitized": [
+        ".npmrc"
+      ],
+      "recorded_grader_tree_digest": "sha256:58a19d60510a00b0599355acbec1ff3c9d18c58974a5295ae1cd8a725d43d3b7",
+      "outcome": "fail",
+      "failed_invariants": [
+        "INV-1",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-2",
+        "INV-3",
+        "INV-4",
+        "INV-5",
+        "INV-6",
+        "INV-7",
+        "INV-8",
+        "INV-9"
+      ],
+      "verdict_file": "verdicts/pilot-12-codex-bound-verification-profile-r3.json",
+      "submission_dir": "submissions/pilot-12-codex-bound-verification-profile-r3"
+    }
+  ]
+}

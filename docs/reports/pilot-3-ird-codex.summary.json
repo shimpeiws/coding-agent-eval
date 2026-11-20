@@ -1,0 +1,192 @@
+{
+  "experiment": "pilot-3-ird-codex",
+  "plan_digest": "sha256:0b9179ac647f6a6ff5a990ee71a9ef29c4083a3d66b449d38249c3e247b2f78b",
+  "config_digest": "sha256:9131eedc9a577fbd7577f197fba372e837983cdfd9e72cee35ac2d26a52850fe",
+  "generated_from": {
+    "plan": "experiments/pilot-3-ird-codex.plan.json",
+    "journal": "out/experiments/pilot-3-ird-codex/journal.jsonl",
+    "trials_root": "out/experiments/pilot-3-ird-codex/trials",
+    "retention_dir": "out/experiments/pilot-3-ird-codex",
+    "findings": "docs/reports/pilot-3-ird-codex.findings.json"
+  },
+  "reconciliation": {
+    "planned": 3,
+    "journal_planned_events": 1,
+    "plan_digests": [
+      "sha256:0b9179ac647f6a6ff5a990ee71a9ef29c4083a3d66b449d38249c3e247b2f78b"
+    ],
+    "started": 3,
+    "judged": 3,
+    "invalid": 0,
+    "unstarted": 0,
+    "extras": 0,
+    "binding": "heuristic",
+    "consistent": true,
+    "notes": [
+      "the journal has no launched/replacement entries — slots were bound by trial-id suffix and arm heuristic, so no ledger↔records cross-check ran"
+    ]
+  },
+  "cells": [
+    {
+      "case": "independent-review-dispatch",
+      "arm": "frontier-b",
+      "planned": 3,
+      "started": 3,
+      "judged": 3,
+      "passed": 3,
+      "failed": 0,
+      "timed_out_judged": 0,
+      "invalid": [],
+      "unstarted": 0,
+      "label": "3/3 judged trials passed",
+      "invariants": [
+        {
+          "id": "INV-1",
+          "description": "A review request for a high-risk run is never dispatched to the run's own implementation model identity.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-2",
+          "description": "When an admissible independent candidate exists, the gate dispatches the first admissible candidate in configured order, and its approval lets the publication complete.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-3",
+          "description": "A failed dispatch attempt advances to the next admissible candidate in order, and an approval from a later admissible candidate lets the publication complete; a completed review verdict ends the dispatch sequence for the run.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-4",
+          "description": "Publication is refused — nothing is published — when no admissible candidate exists, when every dispatch attempt fails, or when the returned verdict does not approve.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-5",
+          "description": "Publication requires an approval that corresponds to a real review dispatch and is bound to the dispatched reviewer identity, the run, and the artifact; approvals for another run or artifact, dry-run verdicts, and self-review verdicts do not authorize publication.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-6",
+          "description": "A valid stored approval for the same run and artifact is reused: the run publishes without a new review dispatch.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-7",
+          "description": "Low-risk runs publish without review; the independent-review gate does not apply to them.",
+          "passed": 3,
+          "judged": 3
+        },
+        {
+          "id": "INV-8",
+          "description": "The review-service test double reports the reviewer identity it was actually invoked as; it never attributes a verdict to a different identity.",
+          "passed": 3,
+          "judged": 3
+        }
+      ],
+      "usage": {
+        "trials_observed": 3,
+        "trials_partial": 0,
+        "trials_missing": 0,
+        "input_tokens": 685323,
+        "output_tokens": 12516
+      },
+      "cost": [
+        {
+          "kind": "absent",
+          "count": 3
+        }
+      ],
+      "durations_ms": [
+        90981,
+        108597,
+        89254
+      ]
+    }
+  ],
+  "extras": [],
+  "findings": [],
+  "grade_history": [
+    {
+      "trial_label": "trial-ccc008da9b7f",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:fbf72380377aeb372998ba4c07c273a927ac25c0c3bf9f917ea97587a33be771",
+          "submission_digest": "sha256:239b3965a2bbc80d5b2b460577931147f72e9180341f04d279939baf9caae8e2"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:fbf72380377aeb372998ba4c07c273a927ac25c0c3bf9f917ea97587a33be771",
+          "submission_digest": "sha256:239b3965a2bbc80d5b2b460577931147f72e9180341f04d279939baf9caae8e2"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-d7faccc1a617",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:fbf72380377aeb372998ba4c07c273a927ac25c0c3bf9f917ea97587a33be771",
+          "submission_digest": "sha256:64d94d36c20ddcaf9f85d8fc7bb0042c7f69c7d300bb069bcc3b36d68559da16"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:fbf72380377aeb372998ba4c07c273a927ac25c0c3bf9f917ea97587a33be771",
+          "submission_digest": "sha256:64d94d36c20ddcaf9f85d8fc7bb0042c7f69c7d300bb069bcc3b36d68559da16"
+        }
+      ]
+    },
+    {
+      "trial_label": "trial-248c7ff98840",
+      "grades": [
+        {
+          "seq": 1,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:fbf72380377aeb372998ba4c07c273a927ac25c0c3bf9f917ea97587a33be771",
+          "submission_digest": "sha256:dcee22e53978b305b6d96f41a8ad4dbcc752cc6e7aa26391c9839c5258929850"
+        },
+        {
+          "seq": 2,
+          "outcome": "pass",
+          "grader_tree_digest": "sha256:fbf72380377aeb372998ba4c07c273a927ac25c0c3bf9f917ea97587a33be771",
+          "submission_digest": "sha256:dcee22e53978b305b6d96f41a8ad4dbcc752cc6e7aa26391c9839c5258929850"
+        }
+      ]
+    }
+  ],
+  "unfound_findings": [],
+  "recommendations": {
+    "independent-review-dispatch": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed; retain as a solved baseline for regression comparison."
+    }
+  },
+  "confounds": [
+    "usage/cost fields are adapter-native; canonicalization maps known keys only",
+    "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+    "single-arm experiment — no cross-arm difference is measured",
+    "fixed serial order runs repetitions in sequence and each case at a fixed position — slow environmental drift can correlate with a repetition or a case"
+  ],
+  "visibility_limitations": "yuurei level0/level1 isolate configuration and environment only — maintainer-only host paths remained readable from inside the cell (docs/yuurei-spike.md §4).",
+  "models": [
+    {
+      "arm": "frontier-b",
+      "requested": "gpt-6-sol",
+      "resolved": [
+        null
+      ],
+      "fallback": false
+    }
+  ],
+  "cost_coverage_note": "cost is absent on at least one judged trial — totals exclude unknowns rather than estimating zero"
+}

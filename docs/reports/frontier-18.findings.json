@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "entries": [],
+  "recommendations": {
+    "machine-artifact-fidelity": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline for regression comparison."
+    },
+    "lifecycle-budget-escalation": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline."
+    },
+    "issue-refinement-quarantine-loop": {
+      "label": "baseline",
+      "note": "3/3 judged trials passed under both configurations; retain as a solved baseline."
+    }
+  }
+}
