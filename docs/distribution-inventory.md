@@ -110,11 +110,12 @@ as allowed provenance records.
   distribution documentation were edited, so the public distribution is not
   byte-identical to the original submission archive. A newly built archive
   has its own distribution checksum.
-- Removing a name from the current files does not remove earlier occurrences
-  from Git history or other repository surfaces. Before public visibility,
-  complete the history/surface cleanup and review tracked by release issue
-  #5. This documentation correction does not claim that historical cleanup
-  is complete.
+- Removing a name from current files does not remove earlier occurrences
+  from Git history or pull-request surfaces. On 2026-12-01, the owner
+  reviewed this limitation and explicitly approved publishing this same
+  repository with the historical names and provenance descriptions retained.
+  History was not rewritten or purged. See `docs/publication-review.md` for
+  the review scope, event terms, executed checks, and publication decision.
 
 ## Checks executed during release preparation
 
