@@ -55,6 +55,11 @@
   artifacts.
 - Sanitize evidence only when necessary for publication. Label transformed
   distributions honestly and document changed digests.
+- On 2026-12-01, the owner approved retaining reviewed historical names
+  and provenance descriptions in existing commits and pull-request surfaces
+  for v0.1.0. This exception is limited to that reviewed history; it does not
+  permit new disclosures or credentials, personal data, or private raw artifacts.
+  See `docs/publication-review.md` for the publication decision.
 - See `docs/confidentiality.md` for the underlying policy and
   `docs/distribution-inventory.md` for what was included, omitted, or
   sanitized for this release.
